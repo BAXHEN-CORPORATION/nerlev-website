@@ -1,3 +1,11 @@
+# NerLev
+
+Website: [nerlev.com](https://nerlev.com).
+
+Revisão do lançamento português: [parecer e backlog de 16 de novembro de 2026](docs/launch/revisao-website_2026-11-16_v01.md). O documento confronta o handoff com o código e o site publicado, registra os bloqueios e prepara a fase de reservas gratuitas. As mudanças de produto continuam como propostas; a especificação anterior está preservada em [site-definitions-now-future.md](site-definitions-now-future.md).
+
+Referência técnica: [arquitetura implementada](docs/architecture/IMPLEMENTATION.md).
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
