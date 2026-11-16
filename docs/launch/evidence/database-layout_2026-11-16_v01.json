@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "observedDate": "2026-11-16",
+  "timezone": "Europe/Lisbon",
+  "purpose": "Confirm NerLev shares the Cut Engine database while keeping its own namespace",
+  "configurationComparison": {
+    "engineDatabaseConfigured": true,
+    "nerlevDatabaseConfigured": true,
+    "sameProjectReference": true,
+    "sameDatabaseConnection": true,
+    "credentialsIncludedInEvidence": false
+  },
+  "inspection": {
+    "transactionMode": "READ ONLY",
+    "schema": "nerlev",
+    "tables": [
+      "amazon_clicks",
+      "consent_records",
+      "lead_quiz_sessions",
+      "leads",
+      "open_feedback",
+      "quiz_answers",
+      "quiz_sessions",
+      "quiz_theme_scores",
+      "rate_limits"
+    ],
+    "outboundForeignKeysToOtherSchemas": [],
+    "personalRowsRead": false,
+    "databaseMutated": false,
+    "connectionConfigurationChanged": false,
+    "limits": "Metadata and outbound foreign keys only; views, functions, triggers, storage, auth, external integrations and restoration were not exhaustively audited."
+  }
+}
