@@ -2,7 +2,7 @@
 
 Website: [nerlev.com](https://nerlev.com).
 
-Mapeamento vigente do lançamento português: [versão 02 com banco compartilhado, plataformas e sequência de execução](docs/launch/revisao-website_2026-11-16_v02.md). Incorpora as instruções de 16 de novembro de 2026 e a verificação de que o schema `nerlev` já está no banco do Cut Engine. A escolha de plataforma e a abertura de cobrança continuam pendentes de confirmação.
+Mapeamento vigente do lançamento português: [versão 03 com impressão confirmada, banco compartilhado e plataformas](docs/launch/revisao-website_2026-11-16_v03.md). Incorpora as instruções de 16 de novembro de 2026 e a verificação de que o schema `nerlev` já está no banco do Cut Engine. A escolha de plataforma e a abertura de cobrança continuam pendentes de confirmação.
 
 Histórico: [parecer técnico e backlog v01](docs/launch/revisao-website_2026-11-16_v01.md), com análise do código e do site publicado. A especificação anterior está preservada em [site-definitions-now-future.md](site-definitions-now-future.md).
 
