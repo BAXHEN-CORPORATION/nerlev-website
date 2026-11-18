@@ -2,6 +2,8 @@
 
 Website: [nerlev.com](https://nerlev.com).
 
+Etapa atual: [planejamento para o Claude Design do Natal de Davi](docs/design/natal-davi_2026-11-18_v01/00-leia-primeiro.md), com páginas, textos, fluxos e estados. **A implementação aguarda a validação do design pelo usuário**, conforme instrução de 18 de novembro de 2026.
+
 Mapeamento vigente do lançamento português: [versão 04 com foco no Natal e financiamento por título](docs/launch/revisao-website_2026-11-16_v04.md). Incorpora as instruções de 16 de novembro de 2026 e a verificação de que o schema `nerlev` já está no banco do Cut Engine. A escolha de plataforma e a abertura de cobrança continuam pendentes de confirmação.
 
 Histórico: [parecer técnico e backlog v01](docs/launch/revisao-website_2026-11-16_v01.md), com análise do código e do site publicado. A especificação anterior está preservada em [site-definitions-now-future.md](site-definitions-now-future.md).

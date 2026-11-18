@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-18",
+  "timezone": "Europe/Lisbon",
+  "scope": "Design planning only; implementation after user design validation",
+  "assets": [
+    {
+      "packagePath": "assets/nerlev-logo-horizontal.png",
+      "sourcePath": "C:\\Users\\Leonardo\\Desktop\\Work\\Baxhen\\products\\children-books\\00_project\\brand\\logo\\nerlev-logo-horizontal-color.png",
+      "bytes": 46884,
+      "sha256": "2381f25d22a16666a5e9848c7ed38b35ebc2765df12c957bcb71850d6a981832",
+      "width": 1584,
+      "height": 413,
+      "operation": "byte_identical_copy",
+      "sourceStatus": "brand_asset_existing",
+      "use": "Logo oficial existente; preservar transparência, proporção e cores."
+    },
+    {
+      "packagePath": "assets/nerlev-icone.png",
+      "sourcePath": "C:\\Users\\Leonardo\\Desktop\\Work\\Baxhen\\products\\children-books\\00_project\\brand\\logo\\nerlev-icon-color.png",
+      "bytes": 296201,
+      "sha256": "7b6d5c47107ef46c311cbdecabf3d84b70a26d4977034fd2d2107e67e69b2e95",
+      "width": 1579,
+      "height": 2084,
+      "operation": "byte_identical_copy",
+      "sourceStatus": "brand_asset_existing",
+      "use": "Ícone oficial existente; não inserir texto dentro do símbolo."
+    },
+    {
+      "packagePath": "assets/capa-s01-direita-candidata.jpg",
+      "sourcePath": "C:\\Users\\Leonardo\\Desktop\\Work\\Baxhen\\products\\children-books\\10_books\\S01_christmas_davi\\06_layout\\proofs\\cover-front\\S01_COVERFRONT_PROOF_v07.jpg",
+      "bytes": 1851190,
+      "sha256": "f82e621fe36b951e4139aa725d100284ff71465f5b5afbad374c052c503bb03b",
+      "width": 2513,
+      "height": 2550,
+      "operation": "byte_identical_copy",
+      "sourceStatus": "candidate_for_review",
+      "use": "Referência principal do protótipo: direção do usuário com selo à direita (#114/#115); candidata sem aprovação nova inferida."
+    },
+    {
+      "packagePath": "assets/capa-s01-aprovada-v01.jpg",
+      "sourcePath": "C:\\Users\\Leonardo\\Desktop\\Work\\Baxhen\\products\\children-books\\10_books\\S01_christmas_davi\\08_final\\print\\S01_COVERFRONT_TITLED_v01.jpg",
+      "bytes": 1855553,
+      "sha256": "0189eff1f1912055a38fb8ecc66c53741471050afe629ed4bb69e8812e54989a",
+      "width": 2513,
+      "height": 2550,
+      "operation": "byte_identical_copy",
+      "sourceStatus": "source_approved_book_cover",
+      "use": "Referência histórica aprovada #98, selo à esquerda; não misturar versões no mesmo percurso."
+    },
+    {
+      "packagePath": "assets/amostra-s01-dupla-01-paginas-04-05.jpg",
+      "sourcePath": "C:\\Users\\Leonardo\\Desktop\\Work\\Baxhen\\products\\children-books\\10_books\\S01_christmas_davi\\08_final\\individual-pages\\S01_SP01_FINAL_v01.jpg",
+      "bytes": 4121896,
+      "sha256": "81a5d06e11eb788dc436fee2b298c7059d2d5d8b8fdcb9366e66e4e6ff95890a",
+      "width": 5026,
+      "height": 2550,
+      "operation": "byte_identical_copy",
+      "sourceStatus": "existing_print_derivative_sample_selection_proposed",
+      "use": "Primeira dupla com texto, páginas 4–5; derivado final do livro, recorte web proposto."
+    },
+    {
+      "packagePath": "assets/amostra-s01-dupla-02-paginas-06-07.jpg",
+      "sourcePath": "C:\\Users\\Leonardo\\Desktop\\Work\\Baxhen\\products\\children-books\\10_books\\S01_christmas_davi\\08_final\\individual-pages\\S01_SP02_FINAL_v01.jpg",
+      "bytes": 4646014,
+      "sha256": "5cbd5e0fee3636fc37f95343b1e4c79d34131b94cd0a8af26808c04dc19a776c",
+      "width": 5026,
+      "height": 2550,
+      "operation": "byte_identical_copy",
+      "sourceStatus": "existing_print_derivative_sample_selection_proposed",
+      "use": "Segunda dupla com texto, páginas 6–7; derivado final do livro, recorte web proposto."
+    },
+    {
+      "packagePath": "assets/amostra-s01-dupla-03-paginas-08-09.jpg",
+      "sourcePath": "C:\\Users\\Leonardo\\Desktop\\Work\\Baxhen\\products\\children-books\\10_books\\S01_christmas_davi\\08_final\\individual-pages\\S01_SP03_FINAL_v01.jpg",
+      "bytes": 2852552,
+      "sha256": "29c2d856ace6d2067ff23099e58b828822eefbccdd7d6b3356eb7ee6bab73722",
+      "width": 5026,
+      "height": 2550,
+      "operation": "byte_identical_copy",
+      "sourceStatus": "existing_print_derivative_sample_selection_proposed",
+      "use": "Terceira dupla com texto, páginas 8–9; derivado final do livro, recorte web proposto."
+    },
+    {
+      "packagePath": "assets/capa-b01-pt-referencia.webp",
+      "sourcePath": "C:\\Users\\Leonardo\\Desktop\\Work\\Baxhen\\products\\nerlev\\public\\books\\b01\\cover.webp",
+      "bytes": 418420,
+      "sha256": "0d871e51c777c6afdedc0d0f1e1902c956d8b467247614d73030bde5cda9c5e2",
+      "width": 2513,
+      "height": 2550,
+      "operation": "byte_identical_copy",
+      "sourceStatus": "existing_website_asset",
+      "use": "Capa PT já usada no website; apoio ao cartão B01, sem transportar a campanha S01 para esse livro."
+    }
+  ],
+  "excerpt": {
+    "sourcePath": "C:\\Users\\Leonardo\\Desktop\\Work\\Baxhen\\products\\children-books\\10_books\\S01_christmas_davi\\01_script\\approved\\roteiro-textual_v09_APPROVED.md",
+    "sourceSha256": "af855ce3933d2d72df28ff4af849658a6cade26867ca6558145c97281bf29cd9",
+    "spreads": [1, 2, 3],
+    "physicalPages": [4, 5, 6, 7, 8, 9],
+    "selectionStatus": "proposed_for_user_validation"
+  },
+  "excluded": [
+    "credentials",
+    "environment files",
+    "customer records",
+    "database dumps",
+    "complete book PDF"
+  ],
+  "notes": [
+    "Originals are preserved. Copies in the delivery ZIP have identical bytes.",
+    "Book-source approvals do not approve the website design.",
+    "No generated image, paid generation, publishing or app implementation."
+  ]
+}
