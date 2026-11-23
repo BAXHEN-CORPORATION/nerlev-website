@@ -4,14 +4,44 @@
     {
       "name": "prototipo-natal",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "4517", "--bind", "127.0.0.1", "--directory", "docs/design/natal-davi_prototipo_2026-11-23_v01"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4517",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "docs/design/natal-davi_prototipo_2026-11-23_v01"
+      ],
       "port": 4517
     },
     {
       "name": "prototipo-natal-v02",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "4518", "--bind", "127.0.0.1", "--directory", "docs/design/natal-davi_prototipo_2026-11-23_v02"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4518",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "docs/design/natal-davi_prototipo_2026-11-23_v02"
+      ],
       "port": 4518
+    },
+    {
+      "name": "prototipo-natal-v03",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4519",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "docs/design/natal-davi_prototipo_2026-11-23_v03"
+      ],
+      "port": 4519
     }
   ]
 }

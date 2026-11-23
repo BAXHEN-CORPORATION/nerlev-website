@@ -1,0 +1,162 @@
+{
+  "date": "2026-11-23",
+  "timezone": "Europe/Lisbon",
+  "prototypeVersion": "v02",
+  "result": "partial_validation_two_findings",
+  "scope": "Independent focused design/prototype validation; no application, database or deployment changes",
+  "browser": "in-app browser",
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "width": 390,
+      "height": 844
+    },
+    {
+      "width": 360,
+      "height": 800
+    }
+  ],
+  "findings": [
+    {
+      "id": "V02-01",
+      "priority": "high",
+      "summary": "P19 pickup code resolves to different fixed demo order in P20"
+    },
+    {
+      "id": "V02-02",
+      "priority": "medium",
+      "summary": "P18 shows Portugal pickup instructions when Brazil is selected"
+    }
+  ],
+  "sources": [
+    {
+      "path": ".claude/launch.json",
+      "sha256": "d4e4c859f8c697ce26ff2f52b6b343dbea07b7d19e70610db8e3581fd337e35c"
+    },
+    {
+      "path": "docs/design/natal-davi_prototipo_2026-11-23_v02/README.md",
+      "sha256": "34785aa1d08baeb365f88c520a1bd2bac0b0ac51d263cff3fe2b01aa2ecdb868"
+    },
+    {
+      "path": "docs/design/natal-davi_prototipo_2026-11-23_v02/index.html",
+      "sha256": "9cefcea90eceec2982488cf37841e3b76ef70f76d09217f5d0e05758aed4690d"
+    },
+    {
+      "path": "docs/design/natal-davi_prototipo_2026-11-23_v02/js/core.js",
+      "sha256": "87c0eff49e6c7aa0195898b6d96140ec31aca7a64b951ce536e67234de3bde7b"
+    },
+    {
+      "path": "docs/design/natal-davi_prototipo_2026-11-23_v02/js/data.js",
+      "sha256": "8f7cbc938e34fcb7c62ac1a350971eb34c99ec78a76bde41e0dfa0f82a1a95a4"
+    },
+    {
+      "path": "docs/design/natal-davi_prototipo_2026-11-23_v02/js/ui.js",
+      "sha256": "e4e152bc905ac4a23ae353fab5ea7619203d24dad7b5524b0873124389f9a2f7"
+    },
+    {
+      "path": "docs/design/natal-davi_prototipo_2026-11-23_v02/js/market.js",
+      "sha256": "f3ebe52af2a8ecff5747735010fdcc708f1fabb1890e64a7add818804eb92a7d"
+    },
+    {
+      "path": "docs/design/natal-davi_prototipo_2026-11-23_v02/js/pages-a.js",
+      "sha256": "06581e4fd38eac4fae1328e0590b21179bb2be11e1cece28a9f2e4343887a6a1"
+    },
+    {
+      "path": "docs/design/natal-davi_prototipo_2026-11-23_v02/js/pages-b.js",
+      "sha256": "cbb8cafc14f37cf5f23dbab0ded7f16d754f92c68094fb71a94aba58439ebdc8"
+    },
+    {
+      "path": "docs/design/natal-davi_prototipo_2026-11-23_v02/js/pages-c.js",
+      "sha256": "1e5d666264aef6282b4cd5990adc0ec269220e6994d1bdc76404d422fc909d82"
+    },
+    {
+      "path": "docs/design/natal-davi_prototipo_2026-11-23_v02/js/main.js",
+      "sha256": "cf828c3065100b3d3e35061360d2d8729b0aa4f613eea4dfd7b87a1752296773"
+    },
+    {
+      "path": "docs/design/natal-davi_prototipo_2026-11-23_v02/js/proto.js",
+      "sha256": "0e19df418fcfd16e46bff5ae02061b1fe811a073c4f7334d336ce302c60f646c"
+    },
+    {
+      "path": "docs/design/natal-davi_prototipo_2026-11-23_v02/locales/pt.js",
+      "sha256": "1a15f34815026eb84d1a235a11e8ccfabc31e94c917ce7942434c7924b0b82a2"
+    },
+    {
+      "path": "docs/design/natal-davi_prototipo_2026-11-23_v02/locales/en.js",
+      "sha256": "698463f7b845bc3db00d3ee59c6a15759646a491ab91e61374411f1386fd815e"
+    },
+    {
+      "path": "docs/design/natal-davi_prototipo_2026-11-23_v02/css/nerlev.css",
+      "sha256": "e70f0e32f110ba903a07e6d9cc7f20f2707efb86b809a6cb58330b3b31f263a3"
+    },
+    {
+      "path": "docs/design/natal-davi_prototipo_2026-11-23_v02/css/v02.css",
+      "sha256": "d9686797315660de22bdb81e3adc23fbeece20dd165d4f48dcc0e181892bbf79"
+    },
+    {
+      "path": "docs/design/natal-davi_prototipo_2026-11-23_v02/css/prototipo.css",
+      "sha256": "54c828340fde16de3207490ff305df99c56812bb386d45e9e3588139d090afb3"
+    }
+  ],
+  "deliverables": [
+    {
+      "path": "00-validacao.md",
+      "bytes": 9082,
+      "sha256": "3ebe20cac3135321bee1178a76b837918331d18b6b5a4059f84d11547049f6d8"
+    },
+    {
+      "path": "01-ajustes-claude-design.md",
+      "bytes": 3511,
+      "sha256": "99ab438cab379a0b171327652e0c18174a47402dccfa44f7e022b1dff86c8d7c"
+    },
+    {
+      "path": "evidencias/p02-miniaturas-corrigidas-360.jpg",
+      "bytes": 43669,
+      "sha256": "8f39107ad6207b360f39865b970f90b02eccf0d4b11d538f0201aad9bf96687b"
+    },
+    {
+      "path": "evidencias/p03-leitor-pagina-390.jpg",
+      "bytes": 64955,
+      "sha256": "aa1b98087f84fdddc3347f83ce790d861c55f4fd7cec91d7defacb8a530c4025"
+    },
+    {
+      "path": "evidencias/p05-passos-e-levantamento-360.jpg",
+      "bytes": 261405,
+      "sha256": "f7a1098d9cd4c9dfcf40d6d5718fea1b537f94fa679e742efc3ed7316e40bacb"
+    },
+    {
+      "path": "evidencias/p18-brasil-com-levantamento-portugal.jpg",
+      "bytes": 268148,
+      "sha256": "feee0b09a039a56c890a1d8c53728e583ef7c19c7398197a0510a3cd9e39c2c9"
+    },
+    {
+      "path": "evidencias/p19-joana-tres-exemplares-igreja-b.jpg",
+      "bytes": 234776,
+      "sha256": "ed683e46dc918c48c312e99259cfe425771bd0737197593ca0485fb1773fdd4c"
+    },
+    {
+      "path": "evidencias/p20-mesmo-codigo-maria-dois-igreja-a.jpg",
+      "bytes": 100467,
+      "sha256": "e08a456fc5b8cd49b97c626ff4586ebc26d5126add6e7e9ff709c65911b05c96"
+    },
+    {
+      "path": "observacoes-navegador.json",
+      "bytes": 4500,
+      "sha256": "edfd96e2db6bd756489761c5c772ec0de733b774b994f3f2a27b9eecdfe340c4"
+    }
+  ],
+  "limitations": [
+    "Not all documented states repeated",
+    "No real authentication, payment, database deduplication or concurrency validated",
+    "Amazon product destinations not verified commercially"
+  ],
+  "checks": {
+    "local_links": true,
+    "images": true,
+    "json": true,
+    "no_credentials_detected": true
+  }
+}

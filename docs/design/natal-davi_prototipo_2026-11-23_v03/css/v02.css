@@ -1,0 +1,111 @@
+/* v02 — país de compra, levantamento em igrejas, campanhas, acompanhamento, entregas e miniaturas corrigidas.
+   Usa os mesmos tokens de nerlev.css. */
+
+/* País de compra */
+.country-btn {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 12px; border-radius: 999px;
+  border: 1.5px solid var(--line-2); background: var(--paper); color: var(--blue); cursor: pointer;
+  font-family: var(--f-ui); font-size: .82rem; font-weight: 600; white-space: nowrap;
+}
+.country-btn .ico { width: 16px; height: 16px; color: var(--wine); }
+.country-btn:hover { border-color: var(--blue); }
+.country-prompt { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 14px; padding: 20px; border-radius: var(--radius-lg); border: 1.5px dashed var(--line-2); background: var(--paper); margin-bottom: 20px; color: var(--ink); }
+.country-prompt > .ico { width: 26px; height: 26px; color: var(--wine); }
+.country-prompt h3 { font-size: 1.25rem; color: var(--blue); }
+.country-prompt__row { display: flex; flex-wrap: wrap; gap: 10px; }
+.country-prompt__row .select { flex: 1 1 220px; width: auto; }
+.country-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-bottom: 14px; font-family: var(--f-ui); font-size: .9rem; color: var(--ink); }
+.country-line .ico { color: var(--wine); }
+.country-line .link-btn { min-height: 32px; padding: 0; font-size: .88rem; }
+.sec--blue .country-line, .sec--wine .country-line { color: var(--on-dark); }
+.sec--blue .country-line .ico, .sec--wine .country-line .ico { color: var(--wine-ink); }
+.synth { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px; background: var(--gold-soft); color: var(--blue-ink); font-family: var(--f-ui); font-size: .88rem; font-weight: 600; line-height: 1.35; margin: 0 0 18px; max-width: 100%; }
+.synth .ico { color: var(--wine); flex: none; }
+.synth { align-self: flex-start; }
+.hero__text .synth { margin: 0; }
+
+/* Campanha */
+.campaign-ribbon { background: var(--wine); color: var(--on-dark); font-family: var(--f-ui); font-size: .85rem; --focus: var(--wine-ink); }
+.campaign-ribbon .wrap { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; justify-content: space-between; padding-block: 8px; }
+.campaign-ribbon span { display: inline-flex; align-items: center; gap: 8px; }
+.campaign-ribbon a { color: var(--wine-ink); font-weight: 600; }
+.campaign-top { background: var(--sand); border-bottom: 1px solid var(--line); font-family: var(--f-ui); font-size: .9rem; }
+.campaign-top__in { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding-block: 10px; }
+
+/* Pontos de levantamento */
+.point { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; align-items: start; padding: 12px 0; }
+.point + .point { border-top: 1px solid var(--line); }
+.point > .ico { color: var(--wine); margin-top: 3px; }
+.point__name { font-family: var(--f-display); font-size: 1.15rem; color: var(--blue); font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.point--off .point__name { color: var(--muted); }
+.point-detail { padding: 14px 16px; border-radius: var(--radius); background: var(--sand); display: flex; flex-direction: column; gap: 6px; }
+.origin-note { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; padding: 12px 14px; border-radius: var(--radius); background: var(--info-bg); color: var(--blue-ink); }
+.radio-card--point strong { font-family: var(--f-ui); font-size: .98rem; color: var(--blue-ink); overflow-wrap: anywhere; }
+.before { font-family: var(--f-ui); font-weight: 600; font-size: .95rem; color: var(--blue-ink); padding: 12px 14px; border-radius: var(--radius); background: var(--sand); line-height: 1.45; }
+fieldset.panel.is-invalid { border-color: var(--error); }
+
+/* Passos compactos (telemóvel) */
+.steps-c p { font-family: var(--f-ui); font-size: .88rem; color: var(--muted); margin-bottom: 8px; }
+.steps-c p strong { color: var(--blue); }
+.steps-c__bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.steps-c__bar span { height: 5px; border-radius: 999px; background: var(--line-2); }
+.steps-c__bar span.on { background: var(--blue); }
+
+/* Como levantar */
+.howto { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
+.howto li { display: flex; flex-direction: column; gap: 8px; }
+.howto__n { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--wine); color: var(--on-dark); font-family: var(--f-ui); font-weight: 700; }
+.howto h3 { font-size: 1.15rem; }
+.howto p { font-size: .97rem; line-height: 1.5; }
+
+/* Miniaturas da amostra (uma ação por miniatura; estados separados do rótulo) */
+.thumbs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+.thumb { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.thumb__btn { display: flex; flex-direction: column; gap: 8px; width: 100%; padding: 0; background: none; border: 0; cursor: pointer; text-align: left; color: var(--blue); font-family: var(--f-ui); font-size: .85rem; font-weight: 600; border-radius: 4px; }
+.thumb__img { display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 5026 / 2550; border-radius: 3px; overflow: hidden; background: var(--sand-2); box-shadow: var(--shadow-soft); outline: 2px solid transparent; outline-offset: 3px; color: var(--muted); }
+.thumb__img img { width: 100%; height: 100%; object-fit: cover; }
+.thumb__img[data-state="loading"] { background: linear-gradient(100deg, var(--sand-2) 30%, #EFE6D6 50%, var(--sand-2) 70%); background-size: 300% 100%; animation: shimmer 1.6s ease-in-out infinite; }
+.thumb__img .ico { width: 28px; height: 28px; }
+.thumb__btn[aria-pressed="true"] .thumb__img { outline-color: var(--gold); }
+.thumb__label { line-height: 1.3; }
+.thumb__state { font-family: var(--f-ui); font-size: .78rem; color: var(--muted); line-height: 1.35; }
+.thumb__state .link-btn { min-height: 32px; padding: 0; font-size: .78rem; }
+
+/* Código de levantamento */
+.pickup-code { margin-top: 32px; padding: 24px; border-radius: var(--radius-lg); background: var(--paper); border: 2px solid var(--success); }
+.pickup-code h2 { font-size: 1.35rem; margin-bottom: 14px; }
+.pickup-code__row { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
+.qr-demo { width: 132px; height: 132px; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 2px dashed #8A939D; border-radius: 8px; background: repeating-linear-gradient(45deg, #ECEEF0 0 8px, #E4E7EA 8px 16px); font-family: system-ui, sans-serif; font-weight: 700; color: #2B3137; }
+.qr-demo small { font-weight: 600; font-size: .7rem; }
+.pickup-code__value { font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: 1.5rem; font-weight: 700; letter-spacing: .06em; color: var(--blue-ink); overflow-wrap: anywhere; }
+
+/* Área de entregas (P20) */
+.ops-bar { background: var(--blue-ink); color: var(--on-dark); font-family: var(--f-ui); font-size: .88rem; --focus: var(--gold); }
+.ops-bar__in { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; min-height: 56px; padding-block: 8px; }
+.ops-bar__brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; }
+.ops-bar__brand img { height: 30px; width: auto; background: var(--cream); border-radius: 6px; padding: 2px 4px; }
+.ops-bar__who { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; overflow-wrap: anywhere; }
+
+.bcard__foot .chip, .opt__top .chip, .campaign-top .chip { white-space: normal; }
+
+/* Linha do tempo com número variável de passos */
+.timeline { grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); }
+
+/* Marcações "a confirmar" recolhidas (para avaliar a dobra pública) */
+body.tbd-off .tbd { border: 0; background: none; padding: 0; color: inherit; font: inherit; }
+body.tbd-off .tbd__k { display: none; }
+body.tbd-off .tbd-block { border-style: solid; border-color: var(--line); background: var(--paper); }
+
+@media (max-width: 1079px) {
+  .country-btn--header { display: none; }
+  .howto { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .timeline { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 599px) {
+  .howto { grid-template-columns: minmax(0, 1fr); }
+  .thumbs { gap: 8px; }
+  .thumb__btn { font-size: .72rem; }
+  .thumb__state { font-size: .7rem; }
+  .synth { border-radius: var(--radius); }
+  .pickup-code__value { font-size: 1.2rem; }
+}

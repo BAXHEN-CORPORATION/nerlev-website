@@ -1,0 +1,69 @@
+{
+  "handoverBlocks": [
+    {
+      "code": "DEMO-PEND",
+      "deliveryActions": 0,
+      "message": "Código de levantamento\nDEMO-PEND\nQuem levanta\nPessoa Exemplo\nReferência do pedido\nP-DEMO-0002\nLivro\nEle tomou o meu lugar\nQuantidade\n1 exemplar\n\nPagamento pendente: não entregar.\n\nO pedido ainda não tem pagamento confirmado."
+    },
+    {
+      "code": "DEMO-PROD",
+      "deliveryActions": 0,
+      "message": "Código de levantamento\nDEMO-PROD\nQuem levanta\nPessoa Exemplo\nReferência do pedido\nP-DEMO-0003\nLivro\nEle tomou o meu lugar\nQuantidade\n3 exemplares\n\nAinda não está pronto: não entregar.\n\nO pagamento está confirmado, mas o lote deste pedido ainda não foi confirmado neste ponto."
+    },
+    {
+      "code": "DEMO-OUTRO",
+      "deliveryActions": 0,
+      "message": "Este código pertence a outro ponto de levantamento.\n\nNão entregue aqui. O comprador deve levantar na igreja escolhida no pedido."
+    },
+    {
+      "code": "DEMO-ENTR",
+      "deliveryActions": 0,
+      "message": "Código de levantamento\nDEMO-ENTR\nQuem levanta\nPessoa Exemplo\nReferência do pedido\nP-DEMO-0005\nLivro\nEle tomou o meu lugar\nQuantidade\n1 exemplar\n\nEste pedido já foi entregue.\n\nEntregue em 22/11/2026 18:40 por Responsável Exemplo. Não registe uma segunda entrega."
+    },
+    {
+      "code": "DEMO-CANC",
+      "deliveryActions": 0,
+      "message": "Código de levantamento\nDEMO-CANC\nQuem levanta\nPessoa Exemplo\nReferência do pedido\nP-DEMO-0006\nLivro\nEle tomou o meu lugar\nQuantidade\n2 exemplares\n\nPedido cancelado ou reembolsado: não entregar.\n\nA igreja não altera pagamentos nem reembolsos."
+    },
+    {
+      "code": "ABC-123",
+      "deliveryActions": 0,
+      "message": "Código não encontrado.\n\nConfira o código ou peça ao comprador para abrir a página do pedido."
+    }
+  ],
+  "formGates": [
+    {
+      "case": "País não escolhido",
+      "snapshot": "\n  - link \"Ele tomou o meu lugar\":\n    - /url: \"#pt-p02\"\n    - generic: Ele tomou o meu lugar\n  - generic: Comprar em pré-venda\n  - heading \"Primeiro, escolha o país de compra.\" [active] [level=1]\n  - paragraph: A pré-venda NerLev e o levantamento em igrejas funcionam em Portugal. Indique o país para continuarmos.\n  - group \"Onde quer comprar ou levantar o livro?\":\n    - heading \"Onde quer comprar ou levantar o livro?\" [level=3]\n    - paragraph: O país define as opções de compra. A história e a amostra estão sempre disponíveis.\n    - generic: País de compra\n    - combobox \"País de compra\":\n      - option \"Escolha o país\" [selected]\n      - option \"Portugal\"\n      - option \"Brasil\"\n      - option \"Angola\"\n      - option \"Moçambique\"\n      - option \"Cabo Verde\"\n      - option \"Espanha\"\n      - option \"França\"\n      - option \"Alemanha\"\n      - option \"Luxemburgo\"\n      - option \"Suíça\"\n      - option \"Reino Unido\"\n      - option \"Irlanda\"\n      - option \"Estados Unidos\"\n      - option \"Outro país\"\n    - button \"Ver opções\"\n  - paragraph: Nesta fase, a pré-venda NerLev está disponível em Portugal, com levantamento nos pontos participantes. Não há envio por correio.\n"
+    },
+    {
+      "case": "Ponto suspenso",
+      "result": {
+        "url": "#pt-p05--st-suspended"
+      }
+    },
+    {
+      "case": "Sem pontos ativos",
+      "snapshot": "\n  - link \"Ele tomou o meu lugar\":\n    - /url: \"#pt-p02\"\n    - generic: Ele tomou o meu lugar\n  - generic: Comprar em pré-venda\n  - heading \"Ainda não há igrejas participantes ativas.\" [active] [level=1]\n  - paragraph: Ainda não há igrejas participantes ativas.\n  - paragraph: A pré-venda só continua com um ponto de levantamento confirmado. Registe o seu interesse para ser avisado quando houver pontos.\n  - link \"Registar interesse — gratuito\":\n    - /url: \"#pt-p04\"\n  - link \"Ler a amostra\":\n    - /url: \"#pt-p03\"\n    - text: Ler a amostra\n"
+    }
+  ],
+  "sampleEnd": [
+    {
+      "pais": "PT",
+      "amazon": false,
+      "buyLocal": 1,
+      "documentWidth": 375,
+      "heading": "Quer continuar esta história?",
+      "viewport": 390
+    },
+    {
+      "pais": "BR",
+      "amazon": true,
+      "buyLocal": 0,
+      "documentWidth": 375,
+      "heading": "Quer continuar esta história?",
+      "viewport": 390
+    }
+  ],
+  "scope": "Focused browser checks on static prototype v02; no real backend, payment, private access or Amazon destinations verified."
+}
