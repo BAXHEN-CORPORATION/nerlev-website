@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "prototipo-natal",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "4517", "--bind", "127.0.0.1", "--directory", "docs/design/natal-davi_prototipo_2026-11-23_v01"],
+      "port": 4517
+    }
+  ]
+}
