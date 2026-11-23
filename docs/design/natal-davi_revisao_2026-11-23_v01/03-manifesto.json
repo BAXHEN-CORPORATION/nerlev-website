@@ -1,0 +1,111 @@
+{
+  "date": "2026-11-23",
+  "timezone": "Europe/Lisbon",
+  "scope": "Review and design revision request only; no changes to prototype or application",
+  "browser": "in-app browser",
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "width": 390,
+      "height": 844
+    },
+    {
+      "width": 360,
+      "height": 800
+    }
+  ],
+  "sources": [
+    {
+      "path": ".claude/launch.json",
+      "sha256": "d0873b6e6bff56f2ad6da6dc590dccbc8f6e4df3e60ac8a7302ef95a0951f600"
+    },
+    {
+      "path": "docs/design/natal-davi_prototipo_2026-11-23_v01/README.md",
+      "sha256": "4fed0c845a87d58c98c410f68df906171ae36047f7da31dd695eca3ab5a093d6"
+    },
+    {
+      "path": "docs/design/natal-davi_prototipo_2026-11-23_v01/index.html",
+      "sha256": "015e7070f9db3d3cb79e6f00ece1b621c57d36cc5ba2ff286b2c848cade4d033"
+    },
+    {
+      "path": "docs/design/natal-davi_prototipo_2026-11-23_v01/js/core.js",
+      "sha256": "79e1e5e708da3c39a02d176e5090eb3ec0fab82d40a91cd80d5114eb4728da89"
+    },
+    {
+      "path": "docs/design/natal-davi_prototipo_2026-11-23_v01/js/pages-a.js",
+      "sha256": "bb8890e7a4f0ccd0195829abee4d537f7e50de5fb5d7107c1160163c259e5660"
+    },
+    {
+      "path": "docs/design/natal-davi_prototipo_2026-11-23_v01/js/pages-b.js",
+      "sha256": "dbc0ecb730ef67b1e25c2a0a1bf6e8536807f4e92e97eb8d11e43b4ef6cebb7f"
+    },
+    {
+      "path": "docs/design/natal-davi_prototipo_2026-11-23_v01/js/ui.js",
+      "sha256": "5b915831243c8f9923e5abdb0adec4599a775660e74a61d19b5c4daa86c6dac9"
+    },
+    {
+      "path": "docs/design/natal-davi_prototipo_2026-11-23_v01/js/main.js",
+      "sha256": "7bda72df12ce0d5bdc78be91062942a4878dc195f99e8f6fc1444a9a5eaf0687"
+    },
+    {
+      "path": "docs/design/natal-davi_prototipo_2026-11-23_v01/js/data.js",
+      "sha256": "8f7cbc938e34fcb7c62ac1a350971eb34c99ec78a76bde41e0dfa0f82a1a95a4"
+    },
+    {
+      "path": "docs/design/natal-davi_prototipo_2026-11-23_v01/locales/pt.js",
+      "sha256": "bf1c2982e6f57e918ec7d38d53720ac1c59f92a7c2035fa3d3345a35934a034f"
+    },
+    {
+      "path": "docs/design/natal-davi_prototipo_2026-11-23_v01/css/nerlev.css",
+      "sha256": "e7dca0550ed94e5551d623e3a1ed7d5106c02dc29091740d855918039a5c9478"
+    }
+  ],
+  "deliverables": [
+    {
+      "path": "00-parecer.md",
+      "bytes": 9516,
+      "sha256": "3600519c3ecde29841bb98f2a885be5841c69283adfa7a9446b1e88f5871fb65"
+    },
+    {
+      "path": "01-pedido-de-revisao-claude-design.md",
+      "bytes": 8108,
+      "sha256": "666d1967c0875c274458e182b839621c6f7bb8f293d7c5d7eea6de68ff1fd192"
+    },
+    {
+      "path": "02-fluxo-igrejas-e-regras.md",
+      "bytes": 15795,
+      "sha256": "aa56d930eed728c827b68fcc8802d1de8a38e0824270e837553076b1552ddd41"
+    },
+    {
+      "path": "evidencias/p01-direcao-visual-1440.jpg",
+      "bytes": 109446,
+      "sha256": "8d33da9d727b86df662c6a0b9e203270956136a7b6b0bb5b3155841c135dd1b3"
+    },
+    {
+      "path": "evidencias/p02-miniaturas-360.jpg",
+      "bytes": 49598,
+      "sha256": "a50851884d1cf46fe268d5b6112ea652de568198c7a8425909a9f6aae8629dc2"
+    },
+    {
+      "path": "evidencias/p04-brasil-pre-venda-ainda-visivel.jpg",
+      "bytes": 162805,
+      "sha256": "566c0e14f1c3fd07290416256fc07d6b64f698faddee180894eacbab92990c61"
+    },
+    {
+      "path": "evidencias/p05-pre-venda-atual-1440.jpg",
+      "bytes": 218253,
+      "sha256": "e8b6033e347f8c1e8daa882e3f8224cc57d97c57ab817810f77259295a12027f"
+    }
+  ],
+  "checks": {
+    "page_matrix_P01_P17": true,
+    "proposed_P18_P20": true,
+    "local_links_valid": true,
+    "images_valid": true,
+    "no_credentials_detected": true
+  },
+  "coverage_limit": "Focused browser review; not an exhaustive audit of all states, locales or accessibility."
+}
