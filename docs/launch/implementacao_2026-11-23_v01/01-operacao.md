@@ -13,6 +13,14 @@
 
 O schema `nerlev` precisa estar configurado na Data API Supabase usada pela aplicação, mantendo tabelas/RPCs transacionais acessíveis somente ao serviço. Essa configuração e seu transporte PostgREST precisam de homologação no ambiente de teste. Não conceder acesso anónimo às tabelas de compradores.
 
+### TLS do PostgreSQL usado pelo Payload
+
+O template é `.env.local.example`. Quando o provedor exigir uma CA própria, configurar `PAYLOAD_DATABASE_CA` com o certificado **público** PEM completo fornecido por ele, mantendo os delimitadores `BEGIN CERTIFICATE` e `END CERTIFICATE`. A variável aceita várias linhas ou quebras escapadas como `\n`; não recebe caminho de arquivo, chave privada ou certificado em base64 sem os delimitadores PEM. Não colocar a URI de conexão nem certificados reais no git.
+
+Com essa CA definida, o pool usa `ssl: { ca, rejectUnauthorized: true }`. Antes de entregar a URI ao `pg`, o código remove os parâmetros `ssl*` e `uselibpqcompat` da query para que `sslmode=require`, `sslmode=verify-full` ou uma opção de desativação não substituam a CA e a validação explícitas. Host, porta, credenciais, banco e parâmetros que não são de SSL são preservados. [Comportamento do node-postgres](https://node-postgres.com/features/ssl).
+
+Sem CA, a configuração anterior é preservada, incluindo PostgreSQL local sem TLS. Em produção, usar a CA correta e manter a verificação de certificado e nome do servidor; não corrigir erros com `rejectUnauthorized: false` ou `NODE_TLS_REJECT_UNAUTHORIZED=0`. Os testes unitários conferem a configuração depois da análise pelo driver real, sem abrir conexões. A conexão e a cadeia do certificado do provedor ainda precisam ser conferidas no ambiente autorizado antes de executar migrações.
+
 ## Adicionar uma igreja e gerar a campanha
 
 Em `/admin`, criar a igreja com chave estável, nome, slug, país/localidade e participação confirmada. Registrar separadamente se divulga, recebe livros, ou ambos. Para levantamento, criar um ponto associado com endereço confirmado, contacto público, instruções e modalidade de agendamento. Publicar/ativar somente os dados combinados.

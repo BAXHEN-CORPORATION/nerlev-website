@@ -12,6 +12,12 @@ Stripe usa `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_ACCOUNT_ID` opc
 
 Eventos iniciais: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired`, `refund.created`, `refund.updated`, `refund.failed`, `charge.refunded` e os eventos de contestação relevantes. Selecionar somente os necessários no destino, com versão conferida. Nenhum ID Stripe dá acesso ao pedido; o retorno requer o token privado do cookie HttpOnly.
 
+Disputas são reconciliadas pelo estado atual de todos os objetos Stripe, não pelo indicador histórico `Charge.disputed`. Apenas `won` e `warning_closed` removem o bloqueio financeiro quando não há outro impedimento. Disputas abertas/perdidas/desconhecidas ou falha da consulta mantêm o pedido bloqueado. A resolução favorável devolve o pedido à preparação, invalida o código anterior e exige nova confirmação administrativa de pronto; não cria uma entrega ou um aviso de pronto automaticamente. Reembolsos continuam a bloquear entrega incompatível.
+
+A criação de Checkout exige pelo menos 31 minutos até `closingAt`: mínimo Stripe de 30 minutos mais 60 segundos de margem técnica. O valor enviado é `min(now + 24h, closingAt)`, arredondado para segundos e persistido na tentativa antes da chamada externa, para manter retries idempotentes. O fecho confirmado é 25/12/2026 às 23:59 em Europe/Lisbon (UTC nessa data); novos Checkout ficam indisponíveis na janela técnica final. Sessões abertas expiram no máximo nesse instante. Essa expiração não cancela uma liquidação assíncrona que já esteja em processamento; métodos e tratamento desse caso devem estar conferidos antes de live.
+
+As migrações incrementais `20261201220000_resolve_closed_disputes.sql` e `20261201221000_checkout_expiry.sql` precisam ser ensaiadas e aplicadas antes de ativar o gateway/worker atualizado no ambiente real. Nenhum build ou deploy executa essas migrações automaticamente. Tentativas históricas continuam legíveis; uma sessão antiga sem expiração registrada exige reconciliação, sem inventar um prazo local.
+
 ## Operação administrativa
 
 `getAdminCommerceOverview` apresenta estatísticas globais, os 500 pedidos mais recentes e os 500 lotes mais recentes. `recentLimit` sinaliza esse limite; não é um relatório paginado completo. Valores confirmados e reembolsados não representam saldo disponível, taxas ou lucro.
