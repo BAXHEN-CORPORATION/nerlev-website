@@ -92,6 +92,20 @@ export type InterestInput = InterestCommon &
     | { kind: 'country_news'; country: CountryCode }
   )
 
+/** Server-owned evidence stored in interest_receipts.submission; marketingConsent remains the validated boolean. */
+export interface InterestConsentSnapshot {
+  textVersion: string
+  locale: CommerceLocale
+  purpose: InterestInput['kind']
+  notice: string
+  submitLabel: string
+  marketing: { label: string; hint: string }
+}
+export type RegisteredInterestInput = InterestInput & {
+  privacyVersion: string
+  consent: InterestConsentSnapshot
+}
+
 export interface CreateCheckoutInput {
   offerId: string
   quantity: number

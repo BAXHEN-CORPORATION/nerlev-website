@@ -1,3 +1,4 @@
+import { createInterestConsentSnapshot } from '../domain/interest-consent'
 import { randomUUID } from 'node:crypto'
 import type { CommerceServices } from './ports'
 import type {
@@ -24,7 +25,8 @@ const accessExpiry = (now: Date) => new Date(now.getTime() + 90 * 86400000).toIS
 export async function registerInterest(services: CommerceServices, input: InterestInput) {
   if (input.website) throw new CommerceError('invalid_input')
   const offer = await services.directory.getOffer()
-  if (!offer?.privacyVersion || /draft|rascunho/i.test(offer.privacyVersion))
+  const privacyVersion = offer?.privacyVersion?.trim()
+  if (!privacyVersion || /draft|rascunho/i.test(privacyVersion))
     throw new CommerceError('unavailable')
   if (input.kind === 'portugal_interest' && input.preferredPickupPointKey)
     assertPickupAvailable(await services.directory.getPickupPoint(input.preferredPickupPointKey))
@@ -33,7 +35,12 @@ export async function registerInterest(services: CommerceServices, input: Intere
     if (!campaign || campaign.status !== 'active') throw new CommerceError('invalid_input')
   }
   const result = await services.repository.registerInterest(
-    { ...input, email: normalizeEmail(input.email) },
+    {
+      ...input,
+      email: normalizeEmail(input.email),
+      privacyVersion,
+      consent: createInterestConsentSnapshot(input.kind, input.locale),
+    },
     'R-' + randomUUID().replaceAll('-', '').slice(0, 16).toUpperCase(),
   )
   return { accepted: true as const, receiptReference: result.reference }

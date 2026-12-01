@@ -2,7 +2,7 @@ import type {
   CommerceOperationsStats,
   CreateCheckoutInput,
   FulfillmentBatchView,
-  InterestInput,
+  RegisteredInterestInput,
   NormalizedPayment,
   OutboxMessage,
   PaymentAttempt,
@@ -28,7 +28,10 @@ export interface OrderDraft {
   accessExpiresAt: string
 }
 export interface CommerceRepository {
-  registerInterest(input: InterestInput, receiptReference: string): Promise<{ reference: string }>
+  registerInterest(
+    input: RegisteredInterestInput,
+    receiptReference: string,
+  ): Promise<{ reference: string }>
   createOrder(draft: OrderDraft): Promise<StoredOrder>
   findOrderById(id: string): Promise<StoredOrder | null>
   findOrderByAccessHash(hash: string): Promise<StoredOrder | null>
