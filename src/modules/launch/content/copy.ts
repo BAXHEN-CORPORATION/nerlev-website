@@ -98,6 +98,9 @@ const pt = {
   optionalName: 'Nome',
   email: 'Email para acompanhamento',
   emailHint: 'Enviamos a confirmação e as informações do seu pedido.',
+  interestEmailHint: 'Enviamos a confirmação do seu interesse para este email.',
+  newsEmailHint:
+    'Enviamos a confirmação do registo e novidades do livro no seu país para este email.',
   required: 'obrigatório',
   optional: 'opcional',
   decrease: 'Diminuir quantidade',
@@ -304,6 +307,8 @@ const en: LaunchCopy = {
   optionalName: 'Name',
   email: 'Email for updates',
   emailHint: 'We send confirmation and order information here.',
+  interestEmailHint: 'We send confirmation of your interest to this email.',
+  newsEmailHint: 'We send registration confirmation and book news for your country to this email.',
   required: 'required',
   optional: 'optional',
   decrease: 'Decrease quantity',
@@ -507,6 +512,9 @@ const es: LaunchCopy = {
   optionalName: 'Nombre',
   email: 'Email de seguimiento',
   emailHint: 'Enviamos aquí la confirmación y la información del pedido.',
+  interestEmailHint: 'Enviamos la confirmación de su interés a este email.',
+  newsEmailHint:
+    'Enviamos la confirmación del registro y novedades del libro en su país a este email.',
   required: 'obligatorio',
   optional: 'opcional',
   decrease: 'Reducir cantidad',
@@ -711,6 +719,9 @@ const fr: LaunchCopy = {
   optionalName: 'Nom',
   email: 'Email de suivi',
   emailHint: 'Nous envoyons ici la confirmation et les informations de commande.',
+  interestEmailHint: 'Nous envoyons la confirmation de votre intérêt à cet email.',
+  newsEmailHint:
+    'Nous envoyons la confirmation de l’inscription et les nouvelles du livre dans votre pays à cet email.',
   required: 'obligatoire',
   optional: 'facultatif',
   decrease: 'Réduire la quantité',

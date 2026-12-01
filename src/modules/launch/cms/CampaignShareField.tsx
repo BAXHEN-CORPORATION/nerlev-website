@@ -4,17 +4,13 @@ import Image from 'next/image'
 import { useEffect, useId, useMemo, useState } from 'react'
 import { useFormFields } from '@payloadcms/ui'
 import QRCode from 'qrcode'
+import { absoluteUrl } from '@/shared/seo/site-url'
 
 export function CampaignShareField() {
   const slug = useFormFields(([fields]) => fields.slug?.value)
   const link = useMemo(() => {
     const safeSlug = typeof slug === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) ? slug : ''
-    return safeSlug
-      ? new URL(
-          `/pt/igrejas/${safeSlug}/natal`,
-          process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000',
-        ).toString()
-      : ''
+    return safeSlug ? absoluteUrl('pt', `/igrejas/${safeSlug}/natal`) : ''
   }, [slug])
   const [qr, setQr] = useState({ link: '', src: '' })
   const [message, setMessage] = useState({ link: '', text: '' })

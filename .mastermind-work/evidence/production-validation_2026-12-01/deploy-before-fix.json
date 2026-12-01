@@ -1,0 +1,11 @@
+{
+  "checkedAtUtc": "2026-12-01T21:35:52.8965231Z",
+  "site": "nerlev-website",
+  "domain": "nerlev.com",
+  "id": "6b0f39a170120f1d4d5e2304",
+  "state": "ready",
+  "branch": "main",
+  "commit": "62b23f6bc106e8b417bbcb8929af29fdf147b43a",
+  "publishedAt": "2026-12-01T21:19:39.195Z",
+  "source": "https://api.netlify.com/api/v1/sites/nerlev.com"
+}

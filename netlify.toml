@@ -5,6 +5,8 @@
 [build.environment]
   PNPM_VERSION = "10"
   NODE_VERSION = "24.22.3"
+  # Next.js inlines the public origin into metadata and client bundles during the build.
+  NEXT_PUBLIC_SITE_URL = "https://nerlev.com"
   # NEXT_PUBLIC_* are inlined into the client bundle by design (public, RLS-protected).
   SECRETS_SCAN_OMIT_KEYS = "NEXT_PUBLIC_POSTHOG_KEY,NEXT_PUBLIC_SUPABASE_ANON_KEY,NEXT_PUBLIC_POSTHOG_HOST,NEXT_PUBLIC_SUPABASE_URL"
   # Turbopack build cache is not served; it only holds server env snapshots.

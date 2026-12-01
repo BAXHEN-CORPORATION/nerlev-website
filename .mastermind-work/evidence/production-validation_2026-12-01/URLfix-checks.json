@@ -1,0 +1,98 @@
+{
+  "recordedAt": "2026-12-01T21:35:01.8036274Z",
+  "status": "frozen_checks_passed_awaiting_root_build_and_deployment",
+  "observedProductionIssue": {
+    "reportedBy": "root internal-browser QA",
+    "canonical": "http://localhost:3000/pt",
+    "hreflang": "four localhost URLs",
+    "thisAgentBrowsedProduction": false
+  },
+  "fix": {
+    "productionDefaultOrigin": "https://nerlev.com",
+    "developmentAndTestDefaultOrigin": "http://localhost:3000",
+    "explicitHttpOrHttpsOverridePreserved": true,
+    "overrideNormalizedToOrigin": true,
+    "netlifyBuildPublicOrigin": "https://nerlev.com",
+    "sharedConsumers": [
+      "canonical/hreflang/metadataBase",
+      "assets and JSON-LD URLs",
+      "quiz customer emails",
+      "commerce redirects and customer access URLs",
+      "Payload serverURL/CORS/CSRF",
+      "campaign sharing links and QR"
+    ],
+    "liveCheckoutGateChanged": false
+  },
+  "interestCopy": {
+    "languages": [
+      "pt",
+      "en",
+      "es",
+      "fr"
+    ],
+    "portugal": "confirmation of interest",
+    "international": "registration confirmation and book news in the chosen country",
+    "checkoutEmailHintUnchanged": true
+  },
+  "checks": {
+    "urlUnitTests": {
+      "file": "tests/unit/site-url.spec.ts",
+      "passed": 10,
+      "total": 10,
+      "externalServices": false
+    },
+    "cliRelativeImport": "passed: production without configured origin resolves https://nerlev.com; Payload and database were not loaded",
+    "focusedEslint": "passed, exit 0 for all eight TypeScript/TSX files",
+    "focusedPrettier": "passed, all eight TypeScript/TSX files use Prettier code style",
+    "typecheck": "passed, pnpm typecheck exit 0 after final source and copy edits",
+    "fullTestsAndBuild": "root will run after freeze",
+    "productionAfterDeployment": "pending root deployment and internal-browser recheck"
+  },
+  "scope": {
+    "commit": false,
+    "push": false,
+    "deploy": false,
+    "database": false,
+    "emailSend": false,
+    "checkout": false,
+    "rootQaJsonModified": false
+  },
+  "files": [
+    {
+      "path": "netlify.toml",
+      "sha256": "7acec321433c02bfe8dc97855c61ce22720dd25663da3266eb5186623f99574a"
+    },
+    {
+      "path": "src/shared/infrastructure/env/env.client.ts",
+      "sha256": "d79ad9a6e233cba2f29c932d287beb653ce1482b1593991c0c1b1b415afc861b"
+    },
+    {
+      "path": "src/shared/seo/site-url.ts",
+      "sha256": "3fff26855ce5ed46e907914e1afe56bf4212cb8ed4cdac2083eb01e559617162"
+    },
+    {
+      "path": "src/modules/commerce/infrastructure/services.ts",
+      "sha256": "8a0b2ceb928c153c5c003f08127c69c0593f78141cbae78a54613d13cccc07d2"
+    },
+    {
+      "path": "src/payload.config.ts",
+      "sha256": "6f9da8aa3ec7712274d149b837684df672e006e506504f12dde54ccc63bc4f16"
+    },
+    {
+      "path": "src/modules/launch/cms/CampaignShareField.tsx",
+      "sha256": "5cc30faebb95a160251486bf7e5cff729fb77ebad1a937b51bac3b3e165dd5ef"
+    },
+    {
+      "path": "src/modules/launch/content/copy.ts",
+      "sha256": "b246b726a5aa67e6489e4b67d945d4e46030b81b8fa01400c441d1c9a5619ef8"
+    },
+    {
+      "path": "src/modules/launch/ui/PurchaseForms.tsx",
+      "sha256": "5252ee63699e491bb9c32a63af3a63f72e7b5a0926b3026d5853055ff3d50d5d"
+    },
+    {
+      "path": "tests/unit/site-url.spec.ts",
+      "sha256": "19ffd3996fa21f0e3c3e93cbf31353f42a022e7afe16bffa73edd3e32c527b3d"
+    }
+  ]
+}

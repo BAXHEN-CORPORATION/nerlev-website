@@ -1,8 +1,7 @@
-import { publicEnv } from '@/shared/infrastructure/env/env.client'
+import { publicEnv } from '../infrastructure/env/env.client'
 import type { Locale } from '@/lib/i18n/routing'
 
-/** Absolute URL for a locale-prefixed path, built from NEXT_PUBLIC_SITE_URL — swap the
- * env var for the real domain once it exists, no code changes needed. */
+/** Localized URL using the configured public origin, shared by metadata and customer links. */
 export function absoluteUrl(locale: Locale, path = ''): string {
   const normalizedPath = path.startsWith('/') ? path : `/${path}`
   return `${publicEnv.NEXT_PUBLIC_SITE_URL}/${locale}${normalizedPath === '/' ? '' : normalizedPath}`

@@ -196,7 +196,7 @@ export function InterestForm({ context }: { context: LaunchContext }) {
             maxLength={254}
             required
           />
-          <span className="field__hint">{c.emailHint}</span>
+          <span className="field__hint">{local ? c.interestEmailHint : c.newsEmailHint}</span>
         </label>
         {local && (
           <>

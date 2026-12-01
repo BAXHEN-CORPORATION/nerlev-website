@@ -8,15 +8,26 @@ const optionalUrl = z.preprocess(
   (value) => (value === '' ? undefined : value),
   z.string().url().optional(),
 )
+const defaultSiteOrigin =
+  process.env.NODE_ENV === 'production' ? 'https://nerlev.com' : 'http://localhost:3000'
+const siteOrigin = z.preprocess(
+  (value) => (typeof value === 'string' && value.trim() === '' ? undefined : value),
+  z
+    .string()
+    .trim()
+    .url()
+    .refine((value) => /^https?:\/\//i.test(value), {
+      message: 'Site URL must use HTTP or HTTPS',
+    })
+    .transform((value) => new URL(value).origin)
+    .default(defaultSiteOrigin),
+)
 const publicSchema = z.object({
   NEXT_PUBLIC_SUPABASE_URL: optionalUrl,
   NEXT_PUBLIC_SUPABASE_ANON_KEY: optionalText,
   NEXT_PUBLIC_POSTHOG_KEY: optionalText,
   NEXT_PUBLIC_POSTHOG_HOST: optionalUrl,
-  NEXT_PUBLIC_SITE_URL: z.preprocess(
-    (value) => (value === '' ? undefined : value),
-    z.string().url().default('http://localhost:3000'),
-  ),
+  NEXT_PUBLIC_SITE_URL: siteOrigin,
 })
 
 const parsed = publicSchema.safeParse({

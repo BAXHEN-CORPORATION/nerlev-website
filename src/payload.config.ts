@@ -7,9 +7,10 @@ import { Resend } from 'resend'
 import { launchCollections } from './modules/launch/cms/collections'
 import { LaunchSettings } from './modules/launch/cms/settings'
 import { cmsDatabaseUrl, NERLEV_CMS_SCHEMA } from './modules/launch/cms/configuration'
+import { siteUrl } from './shared/seo/site-url'
 
 const directory = path.dirname(fileURLToPath(import.meta.url))
-const siteOrigin = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
+const siteOrigin = siteUrl()
 const recipient = (value: unknown): string => {
   if (typeof value === 'string') return value
   if (value && typeof value === 'object' && 'address' in value && typeof value.address === 'string')

@@ -1,5 +1,6 @@
 import 'server-only'
 import { createPayloadLaunchDirectory } from '@/modules/launch/infrastructure/payload-directory'
+import { siteUrl } from '@/shared/seo/site-url'
 import type { CommerceServices } from '../application/ports'
 import { createSupabaseCommerceRepository } from './supabase-commerce.repository'
 import { createCommerceSecurity } from './security'
@@ -21,13 +22,12 @@ export function createCommerceServices(): CommerceServices {
           priceId: env.STRIPE_PRICE_ID,
         })
       : null
-  const siteUrl = new URL(env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000').origin
   return {
     directory: createPayloadLaunchDirectory(),
     repository: createSupabaseCommerceRepository(),
     gateway,
     security,
-    siteUrl,
+    siteUrl: siteUrl(),
     paymentsEnabled: isCheckoutConfigured(),
     livePaymentsEnabled: env.NERLEV_LIVE_PAYMENTS_ENABLED === 'true',
     now: () => new Date(),
