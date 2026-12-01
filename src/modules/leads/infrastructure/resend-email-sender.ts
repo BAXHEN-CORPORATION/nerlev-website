@@ -5,23 +5,26 @@ import { serverEnv } from '@/shared/infrastructure/env/env.server'
 import type { EmailSender, QuizResultSummary } from '../application/email-sender'
 import { QuizResultEmail } from './emails/QuizResultEmail'
 
-// Sandbox sender — no verified domain in Resend yet (user decision, T4 plan). Only
-// delivers to the Resend account owner's own address until a domain is verified;
-// any other recipient will fail to send. Swap once a domain is verified.
-const FROM_ADDRESS = 'NerLev <onboarding@resend.dev>'
+const bookLabels: Record<string, string> = {
+  pt: 'Ver o livro',
+  en: 'View the book',
+  es: 'Ver el libro',
+  fr: 'Voir le livre',
+}
 
 export function createResendEmailSender(): EmailSender {
-  if (!serverEnv.RESEND_API_KEY) {
-    throw new Error('Missing RESEND_API_KEY — set it in .env.local to send emails.')
-  }
-  const resend = new Resend(serverEnv.RESEND_API_KEY)
-
   return {
     async sendQuizResultEmail(to: string, locale: string, summary: QuizResultSummary) {
+      // Configuration failure is a send failure, so the caller can preserve the saved lead.
+      const from = serverEnv.EMAIL_FROM
+      if (!serverEnv.RESEND_API_KEY || !from || from.includes('@resend.dev')) {
+        throw new Error('Transactional email sender is not configured')
+      }
+      const resend = new Resend(serverEnv.RESEND_API_KEY)
       const t = await getTranslations({ locale, namespace: 'results' })
-
-      const { error } = await resend.emails.send({
-        from: FROM_ADDRESS,
+      const result = await resend.emails.send({
+        from,
+        replyTo: 'baxhentech@gmail.com',
         to,
         subject: `${t('emailSubject')} — ${summary.themeLabel}`,
         react: QuizResultEmail({
@@ -30,13 +33,13 @@ export function createResendEmailSender(): EmailSender {
           tipsTitle: t('tipsTitle'),
           tips: summary.tips,
           bookTitle: summary.bookTitle,
-          bookCtaLabel: summary.bookAmazonUrl ? t('bookCta') : undefined,
-          bookAmazonUrl: summary.bookAmazonUrl,
+          bookCtaLabel: summary.bookUrl ? (bookLabels[locale] ?? 'View the book') : undefined,
+          bookUrl: summary.bookUrl,
           footer: t('emailFooter'),
         }),
       })
-
-      if (error) throw new Error(`Resend send failed: ${error.message}`)
+      if (result.error || !result.data?.id)
+        throw new Error('Transactional email provider unavailable')
     },
   }
 }

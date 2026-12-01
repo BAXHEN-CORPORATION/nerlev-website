@@ -1,0 +1,48 @@
+.nl-consent {
+  position: fixed;
+  z-index: 80;
+  right: 1rem;
+  bottom: 1rem;
+  width: min(36rem, calc(100% - 2rem));
+  padding: 1.25rem;
+  border: 1px solid #d7cbb9;
+  border-radius: 1rem;
+  background: #faf7f0;
+  color: #183a5b;
+  box-shadow: 0 12px 40px #183a5b24;
+  font-family: var(--font-launch-text), Georgia, serif;
+}
+.nl-consent h2 {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-launch-display), Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+.nl-consent p {
+  margin: 0;
+  line-height: 1.55;
+}
+.nl-consent__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+.nl-consent button {
+  padding: 0.7rem 1rem;
+  border: 1px solid #183a5b;
+  border-radius: 0.6rem;
+  background: transparent;
+  font:
+    600 0.8rem var(--font-launch-ui),
+    sans-serif;
+  cursor: pointer;
+}
+.nl-consent button:nth-child(2) {
+  background: #183a5b;
+  color: #fff;
+}
+.nl-consent button:focus-visible {
+  outline: 3px solid #d2a94b;
+  outline-offset: 3px;
+}

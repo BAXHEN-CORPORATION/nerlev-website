@@ -9,6 +9,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // `/r/*` is the Amazon redirect utility (spec §24) — not locale-prefixed content.
-  matcher: ['/((?!api|_next|r/|.*\\..*).*)'],
+  matcher: ['/((?!api|admin|_next|r/|.*\\..*).*)'],
 }

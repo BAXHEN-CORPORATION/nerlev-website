@@ -37,4 +37,14 @@ export const books: Book[] = [
       fr: 'https://www.amazon.fr/dp/B0HNV6G6DH',
     },
   },
+  {
+    id: 'S01', code: 'S01', slug: 'he-took-my-place-davi', editionLanguage: 'pt',
+    title: { pt: 'Ele tomou o meu lugar', en: 'Ele tomou o meu lugar', es: 'Ele tomou o meu lugar', fr: 'Ele tomou o meu lugar' },
+    subtitle: { pt: 'Uma história de Davi', en: 'Uma história de Davi', es: 'Uma história de Davi', fr: 'Uma história de Davi' },
+    author: 'Leonardo Rebouças Batista',
+    cover: { src: '/books/s01/cover-candidate-1200.jpg', width: 1200, height: 1218 },
+    // Registered editorial destinations; public buying still requires the CMS country/edition verification.
+    amazonUrl: 'https://www.amazon.es/dp/B0HRPJVH9S',
+    amazonUrlByLocale: { en: 'https://www.amazon.com/dp/B0HRPNB6K3' },
+  },
 ]

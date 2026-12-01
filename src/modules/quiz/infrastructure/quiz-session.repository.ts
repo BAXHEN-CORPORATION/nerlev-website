@@ -1,5 +1,5 @@
 import 'server-only'
-import { createServerSupabaseClient } from '@/shared/infrastructure/supabase/client'
+import { createServiceRoleSupabaseClient } from '@/shared/infrastructure/supabase/client'
 import type { ThemeId } from '@/shared/domain'
 import type { QuizAnswer } from '../domain'
 import type {
@@ -10,7 +10,7 @@ import type {
 } from '../application/quiz-repository'
 
 export function createSupabaseQuizSessionRepository(): QuizSessionRepository {
-  const supabase = createServerSupabaseClient()
+  const supabase = createServiceRoleSupabaseClient()
 
   return {
     async createSession(input: StartSessionInput) {

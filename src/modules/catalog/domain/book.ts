@@ -15,7 +15,9 @@ export interface Book {
   code: string
   slug: string
   /** Canonical theme_id this book addresses (spec §20.2). */
-  canonicalTheme: ThemeId
+  canonicalTheme?: ThemeId
+  /** Physical edition language when independent of the interface locale. */
+  editionLanguage?: Locale
   title: LocalizedText
   subtitle: LocalizedText
   author: string

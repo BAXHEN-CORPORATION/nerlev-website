@@ -1,10 +1,10 @@
 import 'server-only'
-import { createServerSupabaseClient } from '@/shared/infrastructure/supabase/client'
+import { createServiceRoleSupabaseClient } from '@/shared/infrastructure/supabase/client'
 import type { ConsentGrant, OpenFeedbackEntry } from '../domain'
 import type { FeedbackRepository } from '../application/feedback-repository'
 
 export function createSupabaseFeedbackRepository(): FeedbackRepository {
-  const supabase = createServerSupabaseClient()
+  const supabase = createServiceRoleSupabaseClient()
 
   return {
     async saveOpenFeedback(sessionId: string, locale: string, entry: OpenFeedbackEntry) {

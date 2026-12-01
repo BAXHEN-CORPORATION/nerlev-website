@@ -1,2 +1,9 @@
 # Preserve the received handoff bytes for SHA-256 verification.
 docs/launch/sources/nerlev-handoff_2026-11-15_v01.md -text
+
+# Mastermind records and evidence are byte-hashed; do not normalize their EOLs.
+.mastermind/** -text
+.mastermind-work/** -text
+
+# Payload-generated SQL templates retain the generator's indentation.
+src/modules/launch/cms/migrations/*.ts whitespace=-blank-at-eol,-space-before-tab

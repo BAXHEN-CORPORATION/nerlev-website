@@ -1,10 +1,10 @@
 import 'server-only'
-import { createServerSupabaseClient } from '@/shared/infrastructure/supabase/client'
+import { createServiceRoleSupabaseClient } from '@/shared/infrastructure/supabase/client'
 import type { AmazonClickInput } from '../domain'
 import type { AmazonClickRepository } from '../application/amazon-click-repository'
 
 export function createSupabaseAmazonClickRepository(): AmazonClickRepository {
-  const supabase = createServerSupabaseClient()
+  const supabase = createServiceRoleSupabaseClient()
 
   return {
     async logClick(input: AmazonClickInput) {

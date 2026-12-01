@@ -1,9 +1,9 @@
 import 'server-only'
-import { createServerSupabaseClient } from '@/shared/infrastructure/supabase/client'
+import { createServiceRoleSupabaseClient } from '@/shared/infrastructure/supabase/client'
 import type { LeadRepository } from '../application/lead-repository'
 
 export function createSupabaseLeadRepository(): LeadRepository {
-  const supabase = createServerSupabaseClient()
+  const supabase = createServiceRoleSupabaseClient()
 
   return {
     async upsertLead(email: string, locale: string) {

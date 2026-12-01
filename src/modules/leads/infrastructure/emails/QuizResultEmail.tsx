@@ -17,7 +17,7 @@ export interface QuizResultEmailProps {
   tips: string[]
   bookTitle?: string
   bookCtaLabel?: string
-  bookAmazonUrl?: string
+  bookUrl?: string
   footer: string
 }
 
@@ -28,7 +28,7 @@ export function QuizResultEmail({
   tips,
   bookTitle,
   bookCtaLabel,
-  bookAmazonUrl,
+  bookUrl,
   footer,
 }: QuizResultEmailProps) {
   return (
@@ -59,7 +59,7 @@ export function QuizResultEmail({
                   ))}
                 </ul>
 
-                {bookAmazonUrl && (
+                {bookUrl && (
                   <table
                     role="presentation"
                     cellPadding={0}
@@ -76,7 +76,7 @@ export function QuizResultEmail({
                           }}
                         >
                           <a
-                            href={bookAmazonUrl}
+                            href={bookUrl}
                             style={{
                               color: COLORS.warmCream,
                               textDecoration: 'none',

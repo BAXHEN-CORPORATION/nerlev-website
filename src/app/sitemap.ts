@@ -22,6 +22,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: absoluteUrl(locale, '/livros'),
       alternates: { languages: languageMap('/livros') },
     })
+    for (const path of [
+      '/missao',
+      '/ajuda',
+      '/parceiros',
+      '/termos',
+      '/privacidade',
+      '/livros/he-took-my-place-davi/amostra',
+    ]) {
+      entries.push({ url: absoluteUrl(locale, path), alternates: { languages: languageMap(path) } })
+    }
     for (const book of books) {
       entries.push({
         url: absoluteUrl(locale, `/livros/${book.slug}`),

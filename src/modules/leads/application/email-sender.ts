@@ -2,7 +2,7 @@ export interface QuizResultSummary {
   themeLabel: string
   tips: string[]
   bookTitle?: string
-  bookAmazonUrl?: string
+  bookUrl?: string
 }
 
 /** Port implemented by infrastructure (Resend) — spec §17-19 dependency rule. */

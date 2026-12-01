@@ -44,3 +44,14 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Machine-local Mastermind tooling and transient output.
+/.mastermind/plugins/installed.json
+/.mastermind-work/scripts/
+/.mastermind-work/**/*.log
+# Preserve the sanitized logs referenced by the final verification manifest.
+!/.mastermind-work/outbox/nerlev-execution-20261123/build.log
+!/.mastermind-work/outbox/nerlev-execution-20261123/final-lint.log
+!/.mastermind-work/outbox/nerlev-execution-20261123/final-test.log
+!/.mastermind-work/outbox/nerlev-execution-20261123/final-translations-check.log
+!/.mastermind-work/outbox/nerlev-execution-20261123/final-typecheck.log

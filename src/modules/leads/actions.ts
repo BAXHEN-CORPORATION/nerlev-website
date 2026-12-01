@@ -6,7 +6,7 @@
 
 import { z } from 'zod'
 import { isValidLocale } from '@/lib/i18n/routing'
-import { publicEnv } from '@/shared/infrastructure/env/env.client'
+import { absoluteUrl } from '@/shared/seo/site-url'
 import { assertWithinRateLimit } from '@/shared/rate-limit'
 import { getQuizResult } from '@/modules/quiz/actions'
 import { getThemeById } from '@/modules/quiz/definitions/v1'
@@ -32,7 +32,7 @@ export async function captureQuizLead(input: z.infer<typeof captureInputSchema>)
   const locale = parsed.locale
 
   if (parsed.website) {
-    return { leadId: 'honeypot' }
+    return { accepted: true as const }
   }
 
   await assertWithinRateLimit('lead_capture', { limit: 5, windowSeconds: 3600 })
@@ -45,7 +45,7 @@ export async function captureQuizLead(input: z.infer<typeof captureInputSchema>)
   const theme = getThemeById(result.primaryThemeId)
   const book = listBooks().find((b) => b.canonicalTheme === result.primaryThemeId)
 
-  const { leadId } = await captureLeadUseCase(
+  await captureLeadUseCase(
     {
       repository: createSupabaseLeadRepository(),
       emailSender: createResendEmailSender(),
@@ -61,12 +61,10 @@ export async function captureQuizLead(input: z.infer<typeof captureInputSchema>)
         tips: theme?.tips.map((tip) => tip[locale]) ?? [],
         bookTitle: book?.title[locale],
         // Absolute URL — this link is embedded in an email, relative paths don't work there.
-        bookAmazonUrl: book
-          ? `${publicEnv.NEXT_PUBLIC_SITE_URL}/r/${book.code.toLowerCase()}/amazon`
-          : undefined,
+        bookUrl: book ? absoluteUrl(locale, `/livros/${book.slug}`) : undefined,
       },
     },
   )
 
-  return { leadId }
+  return { accepted: true as const }
 }
