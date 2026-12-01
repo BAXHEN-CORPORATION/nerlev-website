@@ -5,6 +5,43 @@ export function cmsDatabaseUrl(): string | undefined {
   return process.env.PAYLOAD_DATABASE_URL || undefined
 }
 
+export interface CmsDatabasePoolConfig {
+  connectionString: string
+  ssl?: { ca: string; rejectUnauthorized: true }
+}
+
+/** Custom CA must remain authoritative after node-postgres parses the URI. */
+export function cmsDatabasePoolConfig(
+  connectionString = cmsDatabaseUrl() || 'postgresql://127.0.0.1:1/nerlev_disabled',
+  certificate = process.env.PAYLOAD_DATABASE_CA,
+): CmsDatabasePoolConfig {
+  const ca = certificate
+    ?.replace(/\\r\\n|\\n|\\r/g, '\n')
+    .replace(/\r\n?/g, '\n')
+    .trim()
+  // Keep the existing local/disabled configuration when no CA is supplied.
+  if (!ca) return { connectionString }
+  if (
+    !ca.startsWith('-----BEGIN CERTIFICATE-----') ||
+    !ca.endsWith('-----END CERTIFICATE-----') ||
+    ca.includes('PRIVATE KEY')
+  )
+    throw new Error('PAYLOAD_DATABASE_CA deve conter o certificado público PEM do provedor.')
+
+  let url: URL
+  try {
+    url = new URL(connectionString)
+    if (!['postgres:', 'postgresql:'].includes(url.protocol)) throw new Error()
+  } catch {
+    throw new Error('PAYLOAD_DATABASE_URL deve ser uma URI PostgreSQL válida.')
+  }
+  for (const key of [...url.searchParams.keys()]) {
+    if (key.toLowerCase().startsWith('ssl') || key.toLowerCase() === 'uselibpqcompat')
+      url.searchParams.delete(key)
+  }
+  return { connectionString: url.toString(), ssl: { ca, rejectUnauthorized: true } }
+}
+
 export function isCmsConfigured(): boolean {
   const connection = cmsDatabaseUrl()
   const secret = process.env.PAYLOAD_SECRET

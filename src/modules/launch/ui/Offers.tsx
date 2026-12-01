@@ -2,6 +2,7 @@ import { CampaignLink } from './CampaignLink'
 import type { Locale } from '@/lib/i18n/routing'
 import type { LaunchContext, PublicPickupPoint } from '@/modules/commerce/domain/types'
 import { launchCopy, money } from '../content/copy'
+import { presaleDisplay } from '../content/presale-display'
 import { publicSite } from '../content/site'
 import { CountryChooser } from './SiteHeader'
 import { Icon } from './Icon'
@@ -97,6 +98,7 @@ export function Offers({
         )}
       </div>
     )
+  const sale = presaleDisplay(context.offer, context.checkoutAvailable, locale)
   return (
     <div className="stack stack--lg">
       <CountryChooser locale={locale} country="PT" compact />
@@ -134,19 +136,27 @@ export function Offers({
             <p className="small">{c.freeNote}</p>
           </div>
         </article>
-        <article className={`opt ${context.checkoutAvailable ? 'opt--paid' : 'opt--closed'}`}>
+        <article className={`opt ${sale.canCheckout ? 'opt--paid' : 'opt--closed'}`}>
           <div className="opt__top">
             <span className="chip chip--interest">{c.presale}</span>
           </div>
-          <h3>{context.checkoutAvailable ? c.presale : c.closedTitle}</h3>
+          <h3>{sale.title}</h3>
           <p>{c.paidText}</p>
+          {sale.message && <p>{sale.message}</p>}
           <div className="opt__price">
             <strong>{money(context.offer.unitAmountMinor, locale)}</strong>
             <span>{c.perCopy}</span>
           </div>
           <p className="small">
-            {c.finalPrice} {c.deadline} {c.readiness}
+            {c.finalPrice} {sale.deadline} {c.readiness}
           </p>
+          {sale.sessionDeadline && <p className="small">{sale.sessionDeadline}</p>}
+          {sale.processingNote && (
+            <p className="small">
+              {sale.processingNote}{' '}
+              <CampaignLink href={`/${locale}/pedido/recuperar`}>{c.track}</CampaignLink>
+            </p>
+          )}
           <ul className="opt__list">
             <li>
               <Icon name="check" />
@@ -162,7 +172,7 @@ export function Offers({
             </li>
           </ul>
           <div className="opt__cta">
-            {context.checkoutAvailable ? (
+            {sale.canCheckout ? (
               <CampaignLink
                 className="btn btn--light btn--block"
                 href={`/${locale}/pre-venda${suffix}`}

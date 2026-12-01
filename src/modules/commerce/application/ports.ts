@@ -39,7 +39,12 @@ export interface CommerceRepository {
     expiresAt: string,
     notificationPayload: Record<string, unknown>,
   ): Promise<void>
-  beginAttempt(orderId: string, operationId: string, livemode: boolean): Promise<PaymentAttempt>
+  beginAttempt(
+    orderId: string,
+    operationId: string,
+    livemode: boolean,
+    expiresAtEpoch: number,
+  ): Promise<PaymentAttempt>
   attachCheckout(attemptId: string, sessionId: string, url: string): Promise<void>
   findAttemptBySession(sessionId: string): Promise<PaymentAttempt | null>
   applyPayment(
@@ -92,6 +97,7 @@ export interface PaymentGateway {
     attempt: PaymentAttempt,
     returnUrl: string,
     cancelUrl: string,
+    expiresAtEpoch: number,
   ): Promise<{ id: string; url: string }>
   getCheckout(sessionId: string): Promise<NormalizedPayment>
   verifyEvent(rawBody: string, signature: string): StripeInboxEvent

@@ -31,7 +31,8 @@ export function createStripePaymentGateway(config: {
           ? 'expired'
           : 'pending'
     let refundedMinor = 0,
-      refundPending = false
+      refundPending = false,
+      disputeResolved = false
     if (intentId) {
       const intent = await stripe.paymentIntents.retrieve(intentId, { expand: ['latest_charge'] })
       if (
@@ -47,7 +48,16 @@ export function createStripePaymentGateway(config: {
             ? intent.latest_charge
             : await stripe.charges.retrieve(chargeId)
         refundedMinor = charge.amount_refunded
-        if (charge.disputed) state = 'exception'
+        // Charge.disputed is historical, not the current dispute outcome.
+        // Check every dispute, including when that historical flag is false.
+        let foundDispute = false,
+          blockingDispute = false
+        for await (const dispute of stripe.disputes.list({ charge: chargeId, limit: 100 })) {
+          foundDispute = true
+          if (!['won', 'warning_closed'].includes(dispute.status)) blockingDispute = true
+        }
+        disputeResolved = foundDispute && !blockingDispute
+        if (blockingDispute || (charge.disputed && !foundDispute)) state = 'exception'
         for await (const refund of stripe.refunds.list({ charge: chargeId, limit: 100 })) {
           if (refund.status === 'pending' || refund.status === 'requires_action')
             refundPending = true
@@ -66,6 +76,7 @@ export function createStripePaymentGateway(config: {
       state,
       refundedMinor,
       refundPending,
+      disputeResolved,
     }
   }
   async function sessionForIntent(intentId: string): Promise<NormalizedPayment | null> {
@@ -77,7 +88,7 @@ export function createStripePaymentGateway(config: {
   }
   return {
     livemode,
-    async createCheckout(order, attempt, returnUrl, cancelUrl) {
+    async createCheckout(order, attempt, returnUrl, cancelUrl, expiresAtEpoch) {
       const metadata = { product: 'nerlev', order_id: order.id, attempt_id: attempt.id }
       let line: Stripe.Checkout.SessionCreateParams.LineItem
       if (config.priceId) {
@@ -113,11 +124,13 @@ export function createStripePaymentGateway(config: {
           payment_intent_data: { metadata },
           success_url: returnUrl,
           cancel_url: cancelUrl,
+          expires_at: expiresAtEpoch,
         },
         { idempotencyKey: 'nerlev:checkout:' + attempt.id },
       )
       if (
         !session.url ||
+        session.expires_at !== expiresAtEpoch ||
         session.amount_total !== order.totalAmountMinor ||
         session.currency?.toUpperCase() !== order.currency ||
         session.livemode !== attempt.livemode

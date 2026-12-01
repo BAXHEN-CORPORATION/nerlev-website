@@ -1,5 +1,10 @@
 import { describe, expect, it, vi } from 'vitest'
-import { calculateTotal, assertOfferPurchasable } from '../../src/modules/commerce/domain/rules'
+import {
+  calculateTotal,
+  assertOfferPurchasable,
+  checkoutExpiresAt,
+  CHECKOUT_CREATION_WINDOW_SECONDS,
+} from '../../src/modules/commerce/domain/rules'
 import { checkoutSchema } from '../../src/modules/commerce/application/schemas'
 import {
   createCheckout,
@@ -94,19 +99,18 @@ function services(): CommerceServices {
     createOrder: vi.fn().mockResolvedValue(order),
     findOrderByAccessHash: vi.fn().mockResolvedValue(order),
     registerInterest: vi.fn(),
-    beginAttempt: vi
-      .fn()
-      .mockResolvedValue({
-        id: 'attempt-1',
-        orderId: order.id,
-        operationId: input.operationId,
-        checkoutSessionId: null,
-        checkoutUrl: null,
-        status: 'created',
-        amountMinor: 3000,
-        currency: 'EUR',
-        livemode: false,
-      }),
+    beginAttempt: vi.fn().mockResolvedValue({
+      id: 'attempt-1',
+      orderId: order.id,
+      operationId: input.operationId,
+      checkoutSessionId: null,
+      expiresAtEpoch: Date.parse('2026-11-24T10:00:00Z') / 1000,
+      checkoutUrl: null,
+      status: 'created',
+      amountMinor: 3000,
+      currency: 'EUR',
+      livemode: false,
+    }),
     attachCheckout: vi.fn().mockResolvedValue(undefined),
     findOrderByPickupHash: vi
       .fn()
@@ -272,5 +276,125 @@ describe('private access and pickup', () => {
         pickupPointKeys: ['point-a'],
       }),
     ).toEqual({ kind: 'not_ready' })
+  })
+})
+
+describe('Checkout creation window and persisted expiry', () => {
+  const closingAt = '2026-12-25T23:59:00Z' // Europe/Lisbon is UTC on this date.
+  function nearClosing(secondsBefore: number) {
+    const s = services()
+    s.now = () => new Date(Date.parse(closingAt) - secondsBefore * 1000)
+    vi.mocked(s.directory.getOffer).mockResolvedValue({ ...offer, closingAt })
+    vi.mocked(s.repository.beginAttempt).mockImplementation(
+      async (_id, operationId, livemode, expiresAtEpoch) => ({
+        id: 'attempt-local-expiry',
+        orderId: order.id,
+        operationId,
+        livemode,
+        expiresAtEpoch,
+        checkoutSessionId: null,
+        checkoutUrl: null,
+        status: 'created',
+        amountMinor: 3000,
+        currency: 'EUR',
+      }),
+    )
+    return s
+  }
+  it('uses the earlier of 24 hours and the exact commercial cutoff', () => {
+    const now = new Date('2026-12-01T10:00:00Z')
+    expect(checkoutExpiresAt(closingAt, now)).toBe(Date.parse('2026-12-02T10:00:00Z') / 1000)
+    expect(checkoutExpiresAt(closingAt, new Date('2026-12-25T20:00:00Z'))).toBe(
+      Date.parse(closingAt) / 1000,
+    )
+    expect(CHECKOUT_CREATION_WINDOW_SECONDS).toBe(31 * 60)
+  })
+  it('allows exactly 31 minutes and sends the persisted cutoff to the gateway', async () => {
+    const s = nearClosing(31 * 60)
+    await createCheckout(s, input)
+    expect(s.repository.beginAttempt).toHaveBeenCalledWith(
+      order.id,
+      input.operationId,
+      false,
+      Date.parse(closingAt) / 1000,
+    )
+    const [call] = vi.mocked(s.gateway!.createCheckout).mock.calls
+    if (!call) throw new Error('Expected the Checkout gateway to be called')
+    expect(call[4]).toBe(Date.parse(closingAt) / 1000)
+  })
+  it.each([31 * 60 - 0.001, 30 * 60, 60, 0, -1])(
+    'rejects a new checkout %s seconds before cutoff before creating an order or attempt',
+    async (secondsBefore) => {
+      const s = nearClosing(secondsBefore)
+      await expect(createCheckout(s, input)).rejects.toThrow('offer_closed')
+      expect(s.repository.createOrder).not.toHaveBeenCalled()
+      expect(s.repository.beginAttempt).not.toHaveBeenCalled()
+      expect(s.gateway!.createCheckout).not.toHaveBeenCalled()
+    },
+  )
+  it('a retry in the final window or after closing cannot create a new order or Stripe session', async () => {
+    const s = nearClosing(2 * 3600)
+    await createCheckout(s, input)
+    s.now = () => new Date(Date.parse(closingAt) - 30 * 60 * 1000)
+    await expect(createCheckout(s, input)).rejects.toThrow('offer_closed')
+    s.now = () => new Date(Date.parse(closingAt) + 1)
+    await expect(createCheckout(s, input)).rejects.toThrow('offer_closed')
+    expect(s.repository.createOrder).toHaveBeenCalledOnce()
+    expect(s.repository.beginAttempt).toHaveBeenCalledOnce()
+    expect(s.gateway!.createCheckout).toHaveBeenCalledOnce()
+  })
+  it('stops before the Stripe side effect if storage latency crosses the safe window', async () => {
+    const s = nearClosing(31 * 60 + 10)
+    const attemptExpiry = Date.parse(closingAt) / 1000
+    vi.mocked(s.repository.beginAttempt).mockImplementation(async (_id, operationId, livemode) => {
+      s.now = () => new Date(Date.parse(closingAt) - (31 * 60 - 1) * 1000)
+      return {
+        id: 'attempt-local-expiry',
+        orderId: order.id,
+        operationId,
+        livemode,
+        expiresAtEpoch: attemptExpiry,
+        checkoutSessionId: null,
+        checkoutUrl: null,
+        status: 'created',
+        amountMinor: 3000,
+        currency: 'EUR',
+      }
+    })
+    await expect(createCheckout(s, input)).rejects.toThrow('offer_closed')
+    expect(s.gateway!.createCheckout).not.toHaveBeenCalled()
+  })
+  it('reuses the persisted expiry after an uncertain provider response, despite a later retry clock', async () => {
+    const s = services()
+    let persistedExpiry: number | null = null
+    vi.mocked(s.repository.beginAttempt).mockImplementation(
+      async (_id, operationId, livemode, proposedExpiry) => {
+        persistedExpiry ??= proposedExpiry
+        return {
+          id: 'attempt-stable',
+          orderId: order.id,
+          operationId,
+          livemode,
+          expiresAtEpoch: persistedExpiry,
+          checkoutSessionId: null,
+          checkoutUrl: null,
+          status: 'created',
+          amountMinor: 3000,
+          currency: 'EUR',
+        }
+      },
+    )
+    vi.mocked(s.gateway!.createCheckout).mockRejectedValueOnce(
+      new Error('local uncertain response'),
+    )
+    await expect(createCheckout(s, input)).rejects.toThrow('local uncertain response')
+    s.now = () => new Date('2026-11-23T10:01:00Z')
+    await createCheckout(s, input)
+    const calls = vi.mocked(s.gateway!.createCheckout).mock.calls
+    expect(calls).toHaveLength(2)
+    const [firstCall, secondCall] = calls
+    if (!firstCall || !secondCall) throw new Error('Expected both Checkout attempts to be called')
+    expect(firstCall[1].id).toBe(secondCall[1].id)
+    expect(firstCall[4]).toBe(secondCall[4])
   })
 })

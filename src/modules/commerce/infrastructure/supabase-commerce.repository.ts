@@ -69,11 +69,12 @@ export function createSupabaseCommerceRepository(): CommerceRepository {
         p_expires_at: expiresAt,
         p_payload: payload,
       }),
-    beginAttempt: (orderId, operationId, livemode) =>
-      rpc('begin_checkout_attempt', {
+    beginAttempt: (orderId, operationId, livemode, expiresAtEpoch) =>
+      rpc('begin_checkout_attempt_with_expiry', {
         p_order_id: orderId,
         p_operation_id: operationId,
         p_livemode: livemode,
+        p_expires_at: expiresAtEpoch,
       }),
     attachCheckout: (attemptId, sessionId, url) =>
       rpc('attach_checkout', { p_attempt_id: attemptId, p_session_id: sessionId, p_url: url }),

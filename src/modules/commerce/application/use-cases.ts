@@ -13,6 +13,7 @@ import {
   assertOfferPurchasable,
   assertPickupAvailable,
   calculateTotal,
+  checkoutExpiresAt,
   canDisplayPickupCode,
   canManagePoint,
   CommerceError,
@@ -58,6 +59,7 @@ export async function createCheckout(
     const campaign = await services.directory.getCampaign(input.campaignKey)
     if (!campaign || campaign.status !== 'active') throw new CommerceError('invalid_input')
   }
+  const expiresAtEpoch = checkoutExpiresAt(offer.closingAt, services.now())
   const accessToken = services.security.newToken()
   const hash = services.security.hashAccess(accessToken)
   const order = await services.repository.createOrder({
@@ -74,7 +76,13 @@ export async function createCheckout(
     order.id,
     input.operationId,
     services.gateway.livemode,
+    expiresAtEpoch,
   )
+  if (
+    !attempt.expiresAtEpoch ||
+    attempt.expiresAtEpoch > Math.floor(Date.parse(offer.closingAt!) / 1000)
+  )
+    throw new CommerceError('offer_closed')
   if (attempt.status === 'paid' || attempt.status === 'pending')
     throw new CommerceError('payment_pending')
   if (attempt.checkoutUrl && attempt.checkoutSessionId)
@@ -85,16 +93,16 @@ export async function createCheckout(
     }
   // Fresh state is checked again immediately before the external side effect.
   assertPickupAvailable(await services.directory.getPickupPoint(point.key))
-  assertOfferPurchasable(
-    await services.directory.getOffer(offer.id),
-    input.acceptedTermsVersion,
-    services.now(),
-  )
+  const currentOffer = await services.directory.getOffer(offer.id)
+  assertOfferPurchasable(currentOffer, input.acceptedTermsVersion, services.now())
+  if (attempt.expiresAtEpoch > Math.floor(Date.parse(currentOffer.closingAt!) / 1000))
+    throw new CommerceError('offer_closed')
   const session = await services.gateway.createCheckout(
     order,
     attempt,
     `${services.siteUrl}/${input.locale}/pagamento/resultado?session_id={CHECKOUT_SESSION_ID}`,
     `${services.siteUrl}/${input.locale}/pre-venda?cancelled=1`,
+    attempt.expiresAtEpoch,
   )
   await services.repository.attachCheckout(attempt.id, session.id, session.url)
   return {

@@ -5,9 +5,10 @@ import { CampaignLink } from './CampaignLink'
 import { useRef, useState, useSyncExternalStore, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
 import type { Locale } from '@/lib/i18n/routing'
-import type { CommerceErrorCode, LaunchContext } from '@/modules/commerce/domain/types'
+import type { CommerceErrorCode, LaunchContext, SalesOffer } from '@/modules/commerce/domain/types'
 import { registerLaunchInterest, startPresaleCheckout } from '@/modules/commerce/actions'
 import { launchCopy, money } from '../content/copy'
+import { presaleDeadline, presaleDisplay } from '../content/presale-display'
 import { publicSite } from '../content/site'
 import { PickupPointCard } from './Offers'
 import { ContactLinks } from './ContactLinks'
@@ -57,25 +58,38 @@ function Failure({
   locale,
   code,
   errors,
+  offer,
 }: {
   locale: Locale
   code: CommerceErrorCode | null
   errors?: Record<string, string>
+  offer?: SalesOffer
 }) {
   const c = launchCopy(locale)
   if (!code) return null
+  const sale = code === 'offer_closed' && offer ? presaleDisplay(offer, false, locale) : null
   return (
     <div className="notice notice--error" role="alert">
       <div>
         <p>
-          {code === 'invalid_input'
-            ? c.errorTitle
-            : code === 'payment_pending'
-              ? c.paymentPendingText
-              : code === 'unavailable'
-                ? c.unavailable
-                : c.genericError}
+          {sale
+            ? sale.title
+            : code === 'invalid_input'
+              ? c.errorTitle
+              : code === 'payment_pending'
+                ? c.paymentPendingText
+                : code === 'unavailable'
+                  ? c.unavailable
+                  : c.genericError}
         </p>
+        {sale && (
+          <>
+            <p>{sale.message}</p>
+            <p>{sale.deadline}</p>
+            {sale.sessionDeadline && <p>{sale.sessionDeadline}</p>}
+            {sale.processingNote && <p>{sale.processingNote}</p>}
+          </>
+        )}
         {errors && (
           <ul>
             {Object.keys(errors).map((field) => (
@@ -372,7 +386,7 @@ export function PresaleForm({
         })
       }}
     >
-      <Failure locale={locale} code={code} errors={errors} />
+      <Failure locale={locale} code={code} errors={errors} offer={context.offer} />
       <div className="flow">
         <div className="stack stack--lg">
           <section className="panel stack">
@@ -453,7 +467,7 @@ export function PresaleForm({
           <section className="panel stack">
             <h2>{c.conditions}</h2>
             <p>
-              {c.assured} {c.deadline}
+              {c.assured} {presaleDeadline(context.offer, locale)}
             </p>
             <p>
               {c.print} {c.christmasTiming}

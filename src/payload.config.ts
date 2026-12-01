@@ -6,7 +6,7 @@ import { postgresAdapter } from '@payloadcms/db-postgres'
 import { Resend } from 'resend'
 import { launchCollections } from './modules/launch/cms/collections'
 import { LaunchSettings } from './modules/launch/cms/settings'
-import { cmsDatabaseUrl, NERLEV_CMS_SCHEMA } from './modules/launch/cms/configuration'
+import { cmsDatabasePoolConfig, NERLEV_CMS_SCHEMA } from './modules/launch/cms/configuration'
 import { siteUrl } from './shared/seo/site-url'
 
 const directory = path.dirname(fileURLToPath(import.meta.url))
@@ -70,7 +70,7 @@ export default buildConfig({
   email: emailAdapter,
   db: postgresAdapter({
     pool: {
-      connectionString: cmsDatabaseUrl() || 'postgresql://127.0.0.1:1/nerlev_disabled',
+      ...cmsDatabasePoolConfig(),
       max: 3,
       connectionTimeoutMillis: 5000,
     },

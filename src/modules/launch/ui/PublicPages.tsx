@@ -5,6 +5,7 @@ import type { Book } from '@/modules/catalog/domain'
 import { coverFor } from '@/modules/catalog/domain'
 import type { LaunchContext } from '@/modules/commerce/domain/types'
 import { launchCopy } from '../content/copy'
+import { presaleDeadline, presaleDisplay } from '../content/presale-display'
 import { publicSite } from '../content/site'
 import { christmasSample } from '../content/sample'
 import { BookMockup } from './BookMockup'
@@ -404,7 +405,8 @@ export function ChristmasBookPage({ context }: { context: LaunchContext }) {
               <span className="eyebrow">{c.presale}</span>
               <h2>{c.assured}</h2>
               <p className="lead">
-                {c.deadline} {c.readiness}
+                {presaleDeadline(context.kind === 'portugal' ? context.offer : null, locale)}{' '}
+                {c.readiness}
               </p>
               <p>{c.christmasTiming}</p>
             </div>
@@ -565,6 +567,8 @@ export function CampaignPage({ context, slug }: { context: LaunchContext; slug: 
   const locale = context.locale,
     c = launchCopy(locale)
   const campaign = context.kind === 'portugal' ? context.campaign : null
+  const campaignSale =
+    context.kind === 'portugal' ? presaleDisplay(context.offer, false, locale) : null
   const origin = context.kind === 'international' ? context.campaignOrigin : campaign?.churchName
   if (context.kind === 'portugal' && !campaign)
     return <UnavailablePage locale={locale} title={c.unavailable} />
@@ -611,10 +615,10 @@ export function CampaignPage({ context, slug }: { context: LaunchContext; slug: 
       <section className="sec sec--paper">
         <div className="wrap stack stack--lg">
           <h2>{c.chooseOffer}</h2>
-          {campaign && campaign.status !== 'active' ? (
+          {campaign && campaignSale && campaign.status !== 'active' ? (
             <div className="notice notice--info">
               <p>
-                {c.closedTitle} {c.closedText}
+                {campaignSale.title} {campaignSale.message}
               </p>
             </div>
           ) : null}
@@ -768,6 +772,10 @@ export function TermsPage({ context }: { context: LaunchContext }) {
   const locale = context.locale,
     c = launchCopy(locale),
     ready = context.kind === 'portugal' && context.offer.legalReady
+  const sale =
+    context.kind === 'portugal'
+      ? presaleDisplay(context.offer, context.checkoutAvailable, locale)
+      : null
   const sections = [
     [
       c.seller,
@@ -785,7 +793,10 @@ export function TermsPage({ context }: { context: LaunchContext }) {
       </>,
     ],
     [c.interest, c.legalFree],
-    [c.presale, `${c.legalSupply} ${c.deadline} ${c.paidNotReady}`],
+    [
+      c.presale,
+      `${c.legalSupply} ${presaleDeadline(context.kind === 'portugal' ? context.offer : null, locale)} ${sale?.sessionDeadline ?? ''} ${sale?.processingNote ?? ''} ${c.paidNotReady}`,
+    ],
     [c.price, `${c.finalPrice} €10 ${c.perCopy}. ${c.transport}`],
     [c.pickup, `${c.noPost} ${c.appointment}`],
     [c.print, c.christmasTiming],

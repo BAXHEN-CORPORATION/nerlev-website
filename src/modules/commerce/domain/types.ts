@@ -190,6 +190,7 @@ export interface PaymentAttempt {
   orderId: string
   operationId: string
   checkoutSessionId: string | null
+  expiresAtEpoch: number | null
   checkoutUrl: string | null
   status: 'created' | 'open' | 'pending' | 'paid' | 'failed' | 'expired'
   amountMinor: number
@@ -208,6 +209,8 @@ export interface NormalizedPayment {
   state: 'paid' | 'pending' | 'failed' | 'expired' | 'exception'
   refundedMinor?: number
   refundPending?: boolean
+  /** True only after current Stripe disputes were all confirmed won or warning_closed. */
+  disputeResolved?: boolean
 }
 export interface StripeInboxEvent {
   id: string

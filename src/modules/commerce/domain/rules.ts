@@ -25,6 +25,18 @@ export function calculateTotal(unitAmountMinor: number, quantity: number): numbe
   if (!Number.isSafeInteger(total)) throw new CommerceError('invalid_input')
   return total
 }
+// Stripe requires at least 30 minutes at creation; one extra minute covers transport.
+export const CHECKOUT_CREATION_WINDOW_SECONDS = 31 * 60
+export function checkoutExpiresAt(closingAt: string | null, now: Date): number {
+  const nowMs = now.getTime(),
+    closingMs = closingAt ? Date.parse(closingAt) : NaN
+  if (!Number.isFinite(nowMs) || !Number.isFinite(closingMs))
+    throw new CommerceError('offer_closed')
+  const expiry = Math.min(Math.floor(nowMs / 1000) + 24 * 3600, Math.floor(closingMs / 1000))
+  if (expiry * 1000 - nowMs < CHECKOUT_CREATION_WINDOW_SECONDS * 1000)
+    throw new CommerceError('offer_closed')
+  return expiry
+}
 export function assertOfferPurchasable(
   offer: SalesOffer | null,
   termsVersion: string,
@@ -58,6 +70,7 @@ export function assertOfferPurchasable(
   )
     throw new CommerceError('offer_closed')
   if (termsVersion !== offer.termsVersion) throw new CommerceError('terms_changed')
+  checkoutExpiresAt(offer.closingAt, now)
 }
 export function assertPickupAvailable(
   point: PublicPickupPoint | null,

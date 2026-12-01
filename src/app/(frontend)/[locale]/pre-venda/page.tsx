@@ -8,11 +8,16 @@ import {
 } from '@/modules/launch/ui/page-context'
 import { launchCopy } from '@/modules/launch/content/copy'
 import { paymentCopy } from '@/modules/launch/content/payment-copy'
+import { presaleDisplay } from '@/modules/launch/content/presale-display'
 export const metadata = privateMetadata
 export default async function Presale(props: LaunchPageProps) {
   const { locale, context, query } = await launchPageContext(props)
   const c = launchCopy(locale),
     p = paymentCopy(locale)
+  const sale =
+    context.kind === 'portugal'
+      ? presaleDisplay(context.offer, context.checkoutAvailable, locale)
+      : null
   return (
     <SiteFrame locale={locale} country={context.country}>
       <main id="conteudo">
@@ -20,9 +25,7 @@ export default async function Presale(props: LaunchPageProps) {
           <div className="wrap">
             <div className="sec-head">
               <span className="eyebrow">{c.presale}</span>
-              <h1 id="h1">
-                {context.kind === 'portugal' && context.checkoutAvailable ? c.buy : c.closedTitle}
-              </h1>
+              <h1 id="h1">{sale?.canCheckout ? c.buy : (sale?.title ?? c.presale)}</h1>
               <p className="lead">{c.paidText}</p>
             </div>
             {query.cancelled === '1' && (
@@ -34,7 +37,7 @@ export default async function Presale(props: LaunchPageProps) {
                 </div>
               </div>
             )}
-            {context.kind === 'portugal' && context.checkoutAvailable ? (
+            {context.kind === 'portugal' && sale?.canCheckout ? (
               <PresaleForm context={context} />
             ) : (
               <Offers context={context} />

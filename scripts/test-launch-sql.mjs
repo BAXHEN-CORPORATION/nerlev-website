@@ -5,6 +5,16 @@ import path from 'node:path'
 import crypto from 'node:crypto'
 
 // All data is fictional and ephemeral. Never reads .env or a connection URL.
+// Writing evidence is opt-in. The default prints the report to stdout only.
+const evidenceSetting = process.env.NERLEV_SQL_EVIDENCE_PATH?.trim()
+const evidence = evidenceSetting ? path.resolve(evidenceSetting) : null
+if (evidence && fs.existsSync(evidence)) {
+  throw new Error('NERLEV_SQL_EVIDENCE_PATH must name a new file; existing evidence is preserved.')
+}
+function writeEvidence(report) {
+  fs.mkdirSync(path.dirname(evidence), { recursive: true })
+  fs.writeFileSync(evidence, JSON.stringify(report, null, 2) + '\n', { flag: 'wx' })
+}
 const db = await PGlite.create()
 const checks = []
 const sources = []
@@ -15,7 +25,6 @@ const scalar = async (sql, args = []) => (await query(sql, args))[0]?.value
 const rpc = async (name, args, casts) => scalar(`select nerlev.${name}(${args.map((_, i) => `$${i + 1}${casts?.[i] ? '::' + casts[i] : ''}`).join(',')}) as value`, args)
 const check = (name, condition) => { assert.ok(condition, name); checks.push(name) }
 const rejects = async (name, fn) => { await assert.rejects(fn); checks.push(name) }
-const evidence = path.resolve('.mastermind-work/evidence/sql-in-memory.json')
 let current = 'bootstrap'
 try {
   await db.exec(`create role anon; create role authenticated; create role service_role bypassrls;
@@ -170,6 +179,53 @@ try {
   const claimedNotices = await rpc('claim_commerce_notifications', [50], ['integer'])
   check('cancelled ready notices cannot be claimed for delivery', !claimedNotices.some(n => [moved.notificationId, refunded.notificationId, disputed.notificationId].includes(n.id)))
 
+  current = 'favorable dispute resolution and renewed administrative readiness'
+  await rpc('apply_stripe_payment', [{ ...disputed.payment, state: 'paid' }, 'evt-dispute-unverified-paid', {}], ['jsonb', 'text', 'jsonb'])
+  check('a generic paid snapshot cannot clear an existing dispute hold', await scalar(`select payment_status as value from nerlev.orders where id=$1`, [disputed.order.id]) === 'exception')
+  await rpc('apply_stripe_payment', [{ ...disputed.payment, state: 'paid', disputeResolved: true }, 'evt-dispute-won', {}], ['jsonb', 'text', 'jsonb'])
+  const resolvedOrder = (await query(`select payment_status,fulfillment_status,pickup_code_hash,pickup_code_version from nerlev.orders where id=$1`, [disputed.order.id]))[0]
+  check('a verified won dispute restores payment and administrative preparation only', resolvedOrder.payment_status === 'paid' && resolvedOrder.fulfillment_status === 'awaiting_supply')
+  check('resolving a dispute invalidates the obsolete collection code and rotates its version', resolvedOrder.pickup_code_hash === null && resolvedOrder.pickup_code_version === 2)
+  check('a resolved dispute does not permit delivery before readiness is confirmed again', (await rpc('deliver_order', [disputed.order.id, [point.key], 'local-operator', uuid()], ['uuid', 'text[]', 'text', 'uuid'])).kind === 'not_ready')
+  check('old ready notification stays cancelled after a dispute is won', await obsoleteNoticeCleared(disputed.notificationId))
+  await rpc('apply_stripe_payment', [{ ...disputed.payment, state: 'paid', disputeResolved: true }, 'evt-dispute-won', {}], ['jsonb', 'text', 'jsonb'])
+  await rpc('apply_stripe_payment', [{ ...disputed.payment, state: 'paid', disputeResolved: true }, 'evt-dispute-won-repeat', {}], ['jsonb', 'text', 'jsonb'])
+  check('replayed favorable resolution rotates the code and records resolution only once', await scalar(`select pickup_code_version as value from nerlev.orders where id=$1`, [disputed.order.id]) === 2 && Number(await scalar(`select count(*) as value from nerlev.order_events where order_id=$1 and event_type='dispute_resolved'`, [disputed.order.id])) === 1)
+  const resolvedBatch = await scalar(`select batch_id as value from nerlev.batch_allocations where order_id=$1 and active`, [disputed.order.id])
+  await rpc('mark_order_ready', [disputed.order.id, resolvedBatch, sha('dispute-new-code'), 'local-admin', { point, pickupCode: 'NEW-LOCAL-CODE' }], ['uuid', 'uuid', 'text', 'text', 'jsonb'])
+  check('administrator can mark the resolved order ready with a fresh code and notice', await scalar(`select fulfillment_status as value from nerlev.orders where id=$1`, [disputed.order.id]) === 'ready' && Number(await scalar(`select count(*) as value from nerlev.notification_outbox where deduplication_key=$1 and status='pending'`, ['ready:' + disputed.order.id + ':2'])) === 1)
+  check('resolved and newly ready order can be physically delivered', (await rpc('deliver_order', [disputed.order.id, [point.key], 'local-operator', uuid()], ['uuid', 'text[]', 'text', 'uuid'])).kind === 'delivered')
+  check('delivery remains unique after favorable dispute resolution', (await rpc('deliver_order', [disputed.order.id, [point.key], 'local-operator', uuid()], ['uuid', 'text[]', 'text', 'uuid'])).kind === 'already_delivered' && Number(await scalar(`select count(*) as value from nerlev.pickup_deliveries where order_id=$1`, [disputed.order.id])) === 1)
+  const partialDispute = await paidReadyOrder('partial-dispute')
+  await rpc('apply_stripe_payment', [{ ...partialDispute.payment, state: 'exception' }, 'evt-partial-dispute-open', {}], ['jsonb', 'text', 'jsonb'])
+  await rpc('apply_stripe_payment', [{ ...partialDispute.payment, state: 'paid', disputeResolved: true, refundedMinor: 1000 }, 'evt-partial-dispute-won', {}], ['jsonb', 'text', 'jsonb'])
+  const partialHeld = (await query(`select payment_status,fulfillment_status,pickup_code_version from nerlev.orders where id=$1`, [partialDispute.order.id]))[0]
+  check('winning a dispute does not bypass a partial-refund fulfillment hold', partialHeld.payment_status === 'partially_refunded' && partialHeld.fulfillment_status === 'on_hold' && partialHeld.pickup_code_version === 1)
+  check('payment synchronization RPC remains private after the replacement migration', await scalar(`select has_function_privilege('anon','nerlev.apply_stripe_payment(jsonb,text,jsonb)','EXECUTE') as value`) === false)
+
+  current = 'persisted Checkout expiry and idempotent retry'
+  const expiryDraft = { ...draft, input: { ...orderInput, operationId: uuid() }, accessHash: sha('expiry-access') }
+  const expiryOrder = await rpc('create_preorder', [expiryDraft], ['jsonb'])
+  const expiryOperation = uuid(), proposedExpiry = Math.floor(Date.now() / 1000) + 3600
+  await rejects('SQL rejects a newly proposed expiry under Stripe thirty-minute minimum', () => rpc('begin_checkout_attempt_with_expiry', [expiryOrder.id, expiryOperation, false, Math.floor(Date.now() / 1000) + 1799], ['uuid', 'uuid', 'boolean', 'bigint']))
+  check('invalid expiry does not create an attempt', Number(await scalar(`select count(*) as value from nerlev.payment_attempts where order_id=$1`, [expiryOrder.id])) === 0)
+  await rejects('SQL rejects expiry after the stored commercial cutoff', () => rpc('begin_checkout_attempt_with_expiry', [expiryOrder.id, expiryOperation, false, Math.floor(Date.parse(offer.closingAt) / 1000) + 1], ['uuid', 'uuid', 'boolean', 'bigint']))
+  const expiryAttempt = await rpc('begin_checkout_attempt_with_expiry', [expiryOrder.id, expiryOperation, false, proposedExpiry], ['uuid', 'uuid', 'boolean', 'bigint'])
+  const expiryRetry = await rpc('begin_checkout_attempt_with_expiry', [expiryOrder.id, expiryOperation, false, proposedExpiry + 60], ['uuid', 'uuid', 'boolean', 'bigint'])
+  check('Checkout expiry is persisted and unchanged across retries with a later proposed clock', expiryAttempt.id === expiryRetry.id && expiryAttempt.expiresAtEpoch === proposedExpiry && expiryRetry.expiresAtEpoch === proposedExpiry)
+  await rpc('attach_checkout', [expiryAttempt.id, 'cs_test_expiry_stable', 'https://checkout.stripe.com/local-only'], ['uuid', 'text', 'text'])
+  await rejects('test and live attempts cannot be mixed when retrieving persisted expiry', () => rpc('begin_checkout_attempt_with_expiry', [expiryOrder.id, expiryOperation, true, proposedExpiry], ['uuid', 'uuid', 'boolean', 'bigint']))
+  await db.query(`update nerlev.orders set offer_snapshot=jsonb_set(offer_snapshot,'{closingAt}',to_jsonb((now()+interval '20 minutes')::text)) where id=$1`, [expiryOrder.id])
+  await rejects('retry cannot obtain a fresh attempt beyond the narrowed creation window', () => rpc('begin_checkout_attempt_with_expiry', [expiryOrder.id, expiryOperation, false, proposedExpiry], ['uuid', 'uuid', 'boolean', 'bigint']))
+  check('a refused late retry preserves exactly the original attempt and Stripe session', Number(await scalar(`select count(*) as value from nerlev.payment_attempts where order_id=$1 and checkout_session_id='cs_test_expiry_stable'`, [expiryOrder.id])) === 1 && Number(await scalar(`select count(*) as value from nerlev.payment_attempts where order_id=$1`, [expiryOrder.id])) === 1)
+  const legacyDraft = { ...draft, input: { ...orderInput, operationId: uuid() }, accessHash: sha('legacy-expiry-access') }
+  const legacyOrder = await rpc('create_preorder', [legacyDraft], ['jsonb'])
+  const legacyAttempt = await rpc('begin_checkout_attempt', [legacyOrder.id, uuid(), false], ['uuid', 'uuid', 'boolean'])
+  await rpc('attach_checkout', [legacyAttempt.id, 'cs_test_legacy_no_expiry', 'https://checkout.stripe.com/local-only'], ['uuid', 'text', 'text'])
+  await rejects('a legacy session cannot silently receive an invented expiry', () => rpc('begin_checkout_attempt_with_expiry', [legacyOrder.id, uuid(), false, proposedExpiry], ['uuid', 'uuid', 'boolean', 'bigint']))
+  check('legacy attempt remains readable without fabricated expiry', (await rpc('commerce_attempt_payload', [legacyAttempt.id], ['uuid'])).expiresAtEpoch === null)
+  check('expiry RPC remains inaccessible to anonymous callers', await scalar(`select has_function_privilege('anon','nerlev.begin_checkout_attempt_with_expiry(uuid,uuid,boolean,bigint)','EXECUTE') as value`) === false)
+
   current = 'explicit administrative job recovery'
   const eventFixtures = [
     ['failed', 20, "now()-interval '1 minute'"],
@@ -231,9 +287,12 @@ try {
   const backupRestore = { status: 'pass', mechanism: 'PGlite dumpDataDir/loadDataDir', archiveBytes: archive.size, archivePersisted: false, data: 'fictional ephemeral fixtures only', productionBackupTested: false }
 
   const report = { status: 'pass', engine: 'PGlite 0.6.0 in-memory PostgreSQL', checkedAt: new Date().toISOString(), checks, sources, backupRestore, limitations: ['Backup/restore here uses native PGlite archives in memory; Supabase/pg_dump backup and production restoration remain pending.', 'Does not test Supabase/PostgREST transport or production database configuration.', 'PGlite serializes its connection; concurrent requests here do not replace a native multi-session PostgreSQL concurrency test.'], externalDatabaseAccessed: false }
-  fs.mkdirSync(path.dirname(evidence), { recursive: true }); fs.writeFileSync(evidence, JSON.stringify(report, null, 2) + '\n')
-  console.log(JSON.stringify({ status: report.status, checks: checks.length, migrations: sources.length, evidence: path.relative(process.cwd(), evidence) }, null, 2))
+  if (evidence) writeEvidence(report)
+  console.log(JSON.stringify(evidence ? { status: report.status, checks: checks.length, migrations: sources.length, evidence: path.relative(process.cwd(), evidence) } : report, null, 2))
 } catch (error) {
-  fs.mkdirSync(path.dirname(evidence), { recursive: true }); fs.writeFileSync(evidence, JSON.stringify({ status: 'fail', current, error: error.message, checks, sources, externalDatabaseAccessed: false }, null, 2) + '\n')
+  const report = { status: 'fail', current, error: error.message, checks, sources, externalDatabaseAccessed: false }
+  if (evidence) {
+    try { writeEvidence(report) } catch { console.error('SQL evidence not saved; existing files are preserved.') }
+  } else console.error(JSON.stringify(report, null, 2))
   console.error(`SQL check failed at ${current}: ${error.message}`); process.exitCode = 1
 } finally { await db.close() }
