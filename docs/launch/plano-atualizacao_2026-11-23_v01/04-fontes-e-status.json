@@ -1,0 +1,149 @@
+{
+  "date": "2026-11-23",
+  "timeZone": "Europe/Lisbon",
+  "status": "implementation_plan_prepared",
+  "scope": "NerLev website, S01 launch, interests, Stripe, church management and pickup",
+  "confirmed": {
+    "unitPriceMinor": 1000,
+    "currency": "EUR",
+    "directMarket": "PT",
+    "paymentProvider": "stripe",
+    "firstPickup": "Unanimis Setúbal",
+    "campaignClosesOn": "2026-12-25",
+    "closingTime": null,
+    "fulfillmentWithoutMinimumSales": true,
+    "transportToPickupPaidBySeller": true
+  },
+  "proposed": {
+    "cms": "Payload subject to compatibility and isolation proof",
+    "schemas": [
+      "nerlev",
+      "nerlev_cms"
+    ],
+    "checkout": "Stripe-hosted per order",
+    "delivery": "whole order, authenticated pickup, once only"
+  },
+  "baseline": {
+    "activeLocales": [
+      "pt",
+      "en",
+      "es",
+      "fr"
+    ],
+    "defaultLocale": "en",
+    "next": "16.3.6",
+    "nodeHostingMajor": "22",
+    "applicationCatalog": [
+      "B01"
+    ],
+    "prototypeLocalesReviewed": [
+      "pt",
+      "en"
+    ],
+    "architectureDocumentNeedsRefresh": true
+  },
+  "localSources": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "63f2c50380ed6303237cce215ce27af1d620d094c215e28d1b1538a3c070e3bb"
+    },
+    {
+      "path": "package.json",
+      "sha256": "d631ebeff29dd69a6f1b3fbc282b4b4ba78047f2fd698078b2cccc181fd49f6f"
+    },
+    {
+      "path": "netlify.toml",
+      "sha256": "63d3b531ac07ea3cb928afb327e8fb96076d174e9ed5ed34cab3af30b7d1fcb0"
+    },
+    {
+      "path": "docs/architecture/IMPLEMENTATION.md",
+      "sha256": "e70998f026c914352d66e4c85f6e5e0e8b088ccad5b7dd90a06847cf4159675b"
+    },
+    {
+      "path": "docs/architecture/ADR-007-content-in-git.md",
+      "sha256": "69a21b67591a75b652af64164b8dbacf6386d6a629cb954357059b255363adcc"
+    },
+    {
+      "path": "docs/launch/dados-e-backoffice_2026-11-23_v01/00-dados-confirmados.md",
+      "sha256": "66daf663a8d159a879c525ba1366f71713834f5bb6061ee8838828115f0692d8"
+    },
+    {
+      "path": "docs/launch/dados-e-backoffice_2026-11-23_v01/01-payload-e-cadastro-igrejas.md",
+      "sha256": "14d0553b05614f3674308be0abb8cb215f9dc0859a496575f3e02fe4c416e20b"
+    },
+    {
+      "path": "docs/launch/dados-e-backoffice_2026-11-23_v01/02-dados-iniciais.json",
+      "sha256": "7c793a2874ed346ad8191f30be8370669ec416454708a718cf0f59cfda66eff5"
+    },
+    {
+      "path": "docs/launch/dados-e-backoffice_2026-11-23_v01/04-fontes-e-validacao.json",
+      "sha256": "2f2de8e27e6602b7d8269b4442041d3ca751ef3ca62cded7243315589c5ceea6"
+    },
+    {
+      "path": "docs/design/natal-davi_prototipo_2026-11-23_v04/README.md",
+      "sha256": "970fff7632ac31a331dbb35614492bcba82b9c837107916bfd5e529c836219e6"
+    },
+    {
+      "path": "src/lib/i18n/routing.ts",
+      "sha256": "2edc9ed70501ffebda96f842945ba9df2be87b38aad8c2045f2294f1ff291394"
+    },
+    {
+      "path": "src/modules/catalog/domain/books.ts",
+      "sha256": "a7ec5bb44e8799eb8080ad835165492083e30dbcdfdd3ad1a48217b962647e18"
+    },
+    {
+      "path": "src/app/[locale]/layout.tsx",
+      "sha256": "a131e69641d93b8e078fc4496a3f7b444f5107218936674f73f6836602565714"
+    },
+    {
+      "path": "src/app/r/[book]/amazon/route.ts",
+      "sha256": "7068d30f5d159a0650f16d9df41d6d2400580c40ef57efb7c163509d8951d6d2"
+    },
+    {
+      "path": "src/shared/infrastructure/supabase/client.ts",
+      "sha256": "c6a764b7bf98622cad89d8c435fe89dc91161af3832158b9c94af55743db7933"
+    },
+    {
+      "path": "src/modules/analytics/ui/PostHogProvider.tsx",
+      "sha256": "b064f38db0c63ecb5790e6070a1a4d10da03624ebf068d1fc623e55eedf06bed"
+    }
+  ],
+  "officialSourcesConsulted": [
+    "https://docs.stripe.com/checkout/quickstart",
+    "https://docs.stripe.com/checkout/fulfillment.md?ui=full-page",
+    "https://docs.stripe.com/webhooks",
+    "https://docs.stripe.com/api/idempotent_requests",
+    "https://docs.stripe.com/api/events/types",
+    "https://docs.stripe.com/refunds",
+    "https://payloadcms.com/docs/getting-started/installation",
+    "https://payloadcms.com/docs/database/postgres",
+    "https://payloadcms.com/docs/local-api/access-control",
+    "https://github.com/payloadcms/payload/blob/main/LICENSE.md",
+    "https://docs.netlify.com/build/functions/scheduled-functions/",
+    "https://resend.com/docs/dashboard/domains/introduction"
+  ],
+  "deliverableHashes": {
+    "00-plano-geral.md": "e6a7629c6ebcd27a78517400de2ceaf2e726e8f7f767bc3239dbab36c291c776",
+    "01-paginas-e-painel.md": "eee25e2310464a4ab85c3b0492deffd0a545bf033344704fc3804651122f318a",
+    "02-dados-stripe-e-operacao.md": "738b80a9b21f2de509980ad93e414643e77906837af171de1e118bafac3c9930",
+    "03-backlog-e-validacao.md": "38a0e197920fa756c3d6386eeabf1dedb3914e7c464a9d2bec40dd6e3431d3fb"
+  },
+  "planChecks": {
+    "phases": 9,
+    "backlogItems": 34,
+    "publicScreensIncludingCheckout": 21,
+    "localLinksCheckedOnCopy": true,
+    "sourceFilesPresent": true
+  },
+  "workPerformedThisTurn": {
+    "documentationOnly": true,
+    "applicationCodeChanged": false,
+    "cmsInstalled": false,
+    "databaseChanged": false,
+    "stripeConfigured": false,
+    "paymentEnabled": false,
+    "sitePublished": false,
+    "testsExecuted": false,
+    "designApprovalInferred": false
+  }
+}

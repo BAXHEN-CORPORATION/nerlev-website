@@ -1,0 +1,49 @@
+{
+  "engine": "PGlite 0.6.0",
+  "socket": "127.0.0.1:55432",
+  "ephemeral": true,
+  "startedAt": "2026-11-23T21:32:58.698Z",
+  "migrations": [
+    {
+      "file": "20260928131006_create_nerlev_schema.sql",
+      "sha256": "172b84474131a263447732d76254e83f32e3202843f58c0c0a7a2333bc10ea0d"
+    },
+    {
+      "file": "20260928151845_quiz_tables.sql",
+      "sha256": "8f5dc7e31ea24dae8c4a1fc2d02f220738aa0b9666158721c86df50034ca30ad"
+    },
+    {
+      "file": "20260928162959_quiz_tables_grants.sql",
+      "sha256": "6cabdcae0c9c150c2299b0c75ad0d3543ee6a688a53de2bc6a61798f525a8eb3"
+    },
+    {
+      "file": "20260928165608_feedback_tables_and_views.sql",
+      "sha256": "b7fd2b1abb794af1353013ec905000e442ffe9b5ec7227f30338acb24598e23f"
+    },
+    {
+      "file": "20260928185643_leads_tables.sql",
+      "sha256": "5ea14ef6f1a32499ecd6ae5d9fb937a3f5baaf64ed52a227a1c0218083eda89f"
+    },
+    {
+      "file": "20260928193104_amazon_clicks.sql",
+      "sha256": "a3a16fa43a6507a0c4ee0057cc0c83c998a4ab6796f7682dac6c5d26625f98cd"
+    },
+    {
+      "file": "20260928213650_rate_limits.sql",
+      "sha256": "3faf4178cd3ba5b3c8a027cb9f615faffeb6e53094122fc52dd4a7639f0a3725"
+    },
+    {
+      "file": "20260928224149_rate_limits_grants.sql",
+      "sha256": "2d9d0a5bae2a03a8c78878ee53b143fd964290476df9e7ae5ef1610eb77e25a7"
+    },
+    {
+      "file": "20261123213000_restrict_legacy_leads.sql",
+      "sha256": "3172414caf9b6e8362cab531107bb31a5ce2b43a18a29cd6108c215d062deb1b"
+    },
+    {
+      "file": "20261123213100_launch_commerce.sql",
+      "sha256": "26ff6371f991e0507d16fb245033ef873d9a844143d07d8764a843d00c9cb4a1"
+    }
+  ],
+  "externalDatabaseAccessed": false
+}

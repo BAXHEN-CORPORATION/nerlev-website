@@ -1,0 +1,45 @@
+{
+  "checkedAt": "2026-11-23T21:51:31.551Z",
+  "requiredSections": [
+    "Implementation",
+    "Files",
+    "Verification",
+    "Limitations"
+  ],
+  "contentHash": "9b3d35d14ebc5adcb91d8ee97daa50cb71bd4cfd99c36faf930175d5bf0e8d18",
+  "inputs": [
+    {
+      "ref": "docs/launch/implementacao_2026-11-23_v01/00-entrega.md",
+      "hash": "652d35e6b64fac623785e8909260b9f764f58abed6979fc134699cb990ecc4e1"
+    },
+    {
+      "ref": "docs/launch/implementacao_2026-11-23_v01/01-operacao.md",
+      "hash": "43b83aab5a3e13c363490902de4f2168a0549c1d436477952cf8f2b6fa6445b0"
+    },
+    {
+      "ref": "docs/launch/implementacao_2026-11-23_v01/02-homologacao.md",
+      "hash": "983ba554937ddc7f79b26344a18e57b9574fb91d64f5d46ce30c48cf6cfbe20a"
+    },
+    {
+      "ref": ".mastermind-work/evidence/final-checks.json",
+      "hash": "b34e509edb89e669165a416707b68572a760c07de7fb6f0f963ae8d2e02542dd"
+    },
+    {
+      "ref": ".mastermind-work/evidence/sql-in-memory.json",
+      "hash": "4a250f926cc5ff11d624e75d495e2a25df5abe211180fc9eda5f439313e07292"
+    },
+    {
+      "ref": ".mastermind-work/evidence/cms-local-proof.json",
+      "hash": "85cba308b2b188ee69c1e730dd7d24193147bf0dbd20fd4437b44f016f40eb8f"
+    },
+    {
+      "ref": ".mastermind-work/evidence/browser-observations.json",
+      "hash": "6688705509fa107ddef4ec080d9c3234711aacbbdb54e99b1d28cbf864ace39c"
+    },
+    {
+      "ref": ".mastermind-work/evidence/source-manifest.json",
+      "hash": "9ba111fc7e6a2574c3ac61d05259dd40b79bdec7f816ccc990d14ad3d7ad9375"
+    }
+  ],
+  "pass": true
+}

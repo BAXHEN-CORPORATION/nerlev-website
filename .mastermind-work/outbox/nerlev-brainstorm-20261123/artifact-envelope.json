@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "workPackageId": "nerlev-brainstorm-20261123",
+  "artifactId": "brainstorm-output",
+  "artifactType": "document",
+  "contentPath": ".mastermind-work/outbox/nerlev-brainstorm-20261123/artifact.md",
+  "contentHash": "d1798e3a4b76c28a78f8e84623f322ede81ff7437fa9ba9ca4930e3e1763eb70",
+  "producedBy": {
+    "sessionId": "nerlev-launch-20261123",
+    "host": "codex",
+    "skills": []
+  },
+  "inputRefs": [
+    {
+      "ref": "docs/launch/plano-atualizacao_2026-11-23_v01/00-plano-geral.md",
+      "hash": "e6a7629c6ebcd27a78517400de2ceaf2e726e8f7f767bc3239dbab36c291c776"
+    },
+    {
+      "ref": "docs/launch/plano-atualizacao_2026-11-23_v01/01-paginas-e-painel.md",
+      "hash": "eee25e2310464a4ab85c3b0492deffd0a545bf033344704fc3804651122f318a"
+    },
+    {
+      "ref": "docs/launch/plano-atualizacao_2026-11-23_v01/02-dados-stripe-e-operacao.md",
+      "hash": "738b80a9b21f2de509980ad93e414643e77906837af171de1e118bafac3c9930"
+    },
+    {
+      "ref": "docs/launch/plano-atualizacao_2026-11-23_v01/03-backlog-e-validacao.md",
+      "hash": "38a0e197920fa756c3d6386eeabf1dedb3914e7c464a9d2bec40dd6e3431d3fb"
+    },
+    {
+      "ref": "docs/launch/dados-e-backoffice_2026-11-23_v01/02-dados-iniciais.json",
+      "hash": "7c793a2874ed346ad8191f30be8370669ec416454708a718cf0f59cfda66eff5"
+    },
+    {
+      "ref": "docs/design/natal-davi_prototipo_2026-11-23_v04/README.md",
+      "hash": "970fff7632ac31a331dbb35614492bcba82b9c837107916bfd5e529c836219e6"
+    },
+    {
+      "ref": "docs/design/natal-davi_prototipo_2026-11-23_v04/evidencias/validacao.json",
+      "hash": "2764ce5ef244dc3a622b043af084c0ff1bb1924952838a2d2bcbc38792b6b41d"
+    }
+  ],
+  "decisions": [
+    "Alternativas: painel proprio para cadastro pequeno; Payload para igrejas/pontos/campanhas/configuracoes; checkout por links simples sem operacao integrada. A arquitetura proposta usa Payload para gestao e Stripe Checkout criado por pedido, mantendo dominio transacional na aplicacao. Reusar o monolito modular existente. Manter catalogo editorial e quiz versionados; nao migrar a producao dos livros para CMS. Esta selecao tecnica decorre da autorizacao para construir o plano; nao e uma aprovacao editorial."
+  ],
+  "assumptions": [
+    "Christmas deadline interpreted as 2026-12-25; exact closing time not inferred."
+  ],
+  "verification": [
+    {
+      "command": "node .mastermind-work/scripts/nerlev-work.mjs --verify nerlev-brainstorm-20261123",
+      "outcome": "pass",
+      "evidencePath": ".mastermind-work/outbox/nerlev-brainstorm-20261123/verification.json"
+    }
+  ],
+  "knownLimitations": [
+    "Prototype evidence predates this registration; application not yet implemented or verified.",
+    "Mastermind skill catalog is empty; local skill sources are pinned in source-lock.json, no catalog registration claimed."
+  ],
+  "completedAt": "2026-11-23T20:51:36.537Z"
+}

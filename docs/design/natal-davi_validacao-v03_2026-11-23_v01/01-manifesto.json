@@ -1,0 +1,159 @@
+{
+  "date": "2026-11-23",
+  "timezone": "Europe/Lisbon",
+  "prototypeVersion": "v03",
+  "result": "previous_findings_resolved_no_new_blockers_in_reviewed_scope",
+  "userApprovalRecorded": false,
+  "scope": "Focused independent regression of v02 findings and affected prototype flows; no live implementation or deployment",
+  "viewports": [
+    {
+      "width": 390,
+      "height": 844
+    },
+    {
+      "width": 360,
+      "height": 800
+    },
+    {
+      "width": 1440,
+      "height": 1000
+    }
+  ],
+  "sources": [
+    {
+      "path": ".claude/launch.json",
+      "sha256": "8fab1e03449ff8fa9c5636796feeb1d8a2abd51604e9dceeee22606030018136"
+    },
+    {
+      "path": "docs/design/natal-davi_prototipo_2026-11-23_v03/index.html",
+      "sha256": "dc7f40bc0e50a1b937de7b36a4fc1cb2fe3e41d19d4b0580dcd56651733899e1"
+    },
+    {
+      "path": "docs/design/natal-davi_prototipo_2026-11-23_v03/js/core.js",
+      "sha256": "87c0eff49e6c7aa0195898b6d96140ec31aca7a64b951ce536e67234de3bde7b"
+    },
+    {
+      "path": "docs/design/natal-davi_prototipo_2026-11-23_v03/js/data.js",
+      "sha256": "8f7cbc938e34fcb7c62ac1a350971eb34c99ec78a76bde41e0dfa0f82a1a95a4"
+    },
+    {
+      "path": "docs/design/natal-davi_prototipo_2026-11-23_v03/js/main.js",
+      "sha256": "2e9ce83419c3797f45db167b13f34f4ef4437a8b4ee3ea08173a3b788edadfa9"
+    },
+    {
+      "path": "docs/design/natal-davi_prototipo_2026-11-23_v03/js/market.js",
+      "sha256": "f3ebe52af2a8ecff5747735010fdcc708f1fabb1890e64a7add818804eb92a7d"
+    },
+    {
+      "path": "docs/design/natal-davi_prototipo_2026-11-23_v03/js/orders.js",
+      "sha256": "d410ded64479b376e2d10cc11dcbdbd5e9da0c2c821d088b5ca098cfa344c45e"
+    },
+    {
+      "path": "docs/design/natal-davi_prototipo_2026-11-23_v03/js/pages-a.js",
+      "sha256": "ceb7f4955c8308b177988b0c7dadd777adfa64da7dd98c1b76d1462b484c1cdf"
+    },
+    {
+      "path": "docs/design/natal-davi_prototipo_2026-11-23_v03/js/pages-b.js",
+      "sha256": "838e8fb27449ee96cca992571869052b01c61ce16b9d7ce96ef98e30ff0a57ff"
+    },
+    {
+      "path": "docs/design/natal-davi_prototipo_2026-11-23_v03/js/pages-c.js",
+      "sha256": "38ae75ece61fef563525fbad033184bcd6c36999b440255b131ed7949a1e1a5b"
+    },
+    {
+      "path": "docs/design/natal-davi_prototipo_2026-11-23_v03/js/proto.js",
+      "sha256": "cdeaaed3652962381d71bced90a83e03bf01356d7d7188085465c51cd845b522"
+    },
+    {
+      "path": "docs/design/natal-davi_prototipo_2026-11-23_v03/js/quiz-data.js",
+      "sha256": "eddbdb717ff45da9f8ec247648678cd33ba6d2e3385dc19e366f8989640343e3"
+    },
+    {
+      "path": "docs/design/natal-davi_prototipo_2026-11-23_v03/js/ui.js",
+      "sha256": "e4e152bc905ac4a23ae353fab5ea7619203d24dad7b5524b0873124389f9a2f7"
+    },
+    {
+      "path": "docs/design/natal-davi_prototipo_2026-11-23_v03/locales/en.js",
+      "sha256": "01f2e4cb7727b7474cf678c52749975faac21dd19607dc186de0e628767d3747"
+    },
+    {
+      "path": "docs/design/natal-davi_prototipo_2026-11-23_v03/locales/pt.js",
+      "sha256": "2e7939bd5a607affe70527bc422ad4dcb3d82b9f50cdd23efd03cfa65c8d48c3"
+    },
+    {
+      "path": "docs/design/natal-davi_prototipo_2026-11-23_v03/README.md",
+      "sha256": "821613d73304ac548ec1f74c9fb4153fad9d7468de68c2917e43a9eba3cdfd80"
+    }
+  ],
+  "cssAndAssetsComparedWithV02": 16,
+  "cssAndAssetsUnchanged": true,
+  "deliverables": [
+    {
+      "path": "00-validacao.md",
+      "bytes": 6202,
+      "sha256": "2286002cbdc7c12d91d10929deb55cb66340edb43391ab41e66621206ab15add"
+    },
+    {
+      "path": "evidencias/p18-brasil-sem-instrucoes-levantamento-390.jpg",
+      "bytes": 176497,
+      "sha256": "177ab8ec5dda6504a26f883bae7fe2817e02be0aad8b1d910cbf233f431d48e4"
+    },
+    {
+      "path": "evidencias/p18-brasil-sem-levantamento-360.jpg",
+      "bytes": 176410,
+      "sha256": "6225bc6049b75f0d6077a813c6ac0388bbcbaef6f03cd79b2ce944e039b68719"
+    },
+    {
+      "path": "evidencias/p19-joana-pronto-390.jpg",
+      "bytes": 186659,
+      "sha256": "6c0858a93690675fb8516756f7df5f9a4e9b19c2637412ad01d2922ef9272b12"
+    },
+    {
+      "path": "evidencias/p19-mesmo-pedido-entregue-390.jpg",
+      "bytes": 142080,
+      "sha256": "a34f70f69b2358515a7c6f3b2b365bd6df78f632dbf2dee60d9f946f198e2e98"
+    },
+    {
+      "path": "evidencias/p20-entrega-joana-tres-exemplares-390.jpg",
+      "bytes": 85661,
+      "sha256": "630bce52b423bb40799293ebeeb917b6304e57ce24d276fe09e862e243e8a3b2"
+    },
+    {
+      "path": "evidencias/p20-pedido-correto-entregue-1440.jpg",
+      "bytes": 106539,
+      "sha256": "a4063e6c3d4e793568311cbcc1f51adb5a4b1200fdff00ba345a1642d4b96099"
+    },
+    {
+      "path": "evidencias/p20-segunda-entrega-bloqueada-390.jpg",
+      "bytes": 81310,
+      "sha256": "85ab28fb95e2a5be3b5c1f041f518c69929fbe3eb917f055f2485d84bf0208db"
+    },
+    {
+      "path": "evidencias/p20-sessao-a-bloqueada-390.jpg",
+      "bytes": 67380,
+      "sha256": "9d997652f1671e854d7b053fb1d1d1e1e1a4acddf46d7310602852d70c7a8522"
+    },
+    {
+      "path": "evidencias/p20-sessao-b-joana-tres-exemplares-390.jpg",
+      "bytes": 77887,
+      "sha256": "008a9be0f1aafb65c533c59b99d3c8eb9fa048adcb4d7d214127763a631a77cf"
+    },
+    {
+      "path": "observacoes-navegador.json",
+      "bytes": 14895,
+      "sha256": "221d50e8bd9571e55be742766c39f12cb0cb89391f1c6fb3b1bd2b9ffb2eaff8"
+    }
+  ],
+  "checks": {
+    "journeyAssertions": true,
+    "countryAssertions": true,
+    "deliveryBlockAssertions": true,
+    "localLinks": true,
+    "imageIntegrity": true
+  },
+  "limits": [
+    "Static simulation only",
+    "Not all previously documented screens/states repeated",
+    "No real payment, authentication, database concurrency or Amazon availability verified"
+  ]
+}

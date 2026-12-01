@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Expected Output Schema for learning-capture",
+  "type": "object",
+  "properties": {
+    "artifactId": {
+      "type": "string",
+      "const": "learning-capture"
+    },
+    "artifactType": {
+      "type": "string",
+      "const": "document"
+    },
+    "title": {
+      "type": "string"
+    },
+    "sections": {
+      "type": "object",
+      "properties": {
+        "Patterns": {
+          "type": "string",
+          "minLength": 1
+        },
+        "Lessons": {
+          "type": "string",
+          "minLength": 1
+        },
+        "Improvements": {
+          "type": "string",
+          "minLength": 1
+        },
+        "Limitations": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "Patterns",
+        "Lessons",
+        "Improvements",
+        "Limitations"
+      ]
+    }
+  },
+  "required": [
+    "artifactId",
+    "artifactType",
+    "title",
+    "sections"
+  ]
+}

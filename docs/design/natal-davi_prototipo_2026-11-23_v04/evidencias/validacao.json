@@ -1,0 +1,331 @@
+{
+  "date": "2026-11-23",
+  "browser": "ChatGPT in-app browser",
+  "scope": "Prototype only; no database or real payment",
+  "portuguese360": [
+    {
+      "amazonInMain": false,
+      "h1": "Uma história para conversar sobre o maior presente do Natal.",
+      "missing": false,
+      "overflow": false,
+      "url": "#pt-p01--pais-PT"
+    },
+    {
+      "amazonInMain": false,
+      "h1": "Ele tomou o meu lugar",
+      "missing": false,
+      "overflow": false,
+      "url": "#pt-p02--pais-PT"
+    },
+    {
+      "amazonInMain": false,
+      "h1": "Ele tomou o meu lugar · Página 4 · dupla 1 de 3",
+      "missing": false,
+      "overflow": false,
+      "url": "#pt-p03--pais-PT"
+    },
+    {
+      "amazonInMain": false,
+      "h1": "Registe gratuitamente o seu interesse.",
+      "missing": false,
+      "overflow": false,
+      "url": "#pt-p04--pais-PT"
+    },
+    {
+      "amazonInMain": false,
+      "h1": "Reserve o livro em pré-venda.",
+      "missing": false,
+      "overflow": false,
+      "url": "#pt-p05--pais-PT"
+    },
+    {
+      "amazonInMain": false,
+      "h1": "Ecrã do prestador (não desenhado neste protótipo)",
+      "missing": false,
+      "overflow": false,
+      "url": "#pt-checkout--pais-PT"
+    },
+    {
+      "amazonInMain": false,
+      "h1": "Recebemos o seu interesse.",
+      "missing": false,
+      "overflow": false,
+      "url": "#pt-p06--pais-PT"
+    },
+    {
+      "amazonInMain": false,
+      "h1": "Estamos a confirmar o pagamento.",
+      "missing": false,
+      "overflow": false,
+      "url": "#pt-p07--pais-PT"
+    },
+    {
+      "amazonInMain": false,
+      "h1": "Histórias para ler em família.",
+      "missing": false,
+      "overflow": false,
+      "url": "#pt-p08--pais-PT"
+    },
+    {
+      "amazonInMain": false,
+      "h1": "Quando tenho medo",
+      "missing": false,
+      "overflow": false,
+      "url": "#pt-p09--pais-PT"
+    },
+    {
+      "amazonInMain": false,
+      "h1": "Histórias para transmitir a fé à próxima geração.",
+      "missing": false,
+      "overflow": false,
+      "url": "#pt-p10--pais-PT"
+    },
+    {
+      "amazonInMain": false,
+      "h1": "Uma história para partilhar com a sua comunidade.",
+      "missing": false,
+      "overflow": false,
+      "url": "#pt-p11--pais-PT"
+    },
+    {
+      "amazonInMain": false,
+      "h1": "Como podemos ajudar?",
+      "missing": false,
+      "overflow": false,
+      "url": "#pt-p12--pais-PT"
+    },
+    {
+      "amazonInMain": false,
+      "h1": "Termos e condições",
+      "missing": false,
+      "overflow": false,
+      "url": "#pt-p13--pais-PT"
+    },
+    {
+      "amazonInMain": false,
+      "h1": "Privacidade",
+      "missing": false,
+      "overflow": false,
+      "url": "#pt-p14--pais-PT"
+    },
+    {
+      "amazonInMain": false,
+      "h1": "Temas para conversar em família.",
+      "missing": false,
+      "overflow": false,
+      "url": "#pt-p15--pais-PT"
+    },
+    {
+      "amazonInMain": false,
+      "h1": "O seu resultado",
+      "missing": false,
+      "overflow": false,
+      "url": "#pt-p16--pais-PT"
+    },
+    {
+      "amazonInMain": false,
+      "h1": "Não encontrámos esta página.",
+      "missing": false,
+      "overflow": false,
+      "url": "#pt-p17--pais-PT"
+    },
+    {
+      "amazonInMain": false,
+      "h1": "O Natal de Davi com a sua comunidade",
+      "missing": false,
+      "overflow": false,
+      "url": "#pt-p18--pais-PT"
+    },
+    {
+      "amazonInMain": false,
+      "h1": "Pagamento confirmado.",
+      "missing": false,
+      "overflow": false,
+      "url": "#pt-p19--pais-PT"
+    },
+    {
+      "amazonInMain": false,
+      "h1": "Entregar um pedido",
+      "missing": false,
+      "overflow": false,
+      "url": "#pt-p20--pais-PT"
+    }
+  ],
+  "english1440": [
+    {
+      "amazonInMain": false,
+      "h1": "A story for talking about the greatest gift of Christmas.",
+      "missing": false,
+      "overflow": false,
+      "url": "#en-p01--pais-PT"
+    },
+    {
+      "amazonInMain": false,
+      "h1": "Ele tomou o meu lugar",
+      "missing": false,
+      "overflow": false,
+      "url": "#en-p02--pais-PT"
+    },
+    {
+      "amazonInMain": false,
+      "h1": "Ele tomou o meu lugar · Pages 4–5 of 36",
+      "missing": false,
+      "overflow": false,
+      "url": "#en-p03--pais-PT"
+    },
+    {
+      "amazonInMain": false,
+      "h1": "Register your interest for free.",
+      "missing": false,
+      "overflow": false,
+      "url": "#en-p04--pais-PT"
+    },
+    {
+      "amazonInMain": false,
+      "h1": "Reserve the book in pre-order.",
+      "missing": false,
+      "overflow": false,
+      "url": "#en-p05--pais-PT"
+    },
+    {
+      "amazonInMain": false,
+      "h1": "Provider’s screen (not designed in this prototype)",
+      "missing": false,
+      "overflow": false,
+      "url": "#en-checkout--pais-PT"
+    },
+    {
+      "amazonInMain": false,
+      "h1": "We’ve received your interest.",
+      "missing": false,
+      "overflow": false,
+      "url": "#en-p06--pais-PT"
+    },
+    {
+      "amazonInMain": false,
+      "h1": "Payment confirmed.",
+      "missing": false,
+      "overflow": false,
+      "url": "#en-p07--pais-PT"
+    },
+    {
+      "amazonInMain": false,
+      "h1": "Stories to read as a family.",
+      "missing": false,
+      "overflow": false,
+      "url": "#en-p08--pais-PT"
+    },
+    {
+      "amazonInMain": false,
+      "h1": "Quando tenho medo",
+      "missing": false,
+      "overflow": false,
+      "url": "#en-p09--pais-PT"
+    },
+    {
+      "amazonInMain": false,
+      "h1": "Stories for passing on the faith to the next generation.",
+      "missing": false,
+      "overflow": false,
+      "url": "#en-p10--pais-PT"
+    },
+    {
+      "amazonInMain": false,
+      "h1": "A story to share with your community.",
+      "missing": false,
+      "overflow": false,
+      "url": "#en-p11--pais-PT"
+    },
+    {
+      "amazonInMain": false,
+      "h1": "How can we help?",
+      "missing": false,
+      "overflow": false,
+      "url": "#en-p12--pais-PT"
+    },
+    {
+      "amazonInMain": false,
+      "h1": "Terms and conditions",
+      "missing": false,
+      "overflow": false,
+      "url": "#en-p13--pais-PT"
+    },
+    {
+      "amazonInMain": false,
+      "h1": "Privacy",
+      "missing": false,
+      "overflow": false,
+      "url": "#en-p14--pais-PT"
+    },
+    {
+      "amazonInMain": false,
+      "h1": "Topics to talk about as a family.",
+      "missing": false,
+      "overflow": false,
+      "url": "#en-p15--pais-PT"
+    },
+    {
+      "amazonInMain": false,
+      "h1": "Your result",
+      "missing": false,
+      "overflow": false,
+      "url": "#en-p16--pais-PT"
+    },
+    {
+      "amazonInMain": false,
+      "h1": "We couldn’t find this page.",
+      "missing": false,
+      "overflow": false,
+      "url": "#en-p17--pais-PT"
+    },
+    {
+      "amazonInMain": false,
+      "h1": "Davi’s Christmas with your community",
+      "missing": false,
+      "overflow": false,
+      "url": "#en-p18--pais-PT"
+    },
+    {
+      "amazonInMain": false,
+      "h1": "Payment confirmed.",
+      "missing": false,
+      "overflow": false,
+      "url": "#en-p19--pais-PT"
+    },
+    {
+      "amazonInMain": false,
+      "h1": "Hand over an order",
+      "missing": false,
+      "overflow": false,
+      "url": "#en-p20--pais-PT"
+    }
+  ],
+  "internationalCheck": {
+    "amazon": true,
+    "country": "BR",
+    "localAddress": false,
+    "localCheckout": false
+  },
+  "mobileSnapshot": {
+    "address": true,
+    "amazon": false,
+    "h1": "O Natal de Davi com a sua comunidade",
+    "overflow": false,
+    "realChurch": true
+  },
+  "paidOrderTest": {
+    "reference": "P-DEMO-0201",
+    "quantity": 3,
+    "totalEUR": 30,
+    "pickup": "Unanimis Setúbal",
+    "paymentSimulationConfirmed": true
+  },
+  "deliverySeedTest": {
+    "reference": "P-DEMO-0100",
+    "quantity": 2,
+    "delivered": true,
+    "trackingTitle": "Pedido entregue.",
+    "repeatBlocked": true,
+    "otherPointBlocked": true
+  }
+}

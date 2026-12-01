@@ -1,0 +1,98 @@
+{
+  "ok": true,
+  "data": {
+    "checkpoint": {
+      "schemaVersion": 1,
+      "checkpointId": "checkpoint-nerlev-launch-20261123-1795470894194",
+      "sessionId": "nerlev-launch-20261123",
+      "handoffId": "handoff-nerlev-launch-20261123-1795470894192",
+      "mode": "complete",
+      "stateRevision": "sha256:b9355181942d39704ba41fb99881aa846badb2bf59ee265b4256fc80f38724ac",
+      "artifactRefs": [
+        {
+          "artifactId": "execution-output",
+          "revisionId": "execution-output-rev-1"
+        },
+        {
+          "artifactId": "verification-report",
+          "revisionId": "verification-report-rev-1"
+        },
+        {
+          "artifactId": "review-report",
+          "revisionId": "review-report-rev-1"
+        },
+        {
+          "artifactId": "learning-capture",
+          "revisionId": "learning-capture-rev-1"
+        },
+        {
+          "artifactId": "closure-summary",
+          "revisionId": "closure-summary-rev-1"
+        }
+      ],
+      "auditTransactionId": "tx-checkpoint-nerlev-launch-20261123-1795470894194",
+      "createdAt": "2026-11-23T21:54:54.194Z"
+    },
+    "handoff": {
+      "schemaVersion": 1,
+      "handoffId": "handoff-nerlev-launch-20261123-1795470894192",
+      "sessionId": "nerlev-launch-20261123",
+      "scopeId": "default",
+      "status": "ready",
+      "summary": "Construcao local NerLev entregue: Natal/amostra, Payload, Stripe e levantamento;90 testes unitarios,130 checks SQL,27 checks CMS e build aprovados localmente. Producao nao ativada.",
+      "completed": [
+        "Interface PT/EN/ES/FR, pais independente, interesse e fluxo de pedido privado construidos.",
+        "CMS igrejas/pontos/campanhas/responsaveis, QR e operacao de lotes/entregas construidos.",
+        "Privacidade legada e analytics corrigidos; evidencias locais e manifesto de fonte preservados.",
+        "Fluxo16etapas concluido com ressalvas de abertura e cadeia de auditoria valida."
+      ],
+      "pending": [
+        "Homologacao externa Stripe/PostgREST/email/Netlify e restauracao nativa do ambiente de teste.",
+        "Faturacao, condicoes finais, hora de fecho, responsaveis/estoque reais e destinos internacionais conferidos.",
+        "Edicao historica de interesse por link e paginacao completa do painel registradas como evolucoes."
+      ],
+      "decisions": [
+        {
+          "summary": "Schemas nerlev e nerlev_cms isolados; PAYLOAD_DATABASE_URL explicita; nenhuma migracao remota ou publicacao."
+        },
+        {
+          "summary": "EUR10/copia, pre-venda Portugal, fornecimento assegurado sem meta minima; pagamento nao implica pronto."
+        }
+      ],
+      "artifactRefs": [
+        {
+          "artifactId": "execution-output",
+          "revisionId": "execution-output-rev-1"
+        },
+        {
+          "artifactId": "verification-report",
+          "revisionId": "verification-report-rev-1"
+        },
+        {
+          "artifactId": "review-report",
+          "revisionId": "review-report-rev-1"
+        },
+        {
+          "artifactId": "learning-capture",
+          "revisionId": "learning-capture-rev-1"
+        },
+        {
+          "artifactId": "closure-summary",
+          "revisionId": "closure-summary-rev-1"
+        }
+      ],
+      "blockers": [],
+      "nextAction": "Revisar previa local e preparar homologacao separada Stripe/Supabase/Resend/Netlify conforme docs/launch/implementacao_2026-11-23_v01/01-operacao.md; manter flags live desligados.",
+      "requiredSkills": [
+        "mastermind-orchestrator",
+        "mastermind-checkpoint"
+      ],
+      "sourceStateRevision": "sha256:b9355181942d39704ba41fb99881aa846badb2bf59ee265b4256fc80f38724ac",
+      "createdAt": "2026-11-23T21:54:54.194Z",
+      "contentHash": "2c55ddec4d5a014cd2c05dca2dc3ab842ce3afe4f584bc1e6b716e0d0487131a"
+    },
+    "handoffPath": ".mastermind/sessions/handoffs/handoff-nerlev-launch-20261123-1795470894192.json",
+    "resumeCommand": "mastermind chat resume --handoff handoff-nerlev-launch-20261123-1795470894192",
+    "sessionStatus": "closed"
+  }
+}

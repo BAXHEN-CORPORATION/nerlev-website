@@ -1,0 +1,5 @@
+
+> nerlev@0.1.0 translations:check C:\Users\Leonardo\Desktop\Work\Baxhen\products\nerlev
+> tsx scripts/check-translations.ts
+
+translations: all locales have matching keys

@@ -1,0 +1,95 @@
+{
+  "date": "2026-11-23",
+  "orderCode": "DEMO-6V34-01",
+  "journey": [
+    {
+      "case": "checkout",
+      "text": "Passo 2 de 3 · Pagamento\n\nA sair da NerLev para a página segura do prestador de pagamentos.\n\nVai pagar\nReferência do pedido\nP-DEMO-0201\nQuem levanta\nJoana Demonstração\nLivro\nEle tomou o meu lugar\nQuantidade\n3 exemplares\nLevantamento na igreja\nIgreja Exemplo B — demonstração\nTotal\n30,00 €\nPÁGINA HOSPEDADA DO PRESTADOR · FORA DA NERLEV\nEcrã do prestador (não desenhado neste protótipo)\n\nNesta etapa, o prestador apresenta e recolhe:\n\nTotal final, antes de confirmar\nMétodo e dados de pagamento\nDados de faturação, se forem pedidos\nIdentificação do vendedor\n\nNão há morada de envio: o livro é levantado na igreja escolhida. A NerLev não desenha nem recolhe números de cartão.\n\nSimular regresso do prestador:\nPagamento concluído\nPagamento pendente\nCancelar e voltar\nFalha no pagamento\nRegresso sem confirmação"
+    },
+    {
+      "case": "ready",
+      "code": "DEMO-6V34-01",
+      "text": " Página privada do seu pedido. Não partilhe esta ligação.\n\nPRONTO PARA LEVANTAR\nO seu pedido está pronto para levantamento em Igreja Exemplo B — demonstração.\n\nApresente este código nas condições indicadas abaixo.\n\nReferência do pedido: P-DEMO-0201\n\nO seu pedido\nEle tomou o meu lugar\n\nUma história de Davi\n\nPortuguês · livro físico\n\nQuantidade\n3 exemplares\nPagamento\nConfirmado\nQuem levanta\nJoana Demonstração\n\nLEVANTAMENTO NA IGREJA\n\nIgreja Exemplo B — demonstração\n\nLocalidade: \nA CONFIRMAR\nlocalidade a confirmar\n\nEndereço: \nA CONFIRMAR\nconfirmado pelo ponto\n\nPonto participante\n\nInstruções: \nA CONFIRMAR\nconfirmado pelo ponto\n\nJanela de levantamento: \nA CONFIRMAR\ndatas confirmadas pelo ponto\n\nCódigo de levantamento\nQR\ndemonstração\n\nDEMO-6V34-01\n\nApresente o código na igreja. Também pode ditar o texto acima.\n\nCódigo de demonstração. É diferente da referência do pedido e da ligação da campanha.\n\nEtapas do pedido\nCONCLUÍDO\nPagamento confirmado\nCONCLUÍDO\nA aguardar produção\nCONCLUÍDO\nEm impressão\n\nAté cinco dias úteis após o início confirmado pela gráfica.\n\nCONCLUÍDO\nEm preparação para o ponto\n\nO lote é organizado e levado à igreja.\n\n5\nAGORA\nPronto para levantar\n6\nA SEGUIR\nEntregue\n\n“Pronto para levantar” só aparece quando o lote chegou à igreja e a disponibilidade foi confirmada, não quando passam os dias de impressão.\n\nMudar a igreja de levantamento\n\nO lote já está a ser organizado. A mudança de igreja tem de ser combinada connosco.\n\nPedir mudança\nPrecisa de ajuda?\n\nIndique a referência P-DEMO-0201 em Ajuda e contacto.\n\nAjuda e contacto"
+    },
+    {
+      "case": "staff_A_other_point",
+      "text": "NerLev · Entregas\nIgreja Exemplo — demonstração · Responsável Exemplo A (demonstração)\nSair\n\n Área restrita aos responsáveis dos pontos. Mostra só os pedidos desta igreja.\n\nEntregar um pedido\n\nProcure pelo código de levantamento que o comprador apresenta.\n\nCódigo de levantamento\n\nO código está na página privada do pedido. A ligação ou o QR da campanha não servem.\n\nProcurar\nLer código QR (simulado no protótipo)\n\nEste código pertence a outro ponto de levantamento.\n\nNão entregue aqui. O comprador deve levantar na igreja escolhida no pedido.\n\nA igreja não vê dados de cartão, respostas do questionário, emails nem pedidos de outros pontos, e não altera pagamentos."
+    },
+    {
+      "case": "staff_B_correct_order",
+      "text": "NerLev · Entregas\nIgreja Exemplo B — demonstração · Responsável Exemplo B (demonstração)\nSair\n\n Área restrita aos responsáveis dos pontos. Mostra só os pedidos desta igreja.\n\nEntregar um pedido\n\nProcure pelo código de levantamento que o comprador apresenta.\n\nCódigo de levantamento\n\nO código está na página privada do pedido. A ligação ou o QR da campanha não servem.\n\nProcurar\nLer código QR (simulado no protótipo)\nCódigo de levantamento\nDEMO-6V34-01\nQuem levanta\nJoana Demonstração\nReferência do pedido\nP-DEMO-0201\nLivro\nEle tomou o meu lugar\nQuantidade\n3 exemplares\n\nPronto para levantar neste ponto\n\nConfirmar entrega de 3 exemplares\n\nA igreja não vê dados de cartão, respostas do questionário, emails nem pedidos de outros pontos, e não altera pagamentos."
+    },
+    {
+      "case": "network_failure_does_not_deliver",
+      "text": "NerLev · Entregas\nIgreja Exemplo B — demonstração · Responsável Exemplo B (demonstração)\nSair\n\n Área restrita aos responsáveis dos pontos. Mostra só os pedidos desta igreja.\n\nEntregar um pedido\n\nProcure pelo código de levantamento que o comprador apresenta.\n\nCódigo de levantamento\n\nO código está na página privada do pedido. A ligação ou o QR da campanha não servem.\n\nProcurar\nLer código QR (simulado no protótipo)\nCódigo de levantamento\nDEMO-6V34-01\nQuem levanta\nJoana Demonstração\nReferência do pedido\nP-DEMO-0201\nLivro\nEle tomou o meu lugar\nQuantidade\n3 exemplares\n\nPronto para levantar neste ponto\n\nNão foi possível registar a entrega. Nada foi marcado como entregue; tente novamente.\n\nConfirmo que entreguei 3 exemplares de Ele tomou o meu lugar a Joana Demonstração.\nRegistar entrega\nCancelar\n\nA igreja não vê dados de cartão, respostas do questionário, emails nem pedidos de outros pontos, e não altera pagamentos."
+    },
+    {
+      "case": "tracking_still_ready_after_network_failure",
+      "text": " Página privada do seu pedido. Não partilhe esta ligação.\n\nPRONTO PARA LEVANTAR\nO seu pedido está pronto para levantamento em Igreja Exemplo B — demonstração.\n\nApresente este código nas condições indicadas abaixo.\n\nReferência do pedido: P-DEMO-0201\n\nO seu pedido\nEle tomou o meu lugar\n\nUma história de Davi\n\nPortuguês · livro físico\n\nQuantidade\n3 exemplares\nPagamento\nConfirmado\nQuem levanta\nJoana Demonstração\n\nLEVANTAMENTO NA IGREJA\n\nIgreja Exemplo B — demonstração\n\nLocalidade: \nA CONFIRMAR\nlocalidade a confirmar\n\nEndereço: \nA CONFIRMAR\nconfirmado pelo ponto\n\nPonto participante\n\nInstruções: \nA CONFIRMAR\nconfirmado pelo ponto\n\nJanela de levantamento: \nA CONFIRMAR\ndatas confirmadas pelo ponto\n\nCódigo de levantamento\nQR\ndemonstração\n\nDEMO-6V34-01\n\nApresente o código na igreja. Também pode ditar o texto acima.\n\nCódigo de demonstração. É diferente da referência do pedido e da ligação da campanha.\n\nEtapas do pedido\nCONCLUÍDO\nPagamento confirmado\nCONCLUÍDO\nA aguardar produção\nCONCLUÍDO\nEm impressão\n\nAté cinco dias úteis após o início confirmado pela gráfica.\n\nCONCLUÍDO\nEm preparação para o ponto\n\nO lote é organizado e levado à igreja.\n\n5\nAGORA\nPronto para levantar\n6\nA SEGUIR\nEntregue\n\n“Pronto para levantar” só aparece quando o lote chegou à igreja e a disponibilidade foi confirmada, não quando passam os dias de impressão.\n\nMudar a igreja de levantamento\n\nO lote já está a ser organizado. A mudança de igreja tem de ser combinada connosco.\n\nPedir mudança\nPrecisa de ajuda?\n\nIndique a referência P-DEMO-0201 em Ajuda e contacto.\n\nAjuda e contacto"
+    },
+    {
+      "case": "delivery_success",
+      "text": "NerLev · Entregas\nIgreja Exemplo B — demonstração · Responsável Exemplo B (demonstração)\nSair\n\n Área restrita aos responsáveis dos pontos. Mostra só os pedidos desta igreja.\n\nEntregar um pedido\n\nProcure pelo código de levantamento que o comprador apresenta.\n\nCódigo de levantamento\n\nO código está na página privada do pedido. A ligação ou o QR da campanha não servem.\n\nProcurar\nLer código QR (simulado no protótipo)\nCódigo de levantamento\nDEMO-6V34-01\nQuem levanta\nJoana Demonstração\nReferência do pedido\nP-DEMO-0201\nLivro\nEle tomou o meu lugar\nQuantidade\n3 exemplares\nENTREGUE\nEntrega registada: 3 exemplares.\n\nRegistado em 23/11/26, 13:40 por Responsável Exemplo B.\n\nO acompanhamento deste pedido passa a mostrar “Entregue”.\n\nA igreja não vê dados de cartão, respostas do questionário, emails nem pedidos de outros pontos, e não altera pagamentos."
+    },
+    {
+      "case": "tracking_delivered_same_order",
+      "text": " Página privada do seu pedido. Não partilhe esta ligação.\n\nENTREGUE\nPedido entregue.\n\nOs exemplares foram entregues em Igreja Exemplo B — demonstração.\n\nEntregue em 23/11/26, 13:40 por Responsável Exemplo B.\n\nReferência do pedido: P-DEMO-0201\n\nO seu pedido\nEle tomou o meu lugar\n\nUma história de Davi\n\nPortuguês · livro físico\n\nQuantidade\n3 exemplares\nPagamento\nConfirmado\nQuem levanta\nJoana Demonstração\n\nLEVANTAMENTO NA IGREJA\n\nIgreja Exemplo B — demonstração\n\nLocalidade: \nA CONFIRMAR\nlocalidade a confirmar\n\nEndereço: \nA CONFIRMAR\nconfirmado pelo ponto\n\nPonto participante\n\nInstruções: \nA CONFIRMAR\nconfirmado pelo ponto\n\nEtapas do pedido\nCONCLUÍDO\nPagamento confirmado\nCONCLUÍDO\nA aguardar produção\nCONCLUÍDO\nEm impressão\n\nAté cinco dias úteis após o início confirmado pela gráfica.\n\nCONCLUÍDO\nEm preparação para o ponto\n\nO lote é organizado e levado à igreja.\n\nCONCLUÍDO\nPronto para levantar\nCONCLUÍDO\nEntregue\n\n“Pronto para levantar” só aparece quando o lote chegou à igreja e a disponibilidade foi confirmada, não quando passam os dias de impressão.\n\nPrecisa de ajuda?\n\nIndique a referência P-DEMO-0201 em Ajuda e contacto.\n\nAjuda e contacto"
+    },
+    {
+      "case": "second_delivery_blocked",
+      "text": "NerLev · Entregas\nIgreja Exemplo B — demonstração · Responsável Exemplo B (demonstração)\nSair\n\n Área restrita aos responsáveis dos pontos. Mostra só os pedidos desta igreja.\n\nEntregar um pedido\n\nProcure pelo código de levantamento que o comprador apresenta.\n\nCódigo de levantamento\n\nO código está na página privada do pedido. A ligação ou o QR da campanha não servem.\n\nProcurar\nLer código QR (simulado no protótipo)\nCódigo de levantamento\nDEMO-6V34-01\nQuem levanta\nJoana Demonstração\nReferência do pedido\nP-DEMO-0201\nLivro\nEle tomou o meu lugar\nQuantidade\n3 exemplares\n\nEste pedido já foi entregue.\n\nEntregue em 23/11/26, 13:40 por Responsável Exemplo B. Não registe uma segunda entrega.\n\nA igreja não vê dados de cartão, respostas do questionário, emails nem pedidos de outros pontos, e não altera pagamentos."
+    }
+  ],
+  "blocks": [
+    {
+      "code": "DEMO-R2PD-02",
+      "text": "NerLev · Entregas\nIgreja Exemplo — demonstração · Responsável Exemplo A (demonstração)\nSair\n\n Área restrita aos responsáveis dos pontos. Mostra só os pedidos desta igreja.\n\nEntregar um pedido\n\nProcure pelo código de levantamento que o comprador apresenta.\n\nCódigo de levantamento\n\nO código está na página privada do pedido. A ligação ou o QR da campanha não servem.\n\nProcurar\nLer código QR (simulado no protótipo)\nCódigo de levantamento\nDEMO-R2PD-02\nQuem levanta\nRui Exemplo\nReferência do pedido\nP-DEMO-0102\nLivro\nEle tomou o meu lugar\nQuantidade\n1 exemplar\n\nPagamento pendente: não entregar.\n\nO pedido ainda não tem pagamento confirmado.\n\nA igreja não vê dados de cartão, respostas do questionário, emails nem pedidos de outros pontos, e não altera pagamentos.",
+      "deliveryActions": 0
+    },
+    {
+      "code": "DEMO-A3PR-03",
+      "text": "NerLev · Entregas\nIgreja Exemplo — demonstração · Responsável Exemplo A (demonstração)\nSair\n\n Área restrita aos responsáveis dos pontos. Mostra só os pedidos desta igreja.\n\nEntregar um pedido\n\nProcure pelo código de levantamento que o comprador apresenta.\n\nCódigo de levantamento\n\nO código está na página privada do pedido. A ligação ou o QR da campanha não servem.\n\nProcurar\nLer código QR (simulado no protótipo)\nCódigo de levantamento\nDEMO-A3PR-03\nQuem levanta\nAna Exemplo\nReferência do pedido\nP-DEMO-0103\nLivro\nEle tomou o meu lugar\nQuantidade\n3 exemplares\n\nAinda não está pronto: não entregar.\n\nO pagamento está confirmado, mas o lote deste pedido ainda não foi confirmado neste ponto.\n\nA igreja não vê dados de cartão, respostas do questionário, emails nem pedidos de outros pontos, e não altera pagamentos.",
+      "deliveryActions": 0
+    },
+    {
+      "code": "DEMO-P6CA-06",
+      "text": "NerLev · Entregas\nIgreja Exemplo — demonstração · Responsável Exemplo A (demonstração)\nSair\n\n Área restrita aos responsáveis dos pontos. Mostra só os pedidos desta igreja.\n\nEntregar um pedido\n\nProcure pelo código de levantamento que o comprador apresenta.\n\nCódigo de levantamento\n\nO código está na página privada do pedido. A ligação ou o QR da campanha não servem.\n\nProcurar\nLer código QR (simulado no protótipo)\nCódigo de levantamento\nDEMO-P6CA-06\nQuem levanta\nPaulo Exemplo\nReferência do pedido\nP-DEMO-0106\nLivro\nEle tomou o meu lugar\nQuantidade\n2 exemplares\n\nPedido cancelado ou reembolsado: não entregar.\n\nA igreja não altera pagamentos nem reembolsos.\n\nA igreja não vê dados de cartão, respostas do questionário, emails nem pedidos de outros pontos, e não altera pagamentos.",
+      "deliveryActions": 0
+    },
+    {
+      "code": "ABC-123",
+      "text": "NerLev · Entregas\nIgreja Exemplo — demonstração · Responsável Exemplo A (demonstração)\nSair\n\n Área restrita aos responsáveis dos pontos. Mostra só os pedidos desta igreja.\n\nEntregar um pedido\n\nProcure pelo código de levantamento que o comprador apresenta.\n\nCódigo de levantamento\n\nO código está na página privada do pedido. A ligação ou o QR da campanha não servem.\n\nProcurar\nLer código QR (simulado no protótipo)\n\nCódigo não encontrado.\n\nConfira o código ou peça ao comprador para abrir a página do pedido.\n\nA igreja não vê dados de cartão, respostas do questionário, emails nem pedidos de outros pontos, e não altera pagamentos.",
+      "deliveryActions": 0
+    }
+  ],
+  "countryChecks": [
+    {
+      "case": "BR_360",
+      "amazon": true,
+      "documentWidth": 345,
+      "localPurchase": false,
+      "pickupHeading": false,
+      "width": 360
+    },
+    {
+      "case": "country_unset",
+      "amazon": false,
+      "countryPrompt": true,
+      "pickupHeading": false
+    },
+    {
+      "case": "EN_PT_1440",
+      "amazon": false,
+      "documentWidth": 1425,
+      "headings": [
+        "How to take part",
+        "Collection at this church",
+        "How it works",
+        "Information and help"
+      ],
+      "lang": "en",
+      "width": 1440
+    }
+  ],
+  "scope": "Focused v03 regression on two previous findings; static simulation only."
+}

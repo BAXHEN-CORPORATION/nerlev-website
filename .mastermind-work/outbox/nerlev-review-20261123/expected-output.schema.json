@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Expected Output Schema for review-report",
+  "type": "object",
+  "properties": {
+    "artifactId": {
+      "type": "string",
+      "const": "review-report"
+    },
+    "artifactType": {
+      "type": "string",
+      "const": "document"
+    },
+    "title": {
+      "type": "string"
+    },
+    "sections": {
+      "type": "object",
+      "properties": {
+        "Findings": {
+          "type": "string",
+          "minLength": 1
+        },
+        "Corrections": {
+          "type": "string",
+          "minLength": 1
+        },
+        "Assessment": {
+          "type": "string",
+          "minLength": 1
+        },
+        "Limitations": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "Findings",
+        "Corrections",
+        "Assessment",
+        "Limitations"
+      ]
+    }
+  },
+  "required": [
+    "artifactId",
+    "artifactType",
+    "title",
+    "sections"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Expected Output Schema for execution-output",
+  "type": "object",
+  "properties": {
+    "artifactId": {
+      "type": "string",
+      "const": "execution-output"
+    },
+    "artifactType": {
+      "type": "string",
+      "const": "document"
+    },
+    "title": {
+      "type": "string"
+    },
+    "sections": {
+      "type": "object",
+      "properties": {
+        "Implementation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "Files": {
+          "type": "string",
+          "minLength": 1
+        },
+        "Verification": {
+          "type": "string",
+          "minLength": 1
+        },
+        "Limitations": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "Implementation",
+        "Files",
+        "Verification",
+        "Limitations"
+      ]
+    }
+  },
+  "required": [
+    "artifactId",
+    "artifactType",
+    "title",
+    "sections"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "data": {
+    "valid": true,
+    "totalEvents": 98,
+    "lastValidSequence": 98,
+    "firstInvalidSequence": null,
+    "failureCategory": "valid",
+    "expectedPreviousHash": null,
+    "recordedPreviousHash": null,
+    "expectedChainHash": null,
+    "recordedChainHash": null,
+    "reconciliationSafe": true,
+    "safeNextAction": "No action needed. Audit chain is valid.",
+    "diagnostics": []
+  }
+}

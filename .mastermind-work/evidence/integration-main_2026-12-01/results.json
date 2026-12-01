@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-01",
+  "checks": [
+    {
+      "command": "pnpm typecheck",
+      "exitCode": 0,
+      "outcome": "pass",
+      "log": "C:\\Users\\Leonardo\\.codex\\visualizations\\2026\\11\\16\\01a1e1df-fad3-78a2-b40c-f816838512fd\\nerlev-main-integration_2026-12-01\\typecheck.log"
+    },
+    {
+      "command": "pnpm lint",
+      "exitCode": 0,
+      "outcome": "pass",
+      "log": "C:\\Users\\Leonardo\\.codex\\visualizations\\2026\\11\\16\\01a1e1df-fad3-78a2-b40c-f816838512fd\\nerlev-main-integration_2026-12-01\\lint.log"
+    },
+    {
+      "command": "pnpm test",
+      "exitCode": 0,
+      "outcome": "pass",
+      "log": "C:\\Users\\Leonardo\\.codex\\visualizations\\2026\\11\\16\\01a1e1df-fad3-78a2-b40c-f816838512fd\\nerlev-main-integration_2026-12-01\\test.log"
+    },
+    {
+      "command": "pnpm translations:check",
+      "exitCode": 0,
+      "outcome": "pass",
+      "log": "C:\\Users\\Leonardo\\.codex\\visualizations\\2026\\11\\16\\01a1e1df-fad3-78a2-b40c-f816838512fd\\nerlev-main-integration_2026-12-01\\translations-check.log"
+    },
+    {
+      "command": "pnpm build",
+      "exitCode": 0,
+      "outcome": "pass",
+      "log": "C:\\Users\\Leonardo\\.codex\\visualizations\\2026\\11\\16\\01a1e1df-fad3-78a2-b40c-f816838512fd\\nerlev-main-integration_2026-12-01\\build.log"
+    }
+  ],
+  "sourceDifferencesSinceVerifiedBuild": [
+    "src/modules/launch/content/copy.ts"
+  ],
+  "externalServicesDisabled": true,
+  "priorSqlAndCmsProofsPreserved": true
+}

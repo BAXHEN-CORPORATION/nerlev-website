@@ -1,0 +1,14 @@
+{
+  "source": "explicit_user_message_in_current_chat",
+  "statement": "pode construir usando o mastermind",
+  "recordedAt": "2026-11-23T20:52:50.4996986Z",
+  "scope": "Implementacao local baseada no prototipo v04 e no plano de atualizacao apresentado imediatamente antes",
+  "exclusions": [
+    "nao aprova livros ou capas",
+    "nao ativa cobranca real",
+    "nao publica o site",
+    "nao fecha condicoes comerciais pendentes"
+  ],
+  "designRef": "design-spec-rev-1",
+  "planPath": "docs/launch/plano-atualizacao_2026-11-23_v01"
+}

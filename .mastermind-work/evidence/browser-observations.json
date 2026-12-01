@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-23",
+  "browser": "ChatGPT in-app browser only",
+  "baseUrl": "http://127.0.0.1:4521",
+  "observed": [
+    "Home PT desktop1440 and mobile390 without horizontal overflow or broken visible images",
+    "Sample360 page navigation and native zoom dialog Escape focus return",
+    "Portugal selected: no Amazon links, EUR10, presale closed",
+    "Brazil selected: no Portuguese price, pickup address or presale checkout",
+    "English interface retains selected Portugal and Portuguese book identity",
+    "Church campaign source survives direct path, header, footer and locale change on interest form",
+    "CMS localhost login and dashboard rendered",
+    "Church QA draft created and returned persisted editing page",
+    "Interest quantity3, optional marketing unchecked, selected Unanimis; missing isolated Supabase returned unavailable without fake success"
+  ],
+  "notRun": [
+    "Real Stripe checkout/payment/refund external cycle",
+    "Real Supabase/PostgREST transport",
+    "Real outgoing email",
+    "Exhaustive visual review of all private order states"
+  ],
+  "localTestDataOnly": true
+}

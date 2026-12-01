@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Expected Output Schema for verification-report",
+  "type": "object",
+  "properties": {
+    "artifactId": {
+      "type": "string",
+      "const": "verification-report"
+    },
+    "artifactType": {
+      "type": "string",
+      "const": "document"
+    },
+    "title": {
+      "type": "string"
+    },
+    "sections": {
+      "type": "object",
+      "properties": {
+        "Checks": {
+          "type": "string",
+          "minLength": 1
+        },
+        "Results": {
+          "type": "string",
+          "minLength": 1
+        },
+        "Deviations": {
+          "type": "string",
+          "minLength": 1
+        },
+        "Limitations": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "Checks",
+        "Results",
+        "Deviations",
+        "Limitations"
+      ]
+    }
+  },
+  "required": [
+    "artifactId",
+    "artifactType",
+    "title",
+    "sections"
+  ]
+}

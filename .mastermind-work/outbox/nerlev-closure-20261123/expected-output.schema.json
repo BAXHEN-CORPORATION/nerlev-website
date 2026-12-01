@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Expected Output Schema for closure-summary",
+  "type": "object",
+  "properties": {
+    "artifactId": {
+      "type": "string",
+      "const": "closure-summary"
+    },
+    "artifactType": {
+      "type": "string",
+      "const": "document"
+    },
+    "title": {
+      "type": "string"
+    },
+    "sections": {
+      "type": "object",
+      "properties": {
+        "Outcome": {
+          "type": "string",
+          "minLength": 1
+        },
+        "Artifacts": {
+          "type": "string",
+          "minLength": 1
+        },
+        "Remaining work": {
+          "type": "string",
+          "minLength": 1
+        },
+        "Next action": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "Outcome",
+        "Artifacts",
+        "Remaining work",
+        "Next action"
+      ]
+    }
+  },
+  "required": [
+    "artifactId",
+    "artifactType",
+    "title",
+    "sections"
+  ]
+}

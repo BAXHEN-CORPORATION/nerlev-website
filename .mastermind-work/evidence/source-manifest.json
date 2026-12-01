@@ -1,0 +1,571 @@
+{
+  "date": "2026-11-23",
+  "branch": "codex/nerlev-christmas-launch",
+  "files": [
+    {
+      "ref": ".env.local.example",
+      "hash": "8eea75cc3b7351d51951325da5257a3302f01908e55f9df84cdb00b57743071f"
+    },
+    {
+      "ref": ".nvmrc",
+      "hash": "584f19ccde29925286e32f566a2aa06c89efb4e2eb2bb2fc9ea5d56e2d190ac4"
+    },
+    {
+      "ref": "eslint.config.mjs",
+      "hash": "7c023a83fea045931949c1c841b43b342c4e86820f040556b178b61f586ff788"
+    },
+    {
+      "ref": "netlify.toml",
+      "hash": "e2de54859059e345c499657ace051c9e69eeb052eaf1b0637199e7e632ed4539"
+    },
+    {
+      "ref": "netlify/functions/commerce-maintenance.ts",
+      "hash": "4fb4ffd9cb18a19d1db60a502c1c24954b41cbfcca66c3000553f39ea21c7aa5"
+    },
+    {
+      "ref": "next.config.ts",
+      "hash": "38d7870e8a67ec4dcb8f291404c0f25938c0ae55afaae9eb6ac8b30558081197"
+    },
+    {
+      "ref": "package.json",
+      "hash": "f4929f1aaba2b68c485a67a9038fb575b8b3ca2de5d3fa18b11bb7a5400865bf"
+    },
+    {
+      "ref": "pnpm-lock.yaml",
+      "hash": "ea15fc66ed503df6286cce554af2c5671d8f39aa3551eacb50fa2cb4617a4bb4"
+    },
+    {
+      "ref": "public/books/s01/cover-candidate-1200.jpg",
+      "hash": "18638097dfcb55b07df3a6bf9d0a5585db09277d37efcc8e938c8c0eff1f3039"
+    },
+    {
+      "ref": "public/books/s01/cover-candidate-600.jpg",
+      "hash": "8357f1694fb11b1846c47f75cb9d6403e668579c7fd0c5f770443e2cd13ee7f7"
+    },
+    {
+      "ref": "public/books/s01/sample-01-1200.jpg",
+      "hash": "45f52107bf8e75d0120b06d6e011cdb3bb4f35eef29c6621c564820ec43cf665"
+    },
+    {
+      "ref": "public/books/s01/sample-01-2400.jpg",
+      "hash": "bef303e590c41c4f31bb893720fe3c34d86787ac7a2dca810bad0f8c4993a59f"
+    },
+    {
+      "ref": "public/books/s01/sample-02-1200.jpg",
+      "hash": "2a1ccf3dd25ac7ba1231cef6db29d295078c3d8cdc64e97867637de83c37ef38"
+    },
+    {
+      "ref": "public/books/s01/sample-02-2400.jpg",
+      "hash": "5cb9277b6eefd6519a1221884c31deb20808aaea2e32fe17fb7e888c49cb0c03"
+    },
+    {
+      "ref": "public/books/s01/sample-03-1200.jpg",
+      "hash": "ced3c927a6633b8be83fb5deb104a4e002aaf77273e1084a998f45ac16fc3015"
+    },
+    {
+      "ref": "public/books/s01/sample-03-2400.jpg",
+      "hash": "aba0c0137f21a8e315ebefbee03fa8f24f13b489e63e300d60c08b2c9484d310"
+    },
+    {
+      "ref": "public/brand/nerlev-launch-icon.png",
+      "hash": "3743ed88f15f659aadf834968971ce5da8f550db503a9eae0b98a098f608f26d"
+    },
+    {
+      "ref": "public/brand/nerlev-launch-logo.png",
+      "hash": "2381f25d22a16666a5e9848c7ed38b35ebc2765df12c957bcb71850d6a981832"
+    },
+    {
+      "ref": "scripts/bootstrap-launch-admin.ts",
+      "hash": "b16c972f87d7695107e794232889855def1db5dab4304c1f1684751d8e05b203"
+    },
+    {
+      "ref": "scripts/seed-launch.ts",
+      "hash": "5122512d1c71eb3dc6560aa8fda070db1df201ab92f75a07c5f57d1076161e27"
+    },
+    {
+      "ref": "scripts/test-launch-sql.mjs",
+      "hash": "9ff177534808e2db15f9e21d979b7090af056b10b3f1e1dde8c120cbc8c69f3c"
+    },
+    {
+      "ref": "src/app/(frontend)/[locale]/ajuda/page.tsx",
+      "hash": "3a52786824a527c7b67b0360b9b84e31d6b78e89d5ecd70f36706c0a89206bff"
+    },
+    {
+      "ref": "src/app/(frontend)/[locale]/descobrir/page.tsx",
+      "hash": "9d3c2f24207253543da5dded0572b66e81f9a81df9fd94831c2e86a2ea3c788d"
+    },
+    {
+      "ref": "src/app/(frontend)/[locale]/error.tsx",
+      "hash": "21e1fd43927f086019de9f073b7fa6c5372bdb11a34f8073d1789fbf1c064662"
+    },
+    {
+      "ref": "src/app/(frontend)/[locale]/gestao/pedidos/page.tsx",
+      "hash": "4bf49f2432285399ede946b39377cc34e0ac7d022832829edb5800a456ebf347"
+    },
+    {
+      "ref": "src/app/(frontend)/[locale]/igreja/entregas/page.tsx",
+      "hash": "84e6619cbf2610295bae30be2cf0d12854cbd3512f4bc996d85770b7c286ed10"
+    },
+    {
+      "ref": "src/app/(frontend)/[locale]/igrejas/[slug]/natal/page.tsx",
+      "hash": "9dd7a1cc081f474fe1aa88b39f29affe9825410ea8a4f1b10f270e1033a0b453"
+    },
+    {
+      "ref": "src/app/(frontend)/[locale]/layout.tsx",
+      "hash": "80df12f7479be520dd8544eb2f1abe901b422ad3ccaf70378135f8f4a011adc9"
+    },
+    {
+      "ref": "src/app/(frontend)/[locale]/livros/[slug]/amostra/page.tsx",
+      "hash": "bd06339b0c56c71349a7ba433cfe0d1f55d070149d61119d876b0db82867986e"
+    },
+    {
+      "ref": "src/app/(frontend)/[locale]/livros/[slug]/page.tsx",
+      "hash": "d2bf3fe3754420ef485e203a9aa7067a02e0aab9c8d038f9797888f2840f53ed"
+    },
+    {
+      "ref": "src/app/(frontend)/[locale]/livros/page.tsx",
+      "hash": "e5a26e00224f345df3ea95207c4fdab00192398de2db9aa63aadbff5548c39f2"
+    },
+    {
+      "ref": "src/app/(frontend)/[locale]/missao/page.tsx",
+      "hash": "ffae009e5b29735f0b83dbc63022369539319456f60ba158fc3079d368d0a68d"
+    },
+    {
+      "ref": "src/app/(frontend)/[locale]/not-found.tsx",
+      "hash": "4767c8294900cb5a9549d909b017e366dfd36259349bc12d099793c302fe0b4a"
+    },
+    {
+      "ref": "src/app/(frontend)/[locale]/opengraph-image.tsx",
+      "hash": "112c0973a10e09c232f1272c83db3a437f3c30dede069cd941e29f03d58b4816"
+    },
+    {
+      "ref": "src/app/(frontend)/[locale]/pagamento/resultado/page.tsx",
+      "hash": "c0a8989e6a79bd3f857c01b37cf6e78c7ff62c300bc4ee361088b9001503439a"
+    },
+    {
+      "ref": "src/app/(frontend)/[locale]/page.tsx",
+      "hash": "c7268e946d0a07e258abf8c34ef33018344103f9533cbdeafb3dbf394e247605"
+    },
+    {
+      "ref": "src/app/(frontend)/[locale]/parceiros/page.tsx",
+      "hash": "a00b40890dff2e3ee87903d51adc4ec16f72531184a5737712d239cbf7ea1915"
+    },
+    {
+      "ref": "src/app/(frontend)/[locale]/pedido/[acesso]/page.tsx",
+      "hash": "8a9a81a9b4621d7632d81fea01e48d4a0d21094fc03878686a4e3eed3f54401a"
+    },
+    {
+      "ref": "src/app/(frontend)/[locale]/pedido/recuperar/page.tsx",
+      "hash": "1af8c8b8e1e7126d04a234c7c7f7d6c691353bd084a0e7fa95b417daadc6823e"
+    },
+    {
+      "ref": "src/app/(frontend)/[locale]/pre-venda/page.tsx",
+      "hash": "9565013ac5b4fd7289164e0ca0ec177c30a63c6662145657520531cb2e0025da"
+    },
+    {
+      "ref": "src/app/(frontend)/[locale]/privacidade/page.tsx",
+      "hash": "c2e63a1a1681d5082974b775cb4271035da69e508a9d4f98c0ebfd23ce3fd94c"
+    },
+    {
+      "ref": "src/app/(frontend)/[locale]/reserva/confirmada/page.tsx",
+      "hash": "47e78c59471163be602fe3248dc2f023ce1b9924382669a5cc35024ade53b5d5"
+    },
+    {
+      "ref": "src/app/(frontend)/[locale]/reservar/page.tsx",
+      "hash": "79671f4a74d885aa5e6702e9504402a5e7a8953ad1b2d17d5a90c7f7c0774025"
+    },
+    {
+      "ref": "src/app/(frontend)/[locale]/resultado/[session]/page.tsx",
+      "hash": "74f322c51fff48db58aa09535cf2dd5e9e83eed6515566498a5cd0f89c5ad5c9"
+    },
+    {
+      "ref": "src/app/(frontend)/[locale]/termos/page.tsx",
+      "hash": "6a2a255fd15e42da540bef33dcbaee5cdecbbfb451120894a58d44787836164e"
+    },
+    {
+      "ref": "src/app/(payload)/admin/[[...segments]]/page.tsx",
+      "hash": "195f182e7dce51a94bf7ca89620388682137bd4486242cbc8d6248ed49e94c80"
+    },
+    {
+      "ref": "src/app/(payload)/admin/importMap.ts",
+      "hash": "5623e970608fcfe5e397532cf9f0248d0e8c4ec04e5b9636f87b468a15709863"
+    },
+    {
+      "ref": "src/app/(payload)/api/cms/[...slug]/route.ts",
+      "hash": "de163499bee1117f02bd2f906eaa407b148cbc2a942cb1a523b8fcd4f4973092"
+    },
+    {
+      "ref": "src/app/(payload)/layout.tsx",
+      "hash": "150f64cdb0f8a512f78d5859c8a41e09c3dc680e257090893f896acc9117aec0"
+    },
+    {
+      "ref": "src/app/api/commerce/maintenance/route.ts",
+      "hash": "73931c977f7c10b0e8d41bf28f069f0d5acf1343b0e36d2b138b9530811d6a6a"
+    },
+    {
+      "ref": "src/app/api/stripe/webhook/route.ts",
+      "hash": "c15c0a9b644e0e31e5d613a03b1328a586042568eb1b37ed015a9d63a3fe9139"
+    },
+    {
+      "ref": "src/app/robots.ts",
+      "hash": "c443108af41b1f126cb40f7cc55d132863225021828a94c154fbca60f2f4b3a3"
+    },
+    {
+      "ref": "src/app/sitemap.ts",
+      "hash": "51ebb55667cdc1bf38cf140ca575cb999fe7e086649928a2c074fbbcc52dc045"
+    },
+    {
+      "ref": "src/modules/analytics/domain/consent.ts",
+      "hash": "b5a29ce999c4e968d201e9f40e22cbf44e342eb40959623e4c53f8bed7267d42"
+    },
+    {
+      "ref": "src/modules/analytics/domain/public-event.ts",
+      "hash": "49e7c158a8e8eb5efeea6f3c7d094d6c836a237c505ca1b22c62d4fd062a447a"
+    },
+    {
+      "ref": "src/modules/analytics/ui/ConsentBanner.tsx",
+      "hash": "7ba178ad78d2ea12c89d6d478efc9238c3dd27d433a25b71d89ab962229a375f"
+    },
+    {
+      "ref": "src/modules/analytics/ui/PostHogProvider.tsx",
+      "hash": "b719e21a88044defebd817005dca074deb260a92228d7638a9e8b909616c9826"
+    },
+    {
+      "ref": "src/modules/analytics/ui/consent-store.ts",
+      "hash": "2e38b94be7292c6f4b30e43d9e4bb38a3d24044b571c6f6b3dcf35628b58a81d"
+    },
+    {
+      "ref": "src/modules/analytics/ui/consent.css",
+      "hash": "9cde140b4adda9ce9a79ba3bd3bcc12c5387a24e4722356748b7f6b972fc2052"
+    },
+    {
+      "ref": "src/modules/attribution/infrastructure/amazon-click.repository.ts",
+      "hash": "0cbfddd0fbf9d63412ecd54a730677a48a0847f20d802b4f4d607f3a6eb9e898"
+    },
+    {
+      "ref": "src/modules/catalog/domain/book.ts",
+      "hash": "c2c024c4775f7369d12dd304768aa5a1caef1671cd87bb2c7e1867143ce50ae5"
+    },
+    {
+      "ref": "src/modules/catalog/domain/books.ts",
+      "hash": "786022562a64a52784ecfe968378035c1571c778b86b32a6bb36626f27092800"
+    },
+    {
+      "ref": "src/modules/commerce/README.md",
+      "hash": "453a48318bf4316bdc9b910c4e4aefe8c74d5f7ccbe24c3f8f4b7d58b8e01920"
+    },
+    {
+      "ref": "src/modules/commerce/actions.ts",
+      "hash": "8a0d8a900ae916acf8faed0d78ed30444195fc3596f235b885b4123bc6d67d4c"
+    },
+    {
+      "ref": "src/modules/commerce/application/ports.ts",
+      "hash": "310df366288eecc65e80ff13d438414bdabe0750e79b6aa37fe2f934b9bc6c99"
+    },
+    {
+      "ref": "src/modules/commerce/application/schemas.ts",
+      "hash": "802902094ebf3ed2ed0bf696209d5c88b08bdcd47f3fbd8b9a58809f479fc6e5"
+    },
+    {
+      "ref": "src/modules/commerce/application/use-cases.ts",
+      "hash": "346c601ff44aa31a97e7f38f335649d54e59b02fb3f875b2d284cd7815c94c8a"
+    },
+    {
+      "ref": "src/modules/commerce/domain/rules.ts",
+      "hash": "27e0e3604e5edbf2dbc603e9c8c3df2899b1269e42fc4f58acfe97c6d7750108"
+    },
+    {
+      "ref": "src/modules/commerce/domain/types.ts",
+      "hash": "392c2e98428551a553efc668847d18878a802236e7121edd02e007efe1870a0b"
+    },
+    {
+      "ref": "src/modules/commerce/infrastructure/config.ts",
+      "hash": "d4d83a3b23b696d3acd10c0121c5ffb9191ee6c7dc7746f0e8ba36aeacdc24ae"
+    },
+    {
+      "ref": "src/modules/commerce/infrastructure/jobs.ts",
+      "hash": "1fd8ddd233ca487996da74a7e639553ed335f71e11a40f62bfb0e98f79c0f6b4"
+    },
+    {
+      "ref": "src/modules/commerce/infrastructure/rate-limit.ts",
+      "hash": "d882d2bc912a49d57c82c95d4d81ae7bf5439eca647bb567bc34df051cfaaef6"
+    },
+    {
+      "ref": "src/modules/commerce/infrastructure/security.ts",
+      "hash": "73ac126408bb7ab48d3177db3152d9c3d87db25a61b00a6ee7a9fb1bac7a720f"
+    },
+    {
+      "ref": "src/modules/commerce/infrastructure/services.ts",
+      "hash": "1e4f4a515afd5e12159b7f21de34056cb3981c670337b52cc57f138eb1b7debb"
+    },
+    {
+      "ref": "src/modules/commerce/infrastructure/stripe-payment-gateway.ts",
+      "hash": "74bfdb6c6e1f4e886ff4720b3f87471b8f7ad6643da2257f496ee8b3e89b97ad"
+    },
+    {
+      "ref": "src/modules/commerce/infrastructure/supabase-commerce.repository.ts",
+      "hash": "de2e356b5b2f2518b00070b242090b403315232e01e6f7b24a0a8dd41c9279d0"
+    },
+    {
+      "ref": "src/modules/feedback/infrastructure/feedback.repository.ts",
+      "hash": "bb510de3643f43c73d3319e6537cb70f0d6e1be9b191416daeb7c65cb5a955b3"
+    },
+    {
+      "ref": "src/modules/launch/actions.ts",
+      "hash": "ab1cec1d576246344690a278ad07285055eccc8a0fe4581a355eed9206d3c53d"
+    },
+    {
+      "ref": "src/modules/launch/cms/CampaignShareField.tsx",
+      "hash": "a6bdddf4b2ba9dc6fc2eafd876cf929b7e2aab1e7a70bd67bb3eaa7d7a983708"
+    },
+    {
+      "ref": "src/modules/launch/cms/DashboardLinks.tsx",
+      "hash": "a6bc24c25a026636362d384f12b592dd3c62992fa32ed4c838a5d4d7d2f6d5d6"
+    },
+    {
+      "ref": "src/modules/launch/cms/access.ts",
+      "hash": "82825bd3b5e31117c895b0537f89f3267e5dfd93ea6053c7eca088adca8be201"
+    },
+    {
+      "ref": "src/modules/launch/cms/collections.ts",
+      "hash": "944cd7fcda8ca525bb52bf6871fce95a2e5457151ec07d808b480564240b0ecd"
+    },
+    {
+      "ref": "src/modules/launch/cms/configuration.ts",
+      "hash": "854e89abb865fba9aa8e3ced432082a44d5101e93e8228c626262ef3f32364be"
+    },
+    {
+      "ref": "src/modules/launch/cms/migrations/20261123_212047_initial_launch.json",
+      "hash": "94418673423a92ce97dbeee153bda21fa2904c9224eb50edf17247d9e7a83cf6"
+    },
+    {
+      "ref": "src/modules/launch/cms/migrations/20261123_212047_initial_launch.ts",
+      "hash": "2584d18f503dc449a4e6d05a975b020ca65730c109cf70d6c5122b32049916f4"
+    },
+    {
+      "ref": "src/modules/launch/cms/migrations/README.md",
+      "hash": "b67c482d79c39078a82d04f1602f1a5f21e6e45fbae5ebe22be95920d05f5e14"
+    },
+    {
+      "ref": "src/modules/launch/cms/migrations/index.ts",
+      "hash": "a8a7f6bdaf3f6d5533ff740a8624bf18c0d8be5bd5f9440082d5395df1e644eb"
+    },
+    {
+      "ref": "src/modules/launch/cms/public-data.ts",
+      "hash": "5e3dad1e1a63ba7184105de8886128597dfaa50ff306524a52a166223d5d5258"
+    },
+    {
+      "ref": "src/modules/launch/cms/seed-data.ts",
+      "hash": "87bebd84451badbafb13f319b7472e7bd02edd181d029d7a90157e605eda6c98"
+    },
+    {
+      "ref": "src/modules/launch/cms/settings.ts",
+      "hash": "1c51e1122e816b14a96a15bc473d627815dfbce7f3e5541604f06a24512b4f01"
+    },
+    {
+      "ref": "src/modules/launch/content/campaign-navigation.ts",
+      "hash": "6f1675c9cf03c3cab33a6851dae1b525abc6a0dfe38c27db726dac50d700293b"
+    },
+    {
+      "ref": "src/modules/launch/content/copy.ts",
+      "hash": "92d9fb5ddcdafb73c16af2e608fbbf5d48c48bae7df7cba582cd4811047fbf4a"
+    },
+    {
+      "ref": "src/modules/launch/content/job-copy.ts",
+      "hash": "1915732826ee3f79d16b3c6cf4a7512ed6001ff5b74490c031ad878630d7e5a3"
+    },
+    {
+      "ref": "src/modules/launch/content/operations-copy.ts",
+      "hash": "1749669da89d133bc767c871776b60c5e7390cad936d2ab729b63a51af614c78"
+    },
+    {
+      "ref": "src/modules/launch/content/payment-copy.ts",
+      "hash": "4bf82db6089647856d3d814f559c472aba83e303f2699584175a43b0af155110"
+    },
+    {
+      "ref": "src/modules/launch/content/sample.ts",
+      "hash": "6ebb9acd73b980e12fe2e39b83b5e650805ea8e6892f00b14b8b47b3d10fc871"
+    },
+    {
+      "ref": "src/modules/launch/content/site.ts",
+      "hash": "e49762976fd569bb2d02913a59f6d19cd0c56421f97af10923a12be855d86cc0"
+    },
+    {
+      "ref": "src/modules/launch/infrastructure/auth.ts",
+      "hash": "e06b6ee2007cb93b9a020b2eea72cdaceca74ff103787e9ca7b6e59da5bbb1e9"
+    },
+    {
+      "ref": "src/modules/launch/infrastructure/payload-directory.ts",
+      "hash": "297ff9ff64e2c7491357d15f30ea81441d221b61e44127c67de4eed2953a9769"
+    },
+    {
+      "ref": "src/modules/launch/ui/AdminOperations.tsx",
+      "hash": "6d3a86fb97d97a49d03db3bc8f7735537a990c6b40624eb12e76ff724b8807d1"
+    },
+    {
+      "ref": "src/modules/launch/ui/BookMockup.tsx",
+      "hash": "f13219e37159532dbb2fb9e73ba80bf82ee0894efea8c3c742956e6b2c457de2"
+    },
+    {
+      "ref": "src/modules/launch/ui/CampaignLink.tsx",
+      "hash": "8c5d6083acd22e33cdf6751dc645ace243e63bb5842c555b832d8a130a2fbb4c"
+    },
+    {
+      "ref": "src/modules/launch/ui/ContactLinks.tsx",
+      "hash": "7c7a9489d1c1737d3577f54d47c9264c00a710949b58fda50298b7b9b98068dc"
+    },
+    {
+      "ref": "src/modules/launch/ui/Icon.tsx",
+      "hash": "193da1d0faf6724bd80d23c60911beb5e017dc697c38b613a982f5270699d75c"
+    },
+    {
+      "ref": "src/modules/launch/ui/Media.tsx",
+      "hash": "270006aebd4f0083509db8571536c638831910149173033f56ee2fefb2c57aab"
+    },
+    {
+      "ref": "src/modules/launch/ui/Offers.tsx",
+      "hash": "dfed98c12742e48dc7fe5881b803b8f3985f7a85881dcd21ae363e16fd68e70d"
+    },
+    {
+      "ref": "src/modules/launch/ui/OrderViews.tsx",
+      "hash": "5fafc3d34af48b5cb2807848b9e2d29a135516cd17891ec517fa774b797cbd7c"
+    },
+    {
+      "ref": "src/modules/launch/ui/PrivacyPage.tsx",
+      "hash": "c91417cb1f34056df3abdb2b1fde9dc881324559bce435e51f777668feb4d7bd"
+    },
+    {
+      "ref": "src/modules/launch/ui/PublicPages.tsx",
+      "hash": "d8e541e695de4c294d38461039ea90c52daa79500144f7221d95c0d5e6b64272"
+    },
+    {
+      "ref": "src/modules/launch/ui/PurchaseForms.tsx",
+      "hash": "af9b664a51f472b09bf36800bcd15ef3051025856228890531a82e37160cc0de"
+    },
+    {
+      "ref": "src/modules/launch/ui/SampleReader.tsx",
+      "hash": "34a66911c0e6aaaa1a7390882b8930829e5909b1b8fb5dc0dd227d95f52c387d"
+    },
+    {
+      "ref": "src/modules/launch/ui/SiteFrame.tsx",
+      "hash": "2e9e7e516b35eece260fa4ed66d7ea3f2281a39054528d4973b3a3481692f26e"
+    },
+    {
+      "ref": "src/modules/launch/ui/SiteHeader.tsx",
+      "hash": "60a5011e580ec664e5118c9516a7ecb6118e0efd3ea3341364814c3d7f9dbeb2"
+    },
+    {
+      "ref": "src/modules/launch/ui/StaffLogin.tsx",
+      "hash": "3fec2da166738645aff98508b1735550f3ab1559ae595ac7b83d05a20aba62ea"
+    },
+    {
+      "ref": "src/modules/launch/ui/SupportForms.tsx",
+      "hash": "f3928d6e7330e665f7bb84492da6499a81a3aabc6f1224882208afad836a2cc7"
+    },
+    {
+      "ref": "src/modules/launch/ui/launch.css",
+      "hash": "d26ee62e31f310a5820da64ea2d71e5e8d63ee28aca6a62bd8146d3b32f40110"
+    },
+    {
+      "ref": "src/modules/launch/ui/page-context.ts",
+      "hash": "0543dc3b1472697bdb14f362ef10598845bb4973e4a634d5e7df9e96e0e138ce"
+    },
+    {
+      "ref": "src/modules/leads/actions.ts",
+      "hash": "cc0fd8c9f87b2178f9ed4cae3d58ad66a4dfc8cf22026f066599c921c471c412"
+    },
+    {
+      "ref": "src/modules/leads/application/email-sender.ts",
+      "hash": "7f8ec12a0a45646d42a145cabebf9f96da968f689e83164054930b7be8f7b940"
+    },
+    {
+      "ref": "src/modules/leads/infrastructure/emails/QuizResultEmail.tsx",
+      "hash": "487a7ecb791f0207678a2ef4a46553dad02485c48f64b0beb51de8288c71d6b3"
+    },
+    {
+      "ref": "src/modules/leads/infrastructure/lead.repository.ts",
+      "hash": "e374d4b94b892b04ee3a15849d7802c905b1b1a05f015ac0a52b1c63aa8bf995"
+    },
+    {
+      "ref": "src/modules/leads/infrastructure/resend-email-sender.ts",
+      "hash": "2fb2d8ac4005e0724e86825b00fa5970b65e34cdf89e0ffb43bbc8962c2029af"
+    },
+    {
+      "ref": "src/modules/quiz/infrastructure/quiz-session.repository.ts",
+      "hash": "56f310a36b0a65de48289380527e445791ffb54689419fd7a157f2393aaa2f37"
+    },
+    {
+      "ref": "src/payload-types.ts",
+      "hash": "1d4ff8597ebe1c2f6e95ff6314d2faae5b35198b5a0851e4eea5b3966e90d565"
+    },
+    {
+      "ref": "src/payload.config.ts",
+      "hash": "8bcea38dcaf69d3c80dab4033fb881daa23bf930f23a3dc7b075a8a577c9043b"
+    },
+    {
+      "ref": "src/proxy.ts",
+      "hash": "85d1baa4aaff98ed1d37825aaa0bdc2c824ab7e89734e241fe3a7d18fcbbea0a"
+    },
+    {
+      "ref": "src/shared/infrastructure/env/env.client.ts",
+      "hash": "b910b1e06c4db1384d2d342bca6d24a3386574a8af4e55e9b43a48fcb8955c9a"
+    },
+    {
+      "ref": "src/shared/infrastructure/env/env.server.ts",
+      "hash": "2b6a481ec7067d49c3c71e30412230116412e48da3a72e6ae7b3a139d25ded58"
+    },
+    {
+      "ref": "supabase/migrations/20261123213000_restrict_legacy_leads.sql",
+      "hash": "eb40e7f892921aaec0636e5d5f3fe5b9f66b96f42b405bd3059f4952571966b3"
+    },
+    {
+      "ref": "supabase/migrations/20261123213100_launch_commerce.sql",
+      "hash": "26ff6371f991e0507d16fb245033ef873d9a844143d07d8764a843d00c9cb4a1"
+    },
+    {
+      "ref": "supabase/migrations/20261123213200_restrict_legacy_sessions.sql",
+      "hash": "aabc4c23187832781ba9c4e8be72b7f07783e217d1a68ff3c3f3d27db197913a"
+    },
+    {
+      "ref": "tests/integration/launch-cms.local-proof.ts",
+      "hash": "40b9782f4d0b29e9300d19f0b1f17e44729f05bc711e3aad88fb9af5d116746a"
+    },
+    {
+      "ref": "tests/unit/analytics-privacy.spec.ts",
+      "hash": "b0d852558d1c4f9baa9d5ce1dcea4d7a8d55ce19b8c43a7947bc962c7439dfdc"
+    },
+    {
+      "ref": "tests/unit/campaign-navigation.spec.ts",
+      "hash": "3484e597a8f1e54aa73742c7c895acdb82b6edf6c680cc36578d49bf33f3cd24"
+    },
+    {
+      "ref": "tests/unit/commerce-domain.spec.ts",
+      "hash": "ca3c3adb409a088a0ba9993b718b322a2f66ce8f43e5e473ccd2816969328182"
+    },
+    {
+      "ref": "tests/unit/commerce-notifications.spec.ts",
+      "hash": "7e9c8fa11a0d810b9b90abb55b47b0eda08a55ec2f45980999daf1fce6713f0b"
+    },
+    {
+      "ref": "tests/unit/commerce-stripe.spec.ts",
+      "hash": "395cf0120f29fdf1d93333fe627e0dc0e96a5e288d82cdc5fadfbcf772ccf3bb"
+    },
+    {
+      "ref": "tests/unit/launch-cms.spec.ts",
+      "hash": "5c5165e1f41e2f0c4b51f553c5b75b7f7e0daf54d18db2871ca110c04856cd22"
+    },
+    {
+      "ref": "tests/unit/maintenance-auth.spec.ts",
+      "hash": "ca7047b1826e8efef5998a788e6663144ebd4b11dcbf805920a1526e0fe8dfd4"
+    },
+    {
+      "ref": "tests/unit/public-event.spec.ts",
+      "hash": "f2f3725a6d79d7b960850ce1b36d0666ace59a69f5330b6c7486348ad39a7302"
+    },
+    {
+      "ref": "tsconfig.json",
+      "hash": "effc72310f710b7c1118690e293ab4c298e41577ace78116a4b6ed34eccedc4c"
+    }
+  ],
+  "count": 141
+}

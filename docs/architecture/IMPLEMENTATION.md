@@ -1,3 +1,5 @@
+> Atualização 23/11/2026: o conteúdo abaixo preserva o mapa histórico do MVP. O mapa atual do lançamento, quatro idiomas, Payload, Stripe e novos grupos de rotas está em [entrega do lançamento](../launch/implementacao_2026-11-23_v01/00-entrega.md) e [ADR-010](ADR-010-launch-commerce-and-cms.md).
+
 # NerLev — Implementation & Architecture Reference
 
 Written for: engineers joining or auditing this codebase. This is a map of what exists
@@ -363,10 +365,10 @@ Two-file env split (`src/shared/infrastructure/env/`), both Zod-validated:
 | Var | Used by | Notes |
 |---|---|---|
 | `NEXT_PUBLIC_SITE_URL` | SEO helpers, absolute links in emails | Defaults to `localhost:3000`; swap for the real domain when it exists, no code change needed. |
-| `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY` | `createServerSupabaseClient()` | anon-key client, RLS-governed, used by almost every repository. |
-| `SUPABASE_SERVICE_ROLE_KEY` | `createServiceRoleSupabaseClient()` | **Only consumer today is rate limiting.** Bypasses RLS but still needs table GRANTs (§7). Missing ⇒ rate limiting fails open silently — check this env var first if rate limiting seems to do nothing. |
+| `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY` | `createServerSupabaseClient()` | Legacy anon-key factory retained for compatibility; launch repositories use server-only service-role clients. |
+| `SUPABASE_SERVICE_ROLE_KEY` | `createServiceRoleSupabaseClient()` | Server-only quiz, feedback, leads, attribution, commerce and rate limiting. Still needs explicit table/RPC GRANTs. Launch operations fail unavailable when required persistence/configuration is absent. See ADR-010 and the launch runbook. |
 | `SUPABASE_DB_URL` | `supabase db push` (CLI, not the app) | Points at the pooler; project ref `vlresnvhwsplqlgsqrnp`, region `eu-west-1`. |
-| `RESEND_API_KEY` | `resend-email-sender.ts` | Sandbox sender (`onboarding@resend.dev`) until a domain is verified — expect delivered mail to land in spam until then. |
+| `RESEND_API_KEY` | `resend-email-sender.ts` | Requires a verified `EMAIL_FROM` (`PAYLOAD_EMAIL_FROM` for CMS authentication). Launch notifications remain pending without a configured sender; no sandbox delivery is simulated. |
 | `NEXT_PUBLIC_POSTHOG_KEY` / `_HOST` | `PostHogProvider.tsx` | Key **must** start with `phc_` (public Project API Key) — a `phs_` key (a different PostHog credential type) looks like it works but silently drops every event; this exact mix-up happened once during setup. Host: `eu.i.posthog.com`. |
 
 `.env.local` is gitignored; `.env.local.example` documents every var without values.

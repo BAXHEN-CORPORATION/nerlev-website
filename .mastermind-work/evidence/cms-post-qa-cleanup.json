@@ -1,0 +1,36 @@
+{
+  "status": "pass",
+  "checkedAt": "2026-11-23T21:47:14.973Z",
+  "phase": "post-QA fixture visibility cleanup",
+  "endpoint": "127.0.0.1:55432",
+  "remoteDatabaseUsed": false,
+  "deletedRecords": 0,
+  "changed": [
+    {
+      "collection": "pickup-points",
+      "key": "local-proof-point-b",
+      "status": "draft"
+    },
+    {
+      "collection": "churches",
+      "key": "local-proof-church-b",
+      "status": "draft"
+    }
+  ],
+  "countsBefore": {
+    "churches": 3,
+    "pickup-points": 2,
+    "campaigns": 1,
+    "users": 2
+  },
+  "countsAfter": {
+    "churches": 3,
+    "pickup-points": 2,
+    "campaigns": 1,
+    "users": 2
+  },
+  "confirmedPickupVisible": true,
+  "checkoutEnabled": false,
+  "accountsPreserved": true,
+  "existingProofEvidenceModified": false
+}

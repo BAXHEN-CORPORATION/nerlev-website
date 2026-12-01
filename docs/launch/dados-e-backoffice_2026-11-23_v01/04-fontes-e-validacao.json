@@ -1,0 +1,96 @@
+{
+  "date": "2026-11-23",
+  "status": "prepared_and_prototype_updated_not_published",
+  "primaryEvidence": [
+    {
+      "path": "D:/Empresas/LDTA SP/Documentos/Ficha Cadastral Completa 2026-11-01 .pdf",
+      "sha256": "0bfaded865b71567d4c6576f096e8e1341bc8e185832286cad2437542319ecba",
+      "usedFields": [
+        "legal_name",
+        "CNPJ",
+        "registered_company_address"
+      ],
+      "rawDocumentCopied": false
+    },
+    {
+      "path": "C:/Users/Leonardo/Desktop/Work/Baxhen/products/nerlev/package.json",
+      "sha256": "d631ebeff29dd69a6f1b3fbc282b4b4ba78047f2fd698078b2cccc181fd49f6f"
+    },
+    {
+      "path": "C:/Users/Leonardo/Desktop/Work/Baxhen/products/nerlev/netlify.toml",
+      "sha256": "63d3b531ac07ea3cb928afb327e8fb96076d174e9ed5ed34cab3af30b7d1fcb0"
+    },
+    {
+      "path": "C:/Users/Leonardo/Desktop/Work/Baxhen/products/nerlev/src/modules/leads/infrastructure/resend-email-sender.ts",
+      "sha256": "94c498a0bc023fb208150e01c6df8e77c74390519cf3cc5f037cbeab2427145c"
+    }
+  ],
+  "ownerConfirmedInConversation": [
+    "price_EUR10",
+    "Baxhen_seller",
+    "support_email",
+    "whatsapp",
+    "Unanimis_Setubal",
+    "pickup_street_192",
+    "appointment_via_owner",
+    "Christmas_closing",
+    "transport_paid_by_owner",
+    "supply_regardless_of_volume",
+    "Stripe_payment_provider"
+  ],
+  "interpretation": {
+    "Christmas": "2026-12-25",
+    "closingTimeNotInferred": true,
+    "supplyModel": "standard_preorder_seller_fulfilled"
+  },
+  "officialSourcesConsulted": [
+    "https://payloadcms.com/docs/getting-started/what-is-payload",
+    "https://payloadcms.com/docs/getting-started/installation",
+    "https://payloadcms.com/docs/database/postgres",
+    "https://payloadcms.com/docs/access-control/overview",
+    "https://payloadcms.com/docs/local-api/access-control",
+    "https://payloadcms.com/get-started",
+    "https://github.com/payloadcms/payload/blob/main/LICENSE.md",
+    "https://payloadcms.com/docs/production/deployment",
+    "https://resend.com/docs/dashboard/domains/introduction"
+  ],
+  "packetHashes": {
+    "00-dados-confirmados.md": "66daf663a8d159a879c525ba1366f71713834f5bb6061ee8838828115f0692d8",
+    "01-payload-e-cadastro-igrejas.md": "14d0553b05614f3674308be0abb8cb215f9dc0859a496575f3e02fe4c416e20b",
+    "02-dados-iniciais.json": "7c793a2874ed346ad8191f30be8370669ec416454708a718cf0f59cfda66eff5",
+    "03-conteudo-para-proxima-versao.md": "82d6af5613475d08e9d596a0324812f56a8883853e306e122985ce482495b639"
+  },
+  "prototype": {
+    "folder": "docs/design/natal-davi_prototipo_2026-11-23_v04",
+    "previousPreserved": "docs/design/natal-davi_prototipo_2026-11-23_v03",
+    "validation": "evidencias/validacao.json",
+    "validationSha256": "2764ce5ef244dc3a622b043af084c0ff1bb1924952838a2d2bcbc38792b6b41d"
+  },
+  "checks": {
+    "jsonValid": true,
+    "oneRealChurch": true,
+    "minorCurrencyUnits": true,
+    "noPartnerPersonalIdentifiers": true,
+    "noPdfCopies": true,
+    "noInternalProcurementOrCostInPrototype": true,
+    "browserPageChecksPassed": 42
+  },
+  "implementationStatus": {
+    "payloadInstalled": false,
+    "databaseMigrated": false,
+    "paymentEnabled": false,
+    "published": false,
+    "userDesignApprovalInferred": false,
+    "paymentProvider": "stripe",
+    "stripeAccountConfigured": false,
+    "stripeIntegrationImplemented": false
+  },
+  "updates": [
+    {
+      "date": "2026-11-23",
+      "decision": "Stripe selected by owner for payments",
+      "scope": "Planning, initial data and prototype review notes only; no account, integration, credentials or live payment changed",
+      "validation": "JSON parsed and consistency checked; existing browser evidence precedes this provider clarification"
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "date": "2026-11-23T21:37:11.1562381Z",
+  "scope": "commerce implementation; no production connections or migrations",
+  "node": "24.22.3",
+  "tests": {
+    "command": "node node_modules/vitest/vitest.mjs run tests/unit/commerce-domain.spec.ts tests/unit/commerce-stripe.spec.ts tests/unit/commerce-notifications.spec.ts",
+    "passed": 31,
+    "failed": 0,
+    "evidence": ".mastermind-work/outbox/nerlev-execution-20261123/commerce-tests.log",
+    "evidenceSha256": "1117b78c1f74d241797bea0155da5ff5a375796dc773cb42bc7e8f5a24cdbb4f"
+  },
+  "lint": {
+    "command": "node node_modules/eslint/bin/eslint.js src/modules/commerce src/app/api/stripe/webhook/route.ts tests/unit/commerce-domain.spec.ts tests/unit/commerce-stripe.spec.ts tests/unit/commerce-notifications.spec.ts",
+    "exitCode": 0,
+    "scopeNote": "Final lint after the notification and exhausted-job recovery fixes completed with exit 0."
+  },
+  "typecheck": {
+    "status": "initial-run-blocked",
+    "blockers": [
+      "Generated .next validators referenced pre-layout-move paths",
+      "CMS auth/directory imports had not yet been written at that run"
+    ],
+    "note": "No typecheck pass is claimed; parent will run integrated typecheck."
+  },
+  "limits": [
+    "No real Stripe payment or outbound email was sent.",
+    "No Supabase/PostgREST integration or shared-database migration was performed.",
+    "Commercial readiness, exact cutoff/time, sender, account and legal configuration must be completed before enabling payment.",
+    "Admin orders/batches show latest 500; no pagination UI in this module.",
+    "Interest updates by verified historical access link are not implemented; own-session prefill and durable duplicate receipts are supported."
+  ],
+  "files": [
+    {
+      "path": "scripts/test-launch-sql.mjs",
+      "sha256": "90b3956f68e1c24e13d68b3c497d3496138ea64abbcfe406f582066bffb1b052"
+    },
+    {
+      "path": "src/app/api/stripe/webhook/route.ts",
+      "sha256": "c15c0a9b644e0e31e5d613a03b1328a586042568eb1b37ed015a9d63a3fe9139"
+    },
+    {
+      "path": "src/modules/commerce/actions.ts",
+      "sha256": "8a0d8a900ae916acf8faed0d78ed30444195fc3596f235b885b4123bc6d67d4c"
+    },
+    {
+      "path": "src/modules/commerce/application/ports.ts",
+      "sha256": "310df366288eecc65e80ff13d438414bdabe0750e79b6aa37fe2f934b9bc6c99"
+    },
+    {
+      "path": "src/modules/commerce/application/schemas.ts",
+      "sha256": "802902094ebf3ed2ed0bf696209d5c88b08bdcd47f3fbd8b9a58809f479fc6e5"
+    },
+    {
+      "path": "src/modules/commerce/application/use-cases.ts",
+      "sha256": "346c601ff44aa31a97e7f38f335649d54e59b02fb3f875b2d284cd7815c94c8a"
+    },
+    {
+      "path": "src/modules/commerce/domain/rules.ts",
+      "sha256": "27e0e3604e5edbf2dbc603e9c8c3df2899b1269e42fc4f58acfe97c6d7750108"
+    },
+    {
+      "path": "src/modules/commerce/domain/types.ts",
+      "sha256": "392c2e98428551a553efc668847d18878a802236e7121edd02e007efe1870a0b"
+    },
+    {
+      "path": "src/modules/commerce/infrastructure/config.ts",
+      "sha256": "d4d83a3b23b696d3acd10c0121c5ffb9191ee6c7dc7746f0e8ba36aeacdc24ae"
+    },
+    {
+      "path": "src/modules/commerce/infrastructure/jobs.ts",
+      "sha256": "1fd8ddd233ca487996da74a7e639553ed335f71e11a40f62bfb0e98f79c0f6b4"
+    },
+    {
+      "path": "src/modules/commerce/infrastructure/rate-limit.ts",
+      "sha256": "d882d2bc912a49d57c82c95d4d81ae7bf5439eca647bb567bc34df051cfaaef6"
+    },
+    {
+      "path": "src/modules/commerce/infrastructure/security.ts",
+      "sha256": "73ac126408bb7ab48d3177db3152d9c3d87db25a61b00a6ee7a9fb1bac7a720f"
+    },
+    {
+      "path": "src/modules/commerce/infrastructure/services.ts",
+      "sha256": "1e4f4a515afd5e12159b7f21de34056cb3981c670337b52cc57f138eb1b7debb"
+    },
+    {
+      "path": "src/modules/commerce/infrastructure/stripe-payment-gateway.ts",
+      "sha256": "74bfdb6c6e1f4e886ff4720b3f87471b8f7ad6643da2257f496ee8b3e89b97ad"
+    },
+    {
+      "path": "src/modules/commerce/infrastructure/supabase-commerce.repository.ts",
+      "sha256": "de2e356b5b2f2518b00070b242090b403315232e01e6f7b24a0a8dd41c9279d0"
+    },
+    {
+      "path": "src/modules/commerce/README.md",
+      "sha256": "453a48318bf4316bdc9b910c4e4aefe8c74d5f7ccbe24c3f8f4b7d58b8e01920"
+    },
+    {
+      "path": "supabase/migrations/20261123213100_launch_commerce.sql",
+      "sha256": "26ff6371f991e0507d16fb245033ef873d9a844143d07d8764a843d00c9cb4a1"
+    },
+    {
+      "path": "tests/unit/commerce-domain.spec.ts",
+      "sha256": "ca3c3adb409a088a0ba9993b718b322a2f66ce8f43e5e473ccd2816969328182"
+    },
+    {
+      "path": "tests/unit/commerce-notifications.spec.ts",
+      "sha256": "7e9c8fa11a0d810b9b90abb55b47b0eda08a55ec2f45980999daf1fce6713f0b"
+    },
+    {
+      "path": "tests/unit/commerce-stripe.spec.ts",
+      "sha256": "395cf0120f29fdf1d93333fe627e0dc0e96a5e288d82cdc5fadfbcf772ccf3bb"
+    }
+  ],
+  "sql": {
+    "command": "node scripts/test-launch-sql.mjs",
+    "status": "pass",
+    "checksPassed": 46,
+    "migrations": 10,
+    "evidence": ".mastermind-work/evidence/sql-in-memory.json",
+    "log": ".mastermind-work/outbox/nerlev-execution-20261123/commerce-sql-review.log",
+    "backupRestore": {
+      "status": "pass",
+      "mechanism": "PGlite dumpDataDir/loadDataDir",
+      "archiveBytes": 4757796,
+      "archivePersisted": false,
+      "data": "fictional ephemeral fixtures only",
+      "productionBackupTested": false
+    }
+  }
+}

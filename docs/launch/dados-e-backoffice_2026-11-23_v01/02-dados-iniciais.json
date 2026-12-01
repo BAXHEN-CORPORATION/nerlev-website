@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "preparedOn": "2026-11-23",
+  "status": "prepared_not_imported",
+  "timeZone": "Europe/Lisbon",
+  "site": {
+    "brand": "NerLev",
+    "corporateBrand": "Baxhen"
+  },
+  "seller": {
+    "legalName": "LEONARDO REBOUCAS BATISTA & CIA LTDA",
+    "taxId": {
+      "type": "CNPJ",
+      "value": "44.388.658/0001-98",
+      "country": "BR"
+    },
+    "registeredAddress": {
+      "street": "Avenida Paulista",
+      "number": "1636",
+      "complement": "Conj. 4",
+      "district": "Bela Vista",
+      "city": "São Paulo",
+      "region": "SP",
+      "postalCode": "01310-200",
+      "country": "BR"
+    },
+    "supportEmail": "baxhentech@gmail.com",
+    "whatsappE164": "+351932529986",
+    "whatsappUrl": "https://wa.me/351932529986",
+    "billingAndTaxConfiguration": "pending"
+  },
+  "launch": {
+    "bookId": "S01",
+    "editionLanguage": "pt",
+    "format": "physical_square",
+    "title": "Ele tomou o meu lugar",
+    "subtitle": "Uma história de Davi",
+    "author": "Leonardo Rebouças Batista",
+    "pages": 36,
+    "unitAmountMinor": 1000,
+    "currency": "EUR",
+    "priceConfirmedByOwner": true,
+    "marketCountry": "PT",
+    "model": "standard_preorder_seller_fulfilled",
+    "minimumSalesCondition": false,
+    "closesOn": "2026-12-25",
+    "closingTime": null,
+    "closingDateBasis": "Natal informado pelo usuário; interpretado no ano corrente, 2026",
+    "timeZone": "Europe/Lisbon",
+    "christmasPickupGuaranteed": false,
+    "fulfillmentMethod": "church_pickup_by_appointment",
+    "pickupAvailability": "notify_when_ready",
+    "customerPostalShipping": false,
+    "transportToPickupPaidBySeller": true,
+    "transportChargeToCustomerMinor": 0,
+    "freeInterestGuaranteesCopy": false,
+    "publicMarketplaceRule": "only_outside_PT_selected_country",
+    "publicStatus": "draft",
+    "paymentEnabled": false,
+    "paymentProvider": "stripe",
+    "paymentProviderConfirmedByOwner": true,
+    "paymentAccountConfiguration": "pending",
+    "paymentIntegrationStatus": "not_implemented"
+  },
+  "churches": [
+    {
+      "externalKey": "nerlev-church-unanimis-setubal",
+      "name": "Unanimis Setúbal",
+      "slug": "unanimis-setubal",
+      "country": "PT",
+      "city": "Setúbal",
+      "participationConfirmedByOwner": true,
+      "pickupAddressConfirmedByOwner": true,
+      "publicationState": "prepared_not_published",
+      "assignedLocalStaff": [],
+      "pickupPoint": {
+        "externalKey": "nerlev-pickup-unanimis-setubal",
+        "street": "Estrada da Graça",
+        "number": "192",
+        "city": "Setúbal",
+        "postalCode": null,
+        "country": "PT",
+        "schedulingMode": "by_appointment_after_ready_notice",
+        "publicContactEmail": "baxhentech@gmail.com",
+        "publicContactWhatsappE164": "+351932529986",
+        "schedulingManagedBy": "Leonardo / NerLev",
+        "instructions": "Após o aviso de disponibilidade, combine o horário por email ou WhatsApp e apresente o código do pedido no levantamento.",
+        "booksAlreadyAvailable": false
+      }
+    }
+  ],
+  "proposedCampaign": {
+    "slug": "unanimis-setubal-natal",
+    "churchExternalKey": "nerlev-church-unanimis-setubal",
+    "suggestedPickupExternalKey": "nerlev-pickup-unanimis-setubal",
+    "bookId": "S01",
+    "editionLanguage": "pt",
+    "publicRoute": "/pt/igrejas/unanimis-setubal/natal",
+    "status": "draft"
+  },
+  "internalSetup": {
+    "visibility": "owner_only_never_serialize_to_public_PT_api",
+    "framework": {
+      "recommendation": "Payload",
+      "adoptionConfirmed": false,
+      "installed": false
+    },
+    "proposedSchemas": [
+      "nerlev",
+      "nerlev_cms"
+    ],
+    "fulfillmentSources": [
+      "local_print",
+      "amazon_procurement_if_low_volume"
+    ],
+    "alternativeProcurementMustMatchOfferedEdition": true,
+    "alternativeProcurementChangesCustomerPrice": false
+  },
+  "openConfiguration": [
+    "stripe_account_and_integration",
+    "billing_and_tax_configuration",
+    "cancellation_returns_refunds_policy",
+    "uncollected_order_policy",
+    "physical_batch_availability_date",
+    "staff_authentication_and_invites",
+    "verified_transactional_email_domain",
+    "marketplace_destinations_by_country_and_edition",
+    "final_cover_asset"
+  ]
+}

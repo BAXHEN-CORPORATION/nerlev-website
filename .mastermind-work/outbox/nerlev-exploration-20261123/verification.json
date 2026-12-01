@@ -1,0 +1,63 @@
+{
+  "checkedAt": "2026-11-23T20:51:32.434Z",
+  "checks": [
+    {
+      "ref": "docs/launch/plano-atualizacao_2026-11-23_v01/00-plano-geral.md",
+      "expected": "e6a7629c6ebcd27a78517400de2ceaf2e726e8f7f767bc3239dbab36c291c776",
+      "actual": "e6a7629c6ebcd27a78517400de2ceaf2e726e8f7f767bc3239dbab36c291c776"
+    },
+    {
+      "ref": "docs/launch/plano-atualizacao_2026-11-23_v01/01-paginas-e-painel.md",
+      "expected": "eee25e2310464a4ab85c3b0492deffd0a545bf033344704fc3804651122f318a",
+      "actual": "eee25e2310464a4ab85c3b0492deffd0a545bf033344704fc3804651122f318a"
+    },
+    {
+      "ref": "docs/launch/plano-atualizacao_2026-11-23_v01/02-dados-stripe-e-operacao.md",
+      "expected": "738b80a9b21f2de509980ad93e414643e77906837af171de1e118bafac3c9930",
+      "actual": "738b80a9b21f2de509980ad93e414643e77906837af171de1e118bafac3c9930"
+    },
+    {
+      "ref": "docs/launch/plano-atualizacao_2026-11-23_v01/03-backlog-e-validacao.md",
+      "expected": "38a0e197920fa756c3d6386eeabf1dedb3914e7c464a9d2bec40dd6e3431d3fb",
+      "actual": "38a0e197920fa756c3d6386eeabf1dedb3914e7c464a9d2bec40dd6e3431d3fb"
+    },
+    {
+      "ref": "docs/launch/dados-e-backoffice_2026-11-23_v01/02-dados-iniciais.json",
+      "expected": "7c793a2874ed346ad8191f30be8370669ec416454708a718cf0f59cfda66eff5",
+      "actual": "7c793a2874ed346ad8191f30be8370669ec416454708a718cf0f59cfda66eff5"
+    },
+    {
+      "ref": "docs/design/natal-davi_prototipo_2026-11-23_v04/README.md",
+      "expected": "970fff7632ac31a331dbb35614492bcba82b9c837107916bfd5e529c836219e6",
+      "actual": "970fff7632ac31a331dbb35614492bcba82b9c837107916bfd5e529c836219e6"
+    },
+    {
+      "ref": "docs/design/natal-davi_prototipo_2026-11-23_v04/evidencias/validacao.json",
+      "expected": "2764ce5ef244dc3a622b043af084c0ff1bb1924952838a2d2bcbc38792b6b41d",
+      "actual": "2764ce5ef244dc3a622b043af084c0ff1bb1924952838a2d2bcbc38792b6b41d"
+    }
+  ],
+  "skills": [
+    {
+      "ref": "C:\\Users\\Leonardo\\Desktop\\Work\\Baxhen\\products\\mastermind\\mastermind-platform\\.agents\\skills\\mastermind-orchestrator\\SKILL.md",
+      "expected": "97a0535ac84c1bd81977aaa28698309b23a3b660d999eae5f41630672eaf19dc",
+      "actual": "97a0535ac84c1bd81977aaa28698309b23a3b660d999eae5f41630672eaf19dc"
+    },
+    {
+      "ref": "C:\\Users\\Leonardo\\Desktop\\Work\\Baxhen\\products\\mastermind\\mastermind-platform\\.agents\\skills\\mastermind-build-artifact\\SKILL.md",
+      "expected": "c2aac356fd3ad89394c7eeb327291dcd28077fd1195ea9f7b0237e7cc88b40c6",
+      "actual": "c2aac356fd3ad89394c7eeb327291dcd28077fd1195ea9f7b0237e7cc88b40c6"
+    },
+    {
+      "ref": "C:\\Users\\Leonardo\\Desktop\\Work\\Baxhen\\products\\mastermind\\mastermind-platform\\.agents\\skills\\mastermind-complete-work\\SKILL.md",
+      "expected": "cc3cac6d5520136692a83e16902a1b16227dcdb6d165b10c211615d93f7f1c3c",
+      "actual": "cc3cac6d5520136692a83e16902a1b16227dcdb6d165b10c211615d93f7f1c3c"
+    },
+    {
+      "ref": "C:\\Users\\Leonardo\\Desktop\\Work\\Baxhen\\products\\mastermind\\mastermind-platform\\.agents\\skills\\mastermind-checkpoint\\SKILL.md",
+      "expected": "f9a4cb25fcabfb2972d3ffcca5f8951afe78af074cd1f3de10a643d93ad2616c",
+      "actual": "f9a4cb25fcabfb2972d3ffcca5f8951afe78af074cd1f3de10a643d93ad2616c"
+    }
+  ],
+  "pass": true
+}

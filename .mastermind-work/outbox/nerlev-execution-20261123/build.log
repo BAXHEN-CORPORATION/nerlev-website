@@ -1,0 +1,61 @@
+
+> nerlev@0.1.0 build C:\Users\Leonardo\Desktop\Work\Baxhen\products\nerlev
+> next build
+
+▲ Next.js 16.4.6 (Turbopack)
+- Environments: .env.local
+✓ Running next.config.ts took 547ms
+- Experiments (use with caution):
+  ⨯ turbopackServerFastRefresh
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 25.4s
+  Running TypeScript ...
+  Finished TypeScript in 17.4s ...
+  Collecting page data using 15 workers ...
+  Generating static pages using 15 workers (0/67) ...
+  Generating static pages using 15 workers (16/67) 
+  Generating static pages using 15 workers (33/67) 
+  Generating static pages using 15 workers (50/67) 
+✓ Generating static pages using 15 workers (67/67) in 764ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /_not-found
+├ ƒ /[locale]
+├ ƒ /[locale]/ajuda
+├ ƒ /[locale]/descobrir
+├ ƒ /[locale]/gestao/pedidos
+├ ƒ /[locale]/igreja/entregas
+├ ƒ /[locale]/igrejas/[slug]/natal
+├ ƒ /[locale]/livros
+├ ƒ /[locale]/livros/[slug]
+├ ƒ /[locale]/livros/[slug]/amostra
+├ ƒ /[locale]/missao
+├ ƒ /[locale]/opengraph-image-kqgmn0
+├ ƒ /[locale]/pagamento/resultado
+├ ƒ /[locale]/parceiros
+├ ƒ /[locale]/pedido/[acesso]
+├ ƒ /[locale]/pedido/recuperar
+├ ƒ /[locale]/pre-venda
+├ ƒ /[locale]/privacidade
+├ ƒ /[locale]/reserva/confirmada
+├ ƒ /[locale]/reservar
+├ ƒ /[locale]/resultado/[session]
+├ ƒ /[locale]/termos
+├ ƒ /admin/[[...segments]]
+├ ƒ /api/cms/[...slug]
+├ ƒ /api/commerce/maintenance
+├ ƒ /api/stripe/webhook
+├ ○ /apple-icon.png
+├ ○ /icon.png
+├ ƒ /r/[book]/amazon
+├ ○ /robots.txt
+└ ○ /sitemap.xml
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

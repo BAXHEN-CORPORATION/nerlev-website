@@ -1,0 +1,8 @@
+{
+  "audit": {
+    "storageMode": "jsonl"
+  },
+  "migration": {
+    "autoMigrateRecords": true
+  }
+}
