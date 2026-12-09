@@ -13,6 +13,7 @@ import { publicSite } from '../content/site'
 import { PickupPointCard } from './Offers'
 import { ContactLinks } from './ContactLinks'
 import { CountryChooser } from './SiteHeader'
+import { Icon } from './Icon'
 
 const storageKey = 'nerlev-interest-receipt'
 const draftKey = 'nerlev-interest-draft'
@@ -70,7 +71,7 @@ function Failure({
   const sale = code === 'offer_closed' && offer ? presaleDisplay(offer, false, locale) : null
   return (
     <div className="notice notice--error" role="alert">
-      <div>
+      <div className="stack stack--sm">
         <p>
           {sale
             ? sale.title
@@ -402,7 +403,10 @@ export function PresaleForm({
             <p>{c.pointHint}</p>
             {context.campaign && (
               <p className="origin-note">
-                {c.origin} <strong>{context.campaign.churchName}</strong>. {c.originSeparate}
+                <Icon name="church" />
+                <span>
+                  {c.origin} <strong>{context.campaign.churchName}</strong>. {c.originSeparate}
+                </span>
               </p>
             )}
             <div className="radio-cards">

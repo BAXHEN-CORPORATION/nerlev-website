@@ -74,21 +74,23 @@ export default async function ResultPage({ params }: PageProps<'/[locale]/result
                 <div className="quiz-book__cover">
                   <BookCover book={book} locale={locale} alt={book.title[locale]} />
                 </div>
-                <h2>{book.title[locale]}</h2>
-                {purchase ? (
-                  <a
-                    className="btn btn--primary"
-                    href={purchase.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {c.amazonCta} ↗
-                  </a>
-                ) : (
-                  <a className="btn btn--secondary" href={`/${locale}/livros/${book.slug}`}>
-                    {c.books}
-                  </a>
-                )}
+                <div className="stack">
+                  <h2>{book.title[locale]}</h2>
+                  {purchase ? (
+                    <a
+                      className="btn btn--primary"
+                      href={purchase.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {c.amazonCta} ↗
+                    </a>
+                  ) : (
+                    <a className="btn btn--secondary" href={`/${locale}/livros/${book.slug}`}>
+                      {c.books}
+                    </a>
+                  )}
+                </div>
               </section>
             ) : (
               <p>{t('bookComingSoon')}</p>

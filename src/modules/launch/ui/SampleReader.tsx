@@ -115,9 +115,15 @@ export function SampleReader({ locale }: { locale: Locale }) {
       ) : imageError ? (
         <div className="notice notice--error" role="status">
           <p>{spread.alt}</p>
-          <button type="button" className="btn btn--secondary" onClick={() => setImageError(false)}>
-            {c.retry}
-          </button>
+          <div className="notice__actions">
+            <button
+              type="button"
+              className="btn btn--secondary"
+              onClick={() => setImageError(false)}
+            >
+              {c.retry}
+            </button>
+          </div>
         </div>
       ) : (
         <div className={`sample-art ${mode === 'page' ? 'sample-art--page' : ''}`}>

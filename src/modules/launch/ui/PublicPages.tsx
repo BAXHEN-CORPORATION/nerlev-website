@@ -286,10 +286,14 @@ export function ChristmasBookPage({ context }: { context: LaunchContext }) {
     <main id="conteudo">
       <section className="sec sec--tight">
         <div className="wrap">
-          <p className="crumb">
-            <CampaignLink href={`/${locale}/livros`}>{c.books}</CampaignLink> ›{' '}
-            <span lang="pt">{c.bookTitle}</span>
-          </p>
+          <ol className="crumbs crumbs--light">
+            <li>
+              <CampaignLink href={`/${locale}/livros`}>{c.books}</CampaignLink>
+            </li>
+            <li aria-current="page">
+              <span lang="pt">{c.bookTitle}</span>
+            </li>
+          </ol>
           <div className="product-hero">
             <div className="product-hero__art">
               <BookMockup locale={locale} priority />
@@ -501,9 +505,12 @@ export function OtherBookPage({
     <main id="conteudo">
       <section className="sec">
         <div className="wrap">
-          <p className="crumb">
-            <CampaignLink href={`/${locale}/livros`}>{c.books}</CampaignLink> › {book.title[locale]}
-          </p>
+          <ol className="crumbs crumbs--light">
+            <li>
+              <CampaignLink href={`/${locale}/livros`}>{c.books}</CampaignLink>
+            </li>
+            <li aria-current="page">{book.title[locale]}</li>
+          </ol>
           <div className="product-hero">
             <Media
               src={coverFor(book, locale).src}

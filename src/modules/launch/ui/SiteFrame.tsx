@@ -33,7 +33,7 @@ export function SiteFrame({
               <CampaignLink href={`/${locale}`}>
                 <Image src="/brand/nerlev-launch-logo.png" alt="NerLev" width={1584} height={413} />
               </CampaignLink>
-              <p>{c.tagline}</p>
+              <p className="footer-tag">{c.tagline}</p>
             </div>
             <div className="footer-col">
               <h2>{c.books}</h2>
