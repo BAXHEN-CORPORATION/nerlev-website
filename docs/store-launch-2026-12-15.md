@@ -131,9 +131,11 @@ As provas atuais não avaliam a restauração nativa de toda a infraestrutura Su
 
 ## DNS e estado do email
 
-Foram publicados pela interface Cloudflare os três registros autorizados, com a tabela salva conferida: TXT `resend._domainkey` e CNAMEs `rsend` e `send`, estes em modo DNS only. O Resend reconheceu `send` como verificado; DKIM e `rsend` ainda aguardam propagação. O domínio não deve ser tratado como totalmente verificado nesta etapa. A publicação DNS não comprova envio ou entrega de email.
+Foram publicados pela interface Cloudflare os três registros autorizados, com a tabela salva conferida: TXT `resend._domainkey` e CNAMEs `rsend` e `send`, estes em modo DNS only. Os três registros também responderam no DNS público. Depois da propagação, o Resend confirmou o domínio como verificado e pronto para envio.
 
-Evidência sanitizada externa: `email-dns-publication.json`, na pasta dos artefatos `nerlev-store_2026-12-15`. Os registros não ativam checkout, newsletter ou cobrança; os controles de abertura permanecem fechados.
+Na Netlify, foram configurados apenas no contexto Production o remetente `pedidos@nerlev.com`, o email do Payload e a chave de envio já existente; os dois flags novos de checkout/cobrança ficaram explicitamente `false`. Um único email técnico foi enviado ao endereço administrativo confirmado pelo proprietário e apareceu como `delivered` no Resend. Não foi criado pedido, pagamento ou inscrição em newsletter para esse teste. Os controles de abertura permanecem fechados.
+
+Evidências sanitizadas externas na pasta `nerlev-store_2026-12-15`: `email-dns-publication.json` preserva o momento inicial pendente; `email-production-settings.json` registra a configuração; `owner-email-test.json` registra a aceitação; `email-ready_20261215.json` registra a confirmação de entrega. A revisão final no navegador interno passou 64 combinações de página/idioma/largura, sem overflow ou selo Netlify; `browser-final-layout.json` guarda os resultados. Os testes visuais usaram provedores vazios e todos os flags de pagamento desligados.
 
 Na homologação isolada, conferir:
 
