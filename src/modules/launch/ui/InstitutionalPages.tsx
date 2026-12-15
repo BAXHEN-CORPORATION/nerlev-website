@@ -1,6 +1,7 @@
 import type { Locale } from '@/lib/i18n/routing'
 import { launchCopy } from '../content/copy'
 import { institutionalText } from '../content/institutional'
+import { legalDraftReferences } from '../content/legal-draft'
 import { publicSite } from '../content/site'
 import { ContactLinks } from './ContactLinks'
 import { HelpForm } from './SupportForms'
@@ -104,14 +105,15 @@ export function InstitutionalLegalPage({
   kind: 'terms' | 'privacy'
 }) {
   const c = launchCopy(locale),
-    t = institutionalText[locale]
+    t = institutionalText[locale],
+    references = legalDraftReferences(locale, kind)
   return (
     <main id="conteudo">
       <section className="sec sec--tight">
         <div className="wrap wrap--narrow stack stack--lg">
           <span className="eyebrow">NerLev</span>
           <h1>{kind === 'terms' ? c.terms : c.privacy}</h1>
-          {kind === 'terms' && <p className="lead">{t.termsLead}</p>}
+          <p className="lead">{kind === 'terms' ? t.termsLead : t.privacyLead}</p>
           <div className="notice notice--info">
             <p>{t.legalPending}</p>
           </div>
@@ -125,6 +127,18 @@ export function InstitutionalLegalPage({
             </p>
           </section>
           <Sections values={t[kind]} />
+          <section className="legal__sec">
+            <h2>{references.heading}</h2>
+            <ul>
+              {references.links.map(({ href, label }) => (
+                <li key={href}>
+                  <a href={href} rel="external">
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
         </div>
       </section>
     </main>
