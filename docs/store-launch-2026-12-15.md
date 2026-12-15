@@ -1,17 +1,46 @@
 # Loja postal NerLev — operação e abertura
 
-15/12/2026. Referência da implementação `store` v2, dos ensaios e da configuração inicial do banco remoto. **A migração foi aplicada e a Data API foi verificada; a cobrança real continua desligada.** O README principal e parte da documentação de arquitetura preservam etapas anteriores do projeto. Validar um build local não comprova publicação do site em produção.
+15/12/2026. Referência da implementação `store` v2, dos ensaios e da configuração inicial do banco remoto. **A migração foi aplicada e a Data API foi verificada; a cobrança em produção continua desligada.** O README principal e parte da documentação de arquitetura preservam etapas anteriores do projeto. Validar um build local não comprova publicação do site em produção.
 
 ## Definições comerciais e pendências
 
 - B01 em português: €10 por exemplar; compra em Portugal, incluindo Madeira e Açores. Expedição em até cinco dias úteis; esse prazo não é uma promessa de entrega ao destinatário em cinco dias.
 - O proprietário informou **cerca de 90 exemplares existentes**. Uma entrada administrativa idempotente registrou provisoriamente 90, com motivo de contagem física pendente, ator administrador existente e `inventoryConfirmed=false`. O saldo não autoriza vender enquanto não for confirmado. A quantidade de 400 refere-se à próxima tiragem e não condiciona os pedidos do estoque atual.
 - A semente mantém saldo zero e `inventoryConfirmed=false`. Não representa a contagem física nem autoriza publicar disponibilidade. O recebimento real deve usar o ajuste administrativo idempotente, com motivo e histórico.
-- Peso do exemplar, peso da embalagem e capacidade por embalagem ainda precisam ser medidos. **€0,80 é uma provisão para embalagem**, não um custo confirmado nem autorização para cobrar essa hipótese.
-- Referência Amazon consultada em 15/12/2026: a [edição portuguesa B01, ASIN B0HKYZ1LHN](https://www.amazon.es/dp/B0HKYZ1LHN), informa 118 g, 36 páginas, 20,96 × 0,23 × 20,96 cm e ISBN 9798176507119. Esses dados não confirmam o exemplar da gráfica local nem o peso embalado; não devem preencher `weightGrams` de produção antes da conferência física.
-- O motor usa a tarifa editorial CTT de 2026 codificada em [shipping.ts](../src/modules/store/domain/shipping.ts). Cada volume admite até 2 kg, incluindo embalagem. A tarifa tem validade configurada e não é prorrogada automaticamente para 2027.
-- Abaixo de €40 de livros, cada remessa cobra porte calculado pelo peso, embalagem confirmada e margem de €2. A partir de €40 no subtotal global dos livros, **todas as remessas do carrinho têm frete gratuito**. O limiar exclui o próprio frete; os custos internos continuam registrados.
+- **Estimativa autorizada em 15/12/2026:** o proprietário autorizou usar 118 g por exemplar como referência e estimar a embalagem. Foram adotados **150 g e €2,25 por embalagem, até 10 livros por volume**, substituindo a provisão anterior de €0,80. Esses dados são válidos para homologação sem aguardar pesagem; são estimativas, não medições do exemplar local ou do pacote pronto.
+- Referência Amazon consultada em 15/12/2026: a [edição portuguesa B01, ASIN B0HKYZ1LHN](https://www.amazon.es/dp/B0HKYZ1LHN), informa 118 g, 36 páginas, 20,96 × 0,23 × 20,96 cm e ISBN 9798176507119. Os 118 g constituem a referência de peso autorizada para o cálculo inicial; não comprovam que o exemplar da gráfica local foi pesado.
+- Base da embalagem: a [PIT Variofix, artigo 20152](https://www.pitpackaging.pt/embalagem-para-envio/caixas-de-envio/embalagens-de-cartao-ondulado/embalagem-para-livro-variofix), publica dimensões internas de 225 × 225 × 60 mm, aproximadamente 106 g e preço de €1,89 com IVA para 25–74 unidades (€1,69 para 75–149). A provisão de 150 g reserva mais 44 g para etiqueta, proteção e variação; os €2,25 reservam mais €0,36 sobre o preço do menor escalão citado para consumíveis. Esse acréscimo é estimado, não orçamento do fornecedor nem frete de aquisição cotado. Não foi feita compra de embalagens.
+- A capacidade de 10 é uma escolha operacional conservadora: dez livros de referência ocupam cerca de 23 mm de altura e pesam 1.180 g; com a embalagem estimada, o volume fica em 1.330 g. O livro de 209,6 × 209,6 mm cabe nas dimensões internas citadas, e essa capacidade mantém folga em relação aos 60 mm de altura e ao limite de 2 kg do motor. Pedidos maiores são divididos em volumes; não se presume capacidade ilimitada por causa da gratuidade.
+- O motor usa a tarifa **CTT Editorial Nacional Normal 2026, sem Serviço Especial de Registo**, conferida na [página oficial](https://www.ctt.pt/empresas/solucoes-de-gestao-e-setoriais/solucoes-setoriais/editores-e-livreiros/correio-editorial-nacional) e no [preçário 2026, página 24](https://www.ctt.pt/contentAsset/raw-data/67a2c94d-1224-450d-8c9a-c62269cb1717/file/e69f5381-d2f8-498f-af1b-dd67112a29ff/export/tarifario_2025_revisto.pdf#page=24), codificada em [shipping.ts](../src/modules/store/domain/shipping.ts). Cada volume admite até 2 kg, incluindo embalagem. A tarifa tem validade configurada e não é prorrogada automaticamente para 2027.
+- Abaixo de €40 de livros, cada remessa cobra porte calculado pelo peso estimado autorizado, embalagem estimada e margem de €2. A partir de €40 no subtotal global dos livros, **todas as remessas do carrinho têm frete gratuito**. O limiar exclui o próprio frete; os custos internos continuam registrados.
 - Estoque disponível e pré-venda podem originar remessas distintas. O checkout inclui as cobranças de envio de cada remessa no total apresentado antes do pagamento. Datas e condições de uma pré-venda futura precisam de definição própria.
+
+Parâmetros de trabalho adotados para a homologação:
+
+| Parâmetro | Valor | Origem |
+| --- | ---: | --- |
+| `weightGrams` do B01-pt | 118 g | Referência Amazon autorizada; não medido localmente |
+| `shipping.packagingWeightGrams` | 150 g | Estimativa conservadora da embalagem completa |
+| `shipping.packagingCostMinor` | 225 cêntimos | Provisão de €2,25 por volume |
+| `shipping.maxBooksPerParcel` | 10 | Capacidade operacional estimada |
+| `shipping.marginMinor` | 200 cêntimos | Margem comercial de €2 por volume cobrado |
+| `shipping.freeShippingThresholdMinor` | 4.000 cêntimos | Subtotal global de livros do pedido |
+| `shipping.registered` | `false` | Editorial Normal, sem suplemento de registo |
+
+Tabela provisória para B01-pt a €10, aplicando os parâmetros acima e arredondamento a cêntimos:
+
+| Livros | Peso estimado dos volumes | Porte CTT | Embalagem estimada | Frete cobrado ao cliente | Total com livros |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 1 | 268 g | €0,91 | €2,25 | €5,16 | €15,16 |
+| 2 | 386 g | €1,24 | €2,25 | €5,49 | €25,49 |
+| 3 | 504 g | €1,92 | €2,25 | €6,17 | €36,17 |
+| 4 | 622 g | €2,00 | €2,25 | €0,00 | €40,00 |
+| 10 | 1.330 g | €2,47 | €2,25 | €0,00 | €100,00 |
+| 11 | 1.330 g + 268 g | €3,38 | €4,50 | €0,00 em ambos os volumes | €110,00 |
+
+Nos pedidos abaixo do limiar, o frete soma porte CTT, €2,25 de embalagem e €2 de margem por volume. Desde quatro B01 a €10, o subtotal de livros atinge €40 e zera a cobrança de todas as remessas, mesmo quando separam estoque e pré-venda. O porte e a embalagem continuam sendo custos da operação. A autorização para estimar não confirma o estoque nem ativa `legalReady`, checkout ou cobrança em produção; a abertura continua sujeita aos demais controles.
+
+Os parâmetros foram salvos em produção pela RPC administrativa, com histórico explícito da referência Amazon e das estimativas. `shipping.confirmed=true` registra o aceite operacional desses parâmetros, sem alegar pesagem. Política em rascunho, checkout, cobrança live e demais controles de abertura continuam fechados; a entrada provisória de 90 continua não confirmada. A conferência final encontrou zero pedidos de produção, incluindo TEST, e preservou os catálogos do legado e dos outros produtos. Prova externa: `nerlev-store-backup_2026-12-15_v01/shipping-estimates-accepted-2026-12-15T04-06-41-987Z.json`.
 
 ## Arquitetura e fonte dos dados
 
@@ -89,7 +118,7 @@ Para o canal Amazon fora de Portugal, o destino precisa estar conferido por edi�
 2. Ensaiar a cadeia de migrações e a nova [20261215120000_store_postal.sql](../supabase/migrations/20261215120000_store_postal.sql). Ela adiciona somente objetos `nerlev.store_*`; não modifica `public`, outro produto ou o schema do CMS. Build e deploy não a aplicam automaticamente.
 3. Conferir RLS, privilégios explícitos, RPCs da Data API e acesso real do servidor. O papel do CMS não deve ganhar administração do schema operacional para permitir o checkout.
 4. Publicar código compatível com os controles fechados. Configurar homologação separada e testar a integração real de teste antes de qualquer chave live. Não importar compradores fictícios para produção.
-5. Conferir fisicamente a entrada provisória de 90 e, se necessário, registrar somente a diferença por novo movimento administrativo; não repetir a entrada com outro identificador. Medir peso/embalagem, confirmar custos e preencher políticas comerciais/privacidade/faturação. O remetente privado já foi cadastrado. Manter as versões de texto efetivamente publicadas coerentes com a configuração.
+5. Conferir a quantidade da entrada provisória de 90 e, se necessário, registrar somente a diferença por novo movimento administrativo; não repetir a entrada com outro identificador. Para peso e embalagem, usar na homologação a estimativa autorizada acima: 118 g por livro, 150 g e €2,25 por embalagem, até 10 livros por volume. Não bloquear essa etapa aguardando pesagem nem registrar os valores como medidos. Preencher políticas comerciais/privacidade/faturação e manter os controles de abertura separados da autorização para estimar. O remetente privado já foi cadastrado. Manter as versões de texto efetivamente publicadas coerentes com a configuração.
 6. Somente após os testes isolados e a confirmação de ativação, habilitar a compra no ambiente e na política pretendidos. Conferir o novo webhook, a manutenção e as comunicações antes da abertura.
 
 O retorno seguro é fechar novas compras e preservar banco, webhook, manutenção e acompanhamento. Não apagar tabelas nem restaurar um backup antigo sobre pedidos novos. Um rollback de aplicação precisa continuar atendendo as rotas v2 já usadas por clientes; voltar para uma versão que desconhece esses pedidos exige tratamento próprio. A migração aditiva não tem um rollback destrutivo automático.
@@ -125,9 +154,32 @@ A configuração operacional posterior registrou a entrada provisória de 90 pel
 
 Provas sanitizadas adicionais ficam na mesma pasta externa: `store-migration-and-dataapi.json`, `initial-inventory-*.json` e `sender-policy-*.json`. Elas não contêm o endereço do remetente. O backup e os arquivos de configuração privados não devem ser incluídos no repositório.
 
-Também passaram **279 testes globais**, lint, typecheck e build de produção em ambiente isolado. A revisão visual no navegador interno identificou e corrigiu o overflow horizontal da versão inglesa. Isso não comprova pagamento real ou envio real de emails.
+Nos ensaios anteriores, passaram **279 testes globais**, lint, typecheck e build de produção em ambiente isolado. A revisão visual no navegador interno identificou e corrigiu o overflow horizontal da versão inglesa. Esses resultados não representam uma nova execução nesta atualização documental nem, por si sós, comprovam integração de pagamento ou envio de emails; a integração Stripe TEST foi verificada separadamente, como registrado a seguir.
 
-As provas atuais não avaliam a restauração nativa de toda a infraestrutura Supabase. A homologação completa de pagamento/comunicação permanece pendente. PGlite serializa conexões; essa limitação foi complementada por uma prova isolada em **PostgreSQL 17.12 nativo, com 15 verificações concluídas**. Dois workers ficaram bloqueados simultaneamente na disputa pelo estoque: somente um confirmou a transação e o outro recebeu `out_of_stock`, sem reservas ou movimentos órfãos. Os servidores locais criados para o ensaio foram encerrados. Evidência externa: `nerlev-store_2026-12-15/native-concurrency_2026-12-15_v02/native-concurrency-evidence.json`.
+As provas atuais não avaliam a restauração nativa de toda a infraestrutura Supabase. PGlite serializa conexões; essa limitação foi complementada por uma prova isolada em **PostgreSQL 17.12 nativo, com 15 verificações concluídas**. Dois workers ficaram bloqueados simultaneamente na disputa pelo estoque: somente um confirmou a transação e o outro recebeu `out_of_stock`, sem reservas ou movimentos órfãos. Os servidores locais criados para o ensaio foram encerrados. Evidência externa: `nerlev-store_2026-12-15/native-concurrency_2026-12-15_v02/native-concurrency-evidence.json`.
+
+## Homologação Stripe TEST — 15/12/2026
+
+**Homologação Stripe TEST concluída nos cenários abaixo**, com chamadas reais à API de teste, usando a chave de teste já existente, API `2026-11-18.endive` e Stripe CLI oficial `1.56.4`. PostgreSQL, PostgREST e CMS da homologação ficaram em ambientes locais isolados. Foram enviados **zero emails** nesses ensaios da loja.
+
+O ensaio de núcleo concluiu **24 verificações** em dois pedidos:
+
+| Pedido de QA | Total | Resultado verificado |
+| --- | ---: | --- |
+| Compra de um livro | €15,16 | Pagamento aprovado (`paid`) e reembolso confirmado (`refunded`) |
+| Compra de dois livros | €25,49 | Pagamento recusado; sessão de Checkout posteriormente expirada (`expired`) |
+
+Foram registrados cinco eventos únicos com estado `applied`; dois reenvios de eventos receberam HTTP 200. Após os dois pedidos de núcleo, o saldo de QA voltou a **20 físicos / 0 reservados / 0 alocados** (`on_hand / held / allocated`). Esses números pertencem à fixture local, não à entrada provisória de 90 exemplares de produção.
+
+O fluxo completo também foi exercitado no navegador interno, contra o Next local na porta **46326**: compra de um B01 pela server action real, pagamento no Stripe Checkout TEST com o cartão de teste terminado em `4242` e retorno ao próprio Next. A página mostrou **Pagamento confirmado / Em preparação**, frete de **€5,16**, total de **€15,16** e carrinho vazio. Essa compra constituiu o terceiro pedido da homologação. O reembolso total TEST foi confirmado no Stripe e conciliado pela rota HTTP de manutenção do próprio Next, com HTTP 200 e zero falhas. O saldo voltou a **20 físicos / 0 reservados / 0 alocados**. Ao recarregar a página no navegador interno, pedido e remessa mostraram **Cancelado**, com pagamento **Reembolsado**.
+
+A rota HTTP real de webhook do Next também rejeitou uma assinatura inválida com HTTP 400 (`invalid_signature`), preservando as oito entradas já existentes no inbox e sem persistir o evento fictício. As provas sanitizadas, fora do Git, são `nerlev-stripe-test_2026-12-15/harness_v01/core-final-proof-20261215-040350.json`, `nerlev-stripe-test-local_2026-12-15_v01/next-third-2026-12-15T04-04-28-461Z-after-refund.json` e `next-invalid-signature-proof_v01.json` nessa última pasta. Os testes não alteraram o código da aplicação.
+
+A prova conjunta registra três pedidos TEST em estado terminal, oito eventos únicos aplicados e zero emails enviados. O gate temporário `checkoutEnabled` da política local foi fechado após o ensaio, mantendo as fixtures e o saldo **20 / 0 / 0**. Evidências externas: `nerlev-stripe-test_2026-12-15/harness_v01/joint-final-proof-20261215-040542.json` e `nerlev-stripe-test-local_2026-12-15_v01/qa-final-closed-gate-proof_v01.json`.
+
+Na conferência do site de produção pelo navegador interno, `/pt/comprar/B01-pt` continuou mostrando **Disponibilidade em preparação**, com o botão de adicionar desativado e sem checkout iniciado. Os gates de checkout e cobrança live de produção permanecem **OFF**. A chave de teste não foi instalada na Netlify e não foram criados pedidos TEST na base de produção.
+
+O envio de emails transacionais de pedido/expedição e os demais cenários operacionais ainda não exercitados fisicamente continuam como limites específicos da evidência. A compra e o pagamento em Stripe TEST já foram homologados; isso não comprova entrega de livros, envio dessas comunicações ou autorização para abrir cobrança em produção. Segredos, endereço privado do remetente, URLs de Checkout e capacidades de acesso aos pedidos ficam fora deste documento.
 
 ## DNS e estado do email
 
@@ -137,7 +189,7 @@ Na Netlify, foram configurados apenas no contexto Production o remetente `pedido
 
 Evidências sanitizadas externas na pasta `nerlev-store_2026-12-15`: `email-dns-publication.json` preserva o momento inicial pendente; `email-production-settings.json` registra a configuração; `owner-email-test.json` registra a aceitação; `email-ready_20261215.json` registra a confirmação de entrega. A revisão final no navegador interno passou 64 combinações de página/idioma/largura, sem overflow ou selo Netlify; `browser-final-layout.json` guarda os resultados. Os testes visuais usaram provedores vazios e todos os flags de pagamento desligados.
 
-Na homologação isolada, conferir:
+Para a cobertura restante da homologação isolada e da operação, usar a matriz abaixo, considerando os cenários já comprovados nas seções anteriores:
 
 1. Quatro controles legados fechados, dois flags novos fechados por padrão e ausência de persistência simulada em falhas.
 2. Duas compras disputando a última unidade; replay da operação; preço/revisão alterados entre cotação e checkout; termos vencidos; edição sem venda doméstica.
@@ -146,4 +198,4 @@ Na homologação isolada, conferir:
 5. Acesso privado, recuperação neutra, bloqueio a não administradores e origem inválida; ausência de endereço do remetente, custos internos e capacidades privadas nas projeções públicas/logs.
 6. Confirmação/expedição de emails apenas para destinatários de teste autorizados; newsletter pendente versus confirmada, idioma, cancelamento e fila obsoleta; falhas do provedor sem falso sucesso.
 
-**Produção continua bloqueada** até concluir a homologação, os dados físicos/comerciais pendentes e a confirmação de ativação. O documento não altera esses controles.
+**Produção continua bloqueada** até resolver as pendências operacionais/comerciais restantes e obter a confirmação de ativação. A homologação Stripe TEST descrita acima e o encerramento dos três pedidos fictícios estão concluídos. Permanecem os limites específicos de comunicação e operação registrados. A estimativa de pesos/embalagem autorizada não exige aguardar pesagem para homologação. O documento não altera esses controles.
