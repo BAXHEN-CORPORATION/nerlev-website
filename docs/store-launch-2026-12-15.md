@@ -112,7 +112,7 @@ Tempo local vencido, retorno ao carrinho ou falha de rede não liberam reserva. 
 
 Inbox/outbox têm deduplicação, leases e limites de tentativas. Emails só são marcados enviados após confirmação do provedor; o payload privado é limpo ao concluir. Verificar filas e falhas na operação, sem alterar manualmente um pedido para “pago”.
 
-Para o canal Amazon fora de Portugal, o destino precisa estar conferido por edição/país. O formulário exige nome/email; dados opcionais das crianças são somente quantidade/faixas etárias. Não recolher nomes ou nascimento de menores. Aceitar marketing é independente do acesso à Amazon ou da compra. A newsletter exige confirmação por email; somente assinantes confirmados do idioma escolhido entram na fila, com nova verificação antes do envio e cancelamento das mensagens pendentes ao retirar a assinatura.
+Para o canal Amazon fora de Portugal, o destino precisa estar conferido por edição/país. O link é livre, sem exigir nome ou email. A inscrição de novidades é facultativa, separada do acesso à Amazon; informação familiar opcional limita-se a quantidade/faixas etárias, sem nomes ou nascimento de menores. A newsletter exige confirmação por email; somente assinantes confirmados do idioma escolhido entram na fila, com nova verificação antes do envio e cancelamento das mensagens pendentes ao retirar a assinatura.
 
 ## Migração, backup e publicação
 
