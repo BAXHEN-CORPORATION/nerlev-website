@@ -17,26 +17,26 @@
 
 Parâmetros de trabalho adotados para a homologação:
 
-| Parâmetro | Valor | Origem |
-| --- | ---: | --- |
-| `weightGrams` do B01-pt | 118 g | Referência Amazon autorizada; não medido localmente |
-| `shipping.packagingWeightGrams` | 150 g | Estimativa conservadora da embalagem completa |
-| `shipping.packagingCostMinor` | 225 cêntimos | Provisão de €2,25 por volume |
-| `shipping.maxBooksPerParcel` | 10 | Capacidade operacional estimada |
-| `shipping.marginMinor` | 200 cêntimos | Margem comercial de €2 por volume cobrado |
-| `shipping.freeShippingThresholdMinor` | 4.000 cêntimos | Subtotal global de livros do pedido |
-| `shipping.registered` | `false` | Editorial Normal, sem suplemento de registo |
+| Parâmetro                             |          Valor | Origem                                              |
+| ------------------------------------- | -------------: | --------------------------------------------------- |
+| `weightGrams` do B01-pt               |          118 g | Referência Amazon autorizada; não medido localmente |
+| `shipping.packagingWeightGrams`       |          150 g | Estimativa conservadora da embalagem completa       |
+| `shipping.packagingCostMinor`         |   225 cêntimos | Provisão de €2,25 por volume                        |
+| `shipping.maxBooksPerParcel`          |             10 | Capacidade operacional estimada                     |
+| `shipping.marginMinor`                |   200 cêntimos | Margem comercial de €2 por volume cobrado           |
+| `shipping.freeShippingThresholdMinor` | 4.000 cêntimos | Subtotal global de livros do pedido                 |
+| `shipping.registered`                 |        `false` | Editorial Normal, sem suplemento de registo         |
 
 Tabela provisória para B01-pt a €10, aplicando os parâmetros acima e arredondamento a cêntimos:
 
-| Livros | Peso estimado dos volumes | Porte CTT | Embalagem estimada | Frete cobrado ao cliente | Total com livros |
-| ---: | --- | ---: | ---: | ---: | ---: |
-| 1 | 268 g | €0,91 | €2,25 | €5,16 | €15,16 |
-| 2 | 386 g | €1,24 | €2,25 | €5,49 | €25,49 |
-| 3 | 504 g | €1,92 | €2,25 | €6,17 | €36,17 |
-| 4 | 622 g | €2,00 | €2,25 | €0,00 | €40,00 |
-| 10 | 1.330 g | €2,47 | €2,25 | €0,00 | €100,00 |
-| 11 | 1.330 g + 268 g | €3,38 | €4,50 | €0,00 em ambos os volumes | €110,00 |
+| Livros | Peso estimado dos volumes | Porte CTT | Embalagem estimada |  Frete cobrado ao cliente | Total com livros |
+| -----: | ------------------------- | --------: | -----------------: | ------------------------: | ---------------: |
+|      1 | 268 g                     |     €0,91 |              €2,25 |                     €5,16 |           €15,16 |
+|      2 | 386 g                     |     €1,24 |              €2,25 |                     €5,49 |           €25,49 |
+|      3 | 504 g                     |     €1,92 |              €2,25 |                     €6,17 |           €36,17 |
+|      4 | 622 g                     |     €2,00 |              €2,25 |                     €0,00 |           €40,00 |
+|     10 | 1.330 g                   |     €2,47 |              €2,25 |                     €0,00 |          €100,00 |
+|     11 | 1.330 g + 268 g           |     €3,38 |              €4,50 | €0,00 em ambos os volumes |          €110,00 |
 
 Nos pedidos abaixo do limiar, o frete soma porte CTT, €2,25 de embalagem e €2 de margem por volume. Desde quatro B01 a €10, o subtotal de livros atinge €40 e zera a cobrança de todas as remessas, mesmo quando separam estoque e pré-venda. O porte e a embalagem continuam sendo custos da operação. A autorização para estimar não confirma o estoque nem ativa `legalReady`, checkout ou cobrança em produção; a abertura continua sujeita aos demais controles.
 
@@ -92,7 +92,7 @@ Nenhum segredo deve ser registrado neste documento, no Git, em screenshots ou em
 | `RESEND_API_KEY` e `EMAIL_FROM`                          | Envio por domínio próprio verificado. O worker não usa Gmail nem remetente sandbox como From. |
 | Configuração Payload existente                           | Mantém a autenticação administrativa; não confere autorização de compra por si só.            |
 
-A política remota permanece `draft`, com `checkoutEnabled=false`, `legalReady=false`, versões de termos/privacidade nulas e `acceptsAudience=false`. Os parâmetros estimados de transporte estão aceites, e o remetente foi cadastrado privadamente. B01-pt tem saldo confirmado de 90, `held=0` e `allocated=0`. Os flags de ambiente continuam desligados. Abrir um flag não supera os demais bloqueios nem a falta de condições comerciais finais. A [preparação Stripe de produção](stripe-production-preparation-2026-12-15.md) registra a conta conferida e os formulários de credencial e webhook ainda não enviados.
+A política remota permanece `draft`, com `checkoutEnabled=false`, `legalReady=false`, versões de termos/privacidade nulas e `acceptsAudience=false`. Os parâmetros estimados de transporte estão aceites, e o remetente foi cadastrado privadamente. B01-pt tem saldo confirmado de 90, `held=0` e `allocated=0`. Os flags de ambiente continuam desligados. Abrir um flag não supera os demais bloqueios nem a falta de condições comerciais finais. A [preparação Stripe de produção](stripe-production-preparation-2026-12-15.md) registra a conta conferida, a nova chave restrita TEST criada e homologada e o webhook LIVE criado com 11 eventos. O segredo de assinatura e a identificação da conta foram salvos apenas como segredos de Netlify Production, sem valores nos previews. A chave LIVE ainda aguarda verificação adicional para ser criada e instalada, e não houve nova implantação desta configuração. Nenhum teste LIVE foi realizado.
 
 Os controles anteriores `NERLEV_CHECKOUT_ENABLED`, `NERLEV_LIVE_PAYMENTS_ENABLED` e os campos de habilitação/prontidão da oferta S01 permanecem desligados. Ativar a loja não autoriza reabrir a campanha antiga.
 
@@ -164,9 +164,9 @@ As provas atuais não avaliam a restauração nativa de toda a infraestrutura Su
 
 O ensaio de núcleo concluiu **24 verificações** em dois pedidos:
 
-| Pedido de QA | Total | Resultado verificado |
-| --- | ---: | --- |
-| Compra de um livro | €15,16 | Pagamento aprovado (`paid`) e reembolso confirmado (`refunded`) |
+| Pedido de QA          |  Total | Resultado verificado                                                       |
+| --------------------- | -----: | -------------------------------------------------------------------------- |
+| Compra de um livro    | €15,16 | Pagamento aprovado (`paid`) e reembolso confirmado (`refunded`)            |
 | Compra de dois livros | €25,49 | Pagamento recusado; sessão de Checkout posteriormente expirada (`expired`) |
 
 Foram registrados cinco eventos únicos com estado `applied`; dois reenvios de eventos receberam HTTP 200. Após os dois pedidos de núcleo, o saldo de QA voltou a **20 físicos / 0 reservados / 0 alocados** (`on_hand / held / allocated`). Esses números pertencem à fixture local, não à entrada provisória de 90 exemplares de produção.
@@ -180,6 +180,14 @@ A prova conjunta registra três pedidos TEST em estado terminal, oito eventos ú
 Na conferência do site de produção pelo navegador interno, `/pt/comprar/B01-pt` continuou mostrando **Disponibilidade em preparação**, com o botão de adicionar desativado e sem checkout iniciado. Os gates de checkout e cobrança live de produção permanecem **OFF**. A chave de teste não foi instalada na Netlify e não foram criados pedidos TEST na base de produção.
 
 O envio de emails transacionais de pedido/expedição e os demais cenários operacionais ainda não exercitados fisicamente continuam como limites específicos da evidência. A compra e o pagamento em Stripe TEST já foram homologados; isso não comprova entrega de livros, envio dessas comunicações ou autorização para abrir cobrança em produção. Segredos, endereço privado do remetente, URLs de Checkout e capacidades de acesso aos pedidos ficam fora deste documento.
+
+### Nova credencial restrita TEST — prova adicional
+
+A nova `rk_test_`, criada com os quatro escopos previstos para a integração, passou **25 verificações reais** no ambiente local isolado: compra de um livro por €15,16, recusa de dois por €25,49, retry e reenvios sem duplicação, expiração confirmada pelo Stripe e reconciliação de reembolso. O gateway restrito criou com sucesso as linhas de livro e entrega com produtos/preços inline e realizou as leituras; a mesma chave realizou a expiração. **A criação do reembolso TEST usou a antiga `sk_test_` auxiliar**, separadamente, sem atribuir essa permissão à chave restrita.
+
+Essa rodada aplicou sete eventos únicos, com nove recebimentos assinados HTTP 200, incluindo dois reenvios. Os dois pedidos QA ficaram terminais e a fixture regressou a **20 / 0 / 0**. Houve **zero emails enviados e duas notificações pendentes na outbox de QA**; não se afirma entrega de emails de pedido ou expedição. A nova prova não é teste LIVE e não usou a base de produção para pedidos fictícios.
+
+A auditoria de produção posterior foi somente de leitura: **90 / 0 / 0**, `inventoryConfirmed=true`, política em rascunho, controles fechados, zero pedidos, zero tentativas e zero notificações. Provas sanitizadas externas: `nerlev-restricted-stripe_2026-12-15_v01/harness_v02/restricted-final-proof-2026-12-15T08-23-31-677Z.json` e `nerlev-restricted-stripe-local_2026-12-15_v01/production-final-readonly-2026-12-15T08-22-52-707Z.json`. O estado do webhook LIVE criado, das variáveis de Production e da chave LIVE ainda pendente está detalhado na [preparação de produção](stripe-production-preparation-2026-12-15.md); a Netlify ainda não recebeu a nova implantação.
 
 ## DNS e estado do email
 
@@ -198,4 +206,4 @@ Para a cobertura restante da homologação isolada e da operação, usar a matri
 5. Acesso privado, recuperação neutra, bloqueio a não administradores e origem inválida; ausência de endereço do remetente, custos internos e capacidades privadas nas projeções públicas/logs.
 6. Confirmação/expedição de emails apenas para destinatários de teste autorizados; newsletter pendente versus confirmada, idioma, cancelamento e fila obsoleta; falhas do provedor sem falso sucesso.
 
-**Produção continua bloqueada** até resolver as pendências operacionais/comerciais restantes e obter a confirmação de ativação. A homologação Stripe TEST descrita acima e o encerramento dos três pedidos fictícios estão concluídos. Permanecem os limites específicos de comunicação e operação registrados. A estimativa de pesos/embalagem autorizada não exige aguardar pesagem para homologação. O documento não altera esses controles.
+**Produção continua bloqueada** até resolver as pendências operacionais/comerciais restantes e obter a confirmação de ativação. A homologação Stripe TEST inicial, o encerramento dos três pedidos fictícios e a rodada adicional de 25 verificações com a nova chave restrita estão concluídos. A autorização para criar credenciais e webhook não abre cobrança; a chave LIVE e a nova implantação continuam pendentes. Permanecem os limites específicos de comunicação e operação registrados. A estimativa de pesos/embalagem autorizada não exige aguardar pesagem para homologação. O documento não altera esses controles.
