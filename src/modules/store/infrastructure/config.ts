@@ -1,4 +1,5 @@
 import 'server-only'
+import { stripeKeyMode } from '@/shared/infrastructure/stripe/key-mode'
 
 /** Independent from the old Christmas checkout; absent settings keep both gates closed. */
 export function isStoreCheckoutConfigured(
@@ -12,7 +13,7 @@ export function isStoreCheckoutConfigured(
     (env.ORDER_ACCESS_SECRET?.length ?? 0) < 32
   )
     return false
-  const secret = env.STRIPE_SECRET_KEY ?? ''
+  const mode = stripeKeyMode(env.STRIPE_SECRET_KEY)
   let origin: URL
   try {
     origin = new URL(env.NEXT_PUBLIC_SITE_URL ?? '')
@@ -21,14 +22,14 @@ export function isStoreCheckoutConfigured(
   }
   if (origin.username || origin.password || origin.search || origin.hash || origin.pathname !== '/')
     return false
-  if (secret.startsWith('sk_live_'))
+  if (mode === 'live')
     return (
       env.NERLEV_STORE_LIVE_PAYMENTS_ENABLED === 'true' &&
       origin.protocol === 'https:' &&
       !['localhost', '127.0.0.1', '[::1]'].includes(origin.hostname)
     )
   return (
-    secret.startsWith('sk_test_') &&
+    mode === 'test' &&
     (origin.protocol === 'https:' ||
       (origin.protocol === 'http:' &&
         ['localhost', '127.0.0.1', '[::1]'].includes(origin.hostname)))

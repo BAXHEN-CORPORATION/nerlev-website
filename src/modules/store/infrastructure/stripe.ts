@@ -1,5 +1,6 @@
 import 'server-only'
 import Stripe from 'stripe'
+import { stripeKeyMode } from '@/shared/infrastructure/stripe/key-mode'
 import type { StoreGateway } from '../application/ports'
 import type { StoreInboxEvent, StorePayment } from '../domain/types'
 import { StoreError } from '../application/schemas'
@@ -17,8 +18,10 @@ export function createStoreStripeGateway(config: {
   webhookSecret: string
   accountId?: string
 }): StoreGateway {
+  const mode = stripeKeyMode(config.secretKey)
+  if (!mode) throw new StoreError('unavailable')
   const stripe = new Stripe(config.secretKey, { apiVersion: STORE_STRIPE_API_VERSION })
-  const livemode = config.secretKey.startsWith('sk_live_')
+  const livemode = mode === 'live'
   async function normalize(session: Stripe.Checkout.Session): Promise<StorePayment> {
     const metadata = session.metadata ?? {}
     const intentId = objectId(session.payment_intent)

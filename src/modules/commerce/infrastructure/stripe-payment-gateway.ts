@@ -1,5 +1,6 @@
 import 'server-only'
 import Stripe from 'stripe'
+import { stripeKeyMode } from '@/shared/infrastructure/stripe/key-mode'
 import type { PaymentGateway } from '../application/ports'
 import type { NormalizedPayment, StripeInboxEvent } from '../domain/types'
 import { CommerceError } from '../domain/rules'
@@ -18,9 +19,11 @@ export function createStripePaymentGateway(config: {
   accountId?: string
   priceId?: string
 }): PaymentGateway {
+  const mode = stripeKeyMode(config.secretKey)
+  if (!mode) throw new CommerceError('unavailable')
   // The pinned SDK carries its API version; the webhook destination must use that same version.
   const stripe = new Stripe(config.secretKey, { apiVersion: STRIPE_API_VERSION })
-  const livemode = config.secretKey.startsWith('sk_live_')
+  const livemode = mode === 'live'
   async function normalize(session: Stripe.Checkout.Session): Promise<NormalizedPayment> {
     const metadata = session.metadata ?? {}
     const intentId = objectId(session.payment_intent)

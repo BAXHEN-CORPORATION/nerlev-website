@@ -1,4 +1,5 @@
 import 'server-only'
+import { stripeKeyMode } from '@/shared/infrastructure/stripe/key-mode'
 
 export function isCheckoutConfigured(): boolean {
   const env = process.env
@@ -12,10 +13,11 @@ export function isCheckoutConfigured(): boolean {
     (env.PICKUP_CODE_SECRET?.length ?? 0) < 32
   )
     return false
-  if (env.STRIPE_SECRET_KEY.startsWith('sk_live_'))
+  const mode = stripeKeyMode(env.STRIPE_SECRET_KEY)
+  if (mode === 'live')
     return (
       env.NERLEV_LIVE_PAYMENTS_ENABLED === 'true' &&
       (env.NEXT_PUBLIC_SITE_URL ?? '').startsWith('https://')
     )
-  return env.STRIPE_SECRET_KEY.startsWith('sk_test_')
+  return mode === 'test'
 }
