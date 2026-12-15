@@ -1,5 +1,7 @@
 # Preparação jurídica e de privacidade — loja postal B01
 
+Este é o levantamento inicial. As decisões posteriores do proprietário, a redação revista e as correções de documentos/emails estão em [revisão v02](legal-review-2026-12-15-v02.md); os pontos deste levantamento não devem ser tratados como pendências atuais sem essa leitura.
+
 Data: 15/12/2026. **Proposta para revisão; não aprovada pelo proprietário.**
 
 A autorização desta etapa permite preparar os textos. Não permite declarar concluídos o enquadramento fiscal, os contratos com prestadores ou a análise jurídica, nem abrir cobrança ou marketing. `legalReady`, versões comerciais de termos/privacidade e controlos de produção não são alterados por este trabalho. O aviso público de revisão permanece nos quatro idiomas.

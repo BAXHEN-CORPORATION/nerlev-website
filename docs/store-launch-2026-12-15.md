@@ -4,6 +4,8 @@
 
 ## Definições comerciais e pendências
 
+Atualização posterior à configuração Stripe: o proprietário confirmou que a faturação das vendas expedidas de Portugal ainda não está definida; autorizou a morada de devolução em Setúbal nos termos públicos/documentos e aprovou Amazon livre fora de Portugal com inscrição facultativa separada. A [revisão dos termos e privacidade](legal-review-2026-12-15-v02.md) descreve a implementação e o que continua a impedir a abertura. Os bloqueios de cobrança permanecem desligados.
+
 - B01 em português: €10 por exemplar; compra em Portugal, incluindo Madeira e Açores. Expedição em até cinco dias úteis; esse prazo não é uma promessa de entrega ao destinatário em cinco dias.
 - O proprietário confirmou **90 exemplares disponíveis** em 15/12/2026. A entrada provisória anterior foi preservada, e uma atualização administrativa marcou `inventoryConfirmed=true`, com revisão e histórico, sem nova entrada nem movimento de estoque: saldo 90, reservas zero e alocações zero. A quantidade de 400 refere-se à próxima tiragem e não condiciona os pedidos do estoque atual. Confirmar o saldo não ativa checkout ou cobrança.
 - A semente mantém saldo zero e `inventoryConfirmed=false`. Não representa a contagem física nem autoriza publicar disponibilidade. O recebimento real deve usar o ajuste administrativo idempotente, com motivo e histórico.
@@ -190,6 +192,14 @@ Essa rodada aplicou sete eventos únicos, com nove recebimentos assinados HTTP 2
 A auditoria de produção posterior foi somente de leitura: **90 / 0 / 0**, `inventoryConfirmed=true`, política em rascunho, controles fechados, zero pedidos, zero tentativas e zero notificações. Provas sanitizadas externas: `nerlev-restricted-stripe_2026-12-15_v01/harness_v02/restricted-final-proof-2026-12-15T08-23-31-677Z.json` e `nerlev-restricted-stripe-local_2026-12-15_v01/production-final-readonly-2026-12-15T08-22-52-707Z.json`. A chave LIVE e o webhook foram criados, e os segredos foram salvos apenas em Production; essas ações posteriores não alteram a evidência TEST nem comprovam recebimento LIVE. Após publicar, executar as verificações de configuração, webhook, manutenção e bloqueio público descritas na [preparação de produção](stripe-production-preparation-2026-12-15.md).
 
 ## DNS e estado do email
+
+### Ensaio posterior de emails de pedido
+
+Os quatro emails EMAIL01 de confirmação, recuperação, expedição fictícia e atualização financeira foram enviados pelo worker real em base isolada, exclusivamente ao proprietário, com identificação explícita de TESTE. O Gmail da Baxhen mostrou as quatro mensagens na Inbox; a confirmação apresentou os três anexos de termos, privacidade e formulário. A atualização indicou expressamente o reembolso fictício e o acesso de recuperação recebido abriu a página local de QA. Esta verificação não criou um pagamento nem uma encomenda em produção.
+
+A revisão posterior do proprietário alterou os documentos de retorno e o acesso Amazon. Foi enviada apenas uma nova confirmação EMAIL02, com novos snapshots v03, preservando a prova EMAIL01 e evitando repetir os outros envios. Aceitação Resend e receção Gmail são verificações separadas, registadas nas provas externas. A segunda execução do worker não reenviou mensagens. Os ensaios não alteram a decisão de abertura nem resolvem a faturação.
+
+Provas externas relativas à raiz dos artefatos: `nerlev-order-email_2026-12-15_v01/email-final-verification-1797333970690.json`, `nerlev-order-email_2026-12-15_v01/gmail-receipt-proof_v01.json` e `nerlev-order-email_2026-12-15_v02/email02-final-verification-1797334286382.json`. Os trechos anteriores sobre ausência de envio referem-se aos ensaios Stripe anteriores.
 
 Foram publicados pela interface Cloudflare os três registros autorizados, com a tabela salva conferida: TXT `resend._domainkey` e CNAMEs `rsend` e `send`, estes em modo DNS only. Os três registros também responderam no DNS público. Depois da propagação, o Resend confirmou o domínio como verificado e pronto para envio.
 
