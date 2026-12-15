@@ -8,6 +8,8 @@
   # Next.js inlines the public origin into metadata and client bundles during the build.
   NEXT_PUBLIC_SITE_URL = "https://nerlev.com"
   # NEXT_PUBLIC_* are inlined into the client bundle by design (public, RLS-protected).
-  SECRETS_SCAN_OMIT_KEYS = "NEXT_PUBLIC_POSTHOG_KEY,NEXT_PUBLIC_SUPABASE_ANON_KEY,NEXT_PUBLIC_POSTHOG_HOST,NEXT_PUBLIC_SUPABASE_URL"
+  # Sender addresses and boolean checkout flags are public configuration, not credentials.
+  # API keys, database URLs and signing/access secrets remain scanned.
+  SECRETS_SCAN_OMIT_KEYS = "NEXT_PUBLIC_POSTHOG_KEY,NEXT_PUBLIC_SUPABASE_ANON_KEY,NEXT_PUBLIC_POSTHOG_HOST,NEXT_PUBLIC_SUPABASE_URL,EMAIL_FROM,PAYLOAD_EMAIL_FROM,NERLEV_STORE_CHECKOUT_ENABLED,NERLEV_STORE_LIVE_PAYMENTS_ENABLED"
   # Turbopack build cache is not served; it only holds server env snapshots.
   SECRETS_SCAN_OMIT_PATHS = ".netlify/.next/cache/**"
