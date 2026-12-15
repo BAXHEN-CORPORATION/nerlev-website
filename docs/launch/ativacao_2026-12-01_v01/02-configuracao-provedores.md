@@ -20,7 +20,7 @@ Foi solicitada ao usuário a autorização para salvar a configuração na Netli
 
 O domínio **nerlev.com** foi cadastrado no Resend, com identificador `f38eb75b-3e27-4277-9dbe-1add6b81b3a5`. A região selecionada é **eu-west-1 — Irlanda**. Rastreamento de abertura e de cliques permanece desativado; receção de emails também não foi habilitada. O domínio **aguarda DNS**, sem afirmar verificação ou entrega operacional.
 
-Há três registos DNS propostos na [evidência sanitizada de DNS do Resend](<C:/Users/Leonardo/.codex/visualizations/2026/11/16/01a1e1df-fad3-78a2-b40c-f816838512fd/nerlev-activation_2026-12-01/resend-dns-proposed.json>). Seis consultas DNS-over-HTTPS, usando os resolvedores Google e Cloudflare, responderam `NXDOMAIN` para os nomes/tipos consultados. A [verificação de conflito](<C:/Users/Leonardo/.codex/visualizations/2026/11/16/01a1e1df-fad3-78a2-b40c-f816838512fd/nerlev-activation_2026-12-01/dns-conflict-check.json>) registra essa observação; ela não substitui a conferência da zona nem a validação posterior à criação.
+Há três registos DNS propostos na [evidência sanitizada de DNS do Resend](C:/Users/Leonardo/.codex/visualizations/2026/11/16/01a1e1df-fad3-78a2-b40c-f816838512fd/nerlev-activation_2026-12-01/resend-dns-proposed.json). Seis consultas DNS-over-HTTPS, usando os resolvedores Google e Cloudflare, responderam `NXDOMAIN` para os nomes/tipos consultados. A [verificação de conflito](C:/Users/Leonardo/.codex/visualizations/2026/11/16/01a1e1df-fad3-78a2-b40c-f816838512fd/nerlev-activation_2026-12-01/dns-conflict-check.json) registra essa observação; ela não substitui a conferência da zona nem a validação posterior à criação.
 
 Foi solicitada autorização para criar os registos DNS na Cloudflare. **A resposta permanece pendente.** Nenhum registo proposto foi aplicado nesta etapa.
 
@@ -28,13 +28,13 @@ Foi solicitada autorização para criar os registos DNS na Cloudflare. **A respo
 
 A chave existente, identificada no painel como **Onboarding**, tem permissão de envio para todos os domínios. Não foi criada uma nova chave. O HTTP 401 observado em `GET /domains` não demonstra, por si só, que uma chave limitada a envio seja inválida.
 
-Uma chamada a `POST /emails`, com corpo vazio, retornou **HTTP 422 — `missing_required_field`**. O payload não continha os campos necessários para enviar uma mensagem. Isso registra a resposta dessa rota, sem representar teste de entrega ou garantia de um remetente já verificado. Ver [diagnóstico sanitizado da permissão de envio](<C:/Users/Leonardo/.codex/visualizations/2026/11/16/01a1e1df-fad3-78a2-b40c-f816838512fd/nerlev-activation_2026-12-01/resend-send-permission-check.json>).
+Uma chamada a `POST /emails`, com corpo vazio, retornou **HTTP 422 — `missing_required_field`**. O payload não continha os campos necessários para enviar uma mensagem. Isso registra a resposta dessa rota, sem representar teste de entrega ou garantia de um remetente já verificado. Ver [diagnóstico sanitizado da permissão de envio](C:/Users/Leonardo/.codex/visualizations/2026/11/16/01a1e1df-fad3-78a2-b40c-f816838512fd/nerlev-activation_2026-12-01/resend-send-permission-check.json).
 
 Continuam pendentes: aplicar e verificar DNS após a resposta do usuário, conferir o remetente e a configuração da aplicação e executar o teste de comunicação adequado. **Nenhum email foi enviado nesta etapa.**
 
 ## Stripe
 
-O contexto consultado pelo MCP foi confirmado como **teste**, conta `acct_1LlkMhCTT9cUVzuF`, com `livemode=false`. A entidade brasileira e a existência da conta foram confirmadas pelo usuário. Não foram criados recursos Stripe nesta etapa e a conta de produção não foi alterada.
+O contexto consultado pelo MCP foi confirmado como **teste**, conta identificada na configuração protegida do servidor, com `livemode=false`. A entidade brasileira e a existência da conta foram confirmadas pelo usuário. Não foram criados recursos Stripe nesta etapa e a conta de produção não foi alterada.
 
 A versão padrão da API da conta permanece **2022-08-01**. O SDK e o destino de webhook da integração NerLev precisam usar explicitamente **`2026-11-18.endive`**. Isso deve ser configurado para a integração, sem uma atualização global da versão padrão da conta.
 
