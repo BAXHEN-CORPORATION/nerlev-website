@@ -24,11 +24,12 @@
     "progress": "Question {current} of {total}",
     "openQuestions": {
       "title": "Two more optional questions",
-      "consentLabel": "Can we use these answers (without identifying you or your child) to help improve future books in the collection?",
-      "privacyNotice": "Please don't include names, school, address, or anything that could identify your child.",
+      "consentLabel": "I allow these answers to be used in editorial review of future books, without publishing names.",
+      "privacyNotice": "Answers are linked to your session and may be associated with your email if you provide it later. Do not include children’s names, school, address or other identifying details.",
       "question1": "Is there a specific situation that's been difficult for you both recently?",
       "question2": "Is there something you'd especially like to help your child learn or develop?",
-      "continueLabel": "Continue"
+      "continueLabel": "Continue",
+      "privacyLink": "Privacy"
     }
   },
   "results": {
@@ -47,14 +48,16 @@
   "forms": {
     "leadCapture": {
       "promptWithBook": "Want to receive this result along with questions to talk through with your child?",
-      "promptWithoutBook": "We don't have a book on this theme yet. Want us to let you know when it's out?",
+      "promptWithoutBook": "We do not have a book on this theme yet. You can receive the result by email and opt in below if you also want news.",
       "emailLabel": "Your email",
       "emailPlaceholder": "you@example.com",
       "marketingConsentLabel": "I'd like to hear about new books in the collection.",
       "submitLabel": "Send",
-      "waitlistSubmitLabel": "Notify me",
+      "waitlistSubmitLabel": "Receive the result",
       "successMessage": "All set! Keep an eye on your inbox.",
-      "error": "Something went wrong. Please try again."
+      "error": "Something went wrong. Please try again.",
+      "privacyNotice": "We use your email to send the result and link it to your session answers. Receiving news is optional and separate from this request.",
+      "privacyLink": "Privacy"
     }
   },
   "privacy": {

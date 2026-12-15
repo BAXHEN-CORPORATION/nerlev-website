@@ -17,6 +17,63 @@ function subscribeClock(callback: () => void) {
 function currentSecond() {
   return Math.floor(Date.now() / 1000)
 }
+function QuoteDocuments({ quote }: { quote: PublicStoreQuote }) {
+  if (!quote.legalDocuments?.length) return null
+  const c = {
+    pt: {
+      title: 'Documentos desta cotação',
+      version: 'Versão',
+      language: 'Idioma',
+      download: 'Guardar documento (.txt)',
+    },
+    en: {
+      title: 'Documents for this quote',
+      version: 'Version',
+      language: 'Language',
+      download: 'Save document (.txt)',
+    },
+    es: {
+      title: 'Documentos de esta cotización',
+      version: 'Versión',
+      language: 'Idioma',
+      download: 'Guardar documento (.txt)',
+    },
+    fr: {
+      title: 'Documents de ce devis',
+      version: 'Version',
+      language: 'Langue',
+      download: 'Enregistrer le document (.txt)',
+    },
+  }[quote.locale]
+  return (
+    <details className="store-details" style={{ minWidth: 0 }}>
+      <summary>{c.title}</summary>
+      <div className="store-stack">
+        {quote.legalDocuments.map((document) => (
+          <section
+            className="store-stack"
+            key={`${document.kind}-${document.locale}-${document.version}`}
+          >
+            <h3 lang={document.locale}>{document.title}</h3>
+            <p>
+              {c.version}: {document.version} · {c.language}: {document.locale.toUpperCase()}
+            </p>
+            <a
+              className="link-btn"
+              href={`data:text/plain;charset=utf-8,${encodeURIComponent(document.text)}`}
+              download={`nerlev-${document.kind}-${document.locale}-${document.version.replace(/[^A-Za-z0-9._-]/g, '_')}.txt`}
+            >
+              {c.download}
+            </a>
+            <p lang={document.locale} style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>
+              {document.text}
+            </p>
+          </section>
+        ))}
+      </div>
+    </details>
+  )
+}
 function QuoteSummary({
   quote,
   locale,
@@ -85,7 +142,7 @@ function CheckoutForm({
   onBusyChange: (value: boolean) => void
 }) {
   const c = storeCopy(data.locale),
-    consent = storeAudienceConsent(data.locale, 'amazon')
+    consent = storeAudienceConsent(data.locale, 'newsletter')
   const [pending, start] = useTransition(),
     [error, setError] = useState(''),
     [invalidQuoteId, setInvalidQuoteId] = useState<string | null>(null),
@@ -199,6 +256,7 @@ function CheckoutForm({
             <input name="phone" type="tel" autoComplete="shipping tel" maxLength={30} />
           </Field>
         </div>
+        <QuoteDocuments quote={quote} />
         <label className="store-check">
           <input
             type="checkbox"
@@ -213,13 +271,15 @@ function CheckoutForm({
             </Link>
           </span>
         </label>
-        <label className="store-check">
-          <input type="checkbox" name="marketing" />
-          <span>
-            {consent.marketingLabel}
-            <small>{consent.marketingHint}</small>
-          </span>
-        </label>
+        {data.settings.audienceAvailable && (
+          <label className="store-check">
+            <input type="checkbox" name="marketing" />
+            <span>
+              {consent.marketingLabel}
+              <small>{consent.marketingHint}</small>
+            </span>
+          </label>
+        )}
         <Honey />
         <button
           className="btn btn--primary"

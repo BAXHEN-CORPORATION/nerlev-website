@@ -10,11 +10,10 @@ import { absoluteUrl } from '@/shared/seo/site-url'
 import { assertWithinRateLimit } from '@/shared/rate-limit'
 import { getQuizResult } from '@/modules/quiz/actions'
 import { getThemeById } from '@/modules/quiz/definitions/v1'
+import { QUIZ_PRIVACY_NOTICE_VERSION } from '@/modules/quiz/content/privacy-notice'
 import { listBooks } from '@/modules/catalog/application'
 import { captureLead as captureLeadUseCase } from './application'
 import { createResendEmailSender, createSupabaseLeadRepository } from './infrastructure'
-
-const POLICY_VERSION = 'v1-draft'
 
 const captureInputSchema = z.object({
   email: z.email(),
@@ -55,7 +54,7 @@ export async function captureQuizLead(input: z.infer<typeof captureInputSchema>)
       locale,
       sessionId: parsed.sessionId,
       marketingConsent: parsed.marketingConsent,
-      policyVersion: POLICY_VERSION,
+      policyVersion: QUIZ_PRIVACY_NOTICE_VERSION,
       resultSummary: {
         themeLabel: theme?.label[locale] ?? result.primaryThemeId,
         tips: theme?.tips.map((tip) => tip[locale]) ?? [],

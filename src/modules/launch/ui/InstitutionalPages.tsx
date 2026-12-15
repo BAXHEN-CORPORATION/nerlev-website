@@ -1,4 +1,5 @@
 import type { Locale } from '@/lib/i18n/routing'
+import { withdrawalForm } from '@/modules/store/content/withdrawal-form'
 import { launchCopy } from '../content/copy'
 import { institutionalText } from '../content/institutional'
 import { legalDraftReferences } from '../content/legal-draft'
@@ -106,7 +107,30 @@ export function InstitutionalLegalPage({
 }) {
   const c = launchCopy(locale),
     t = institutionalText[locale],
-    references = legalDraftReferences(locale, kind)
+    references = legalDraftReferences(locale, kind),
+    withdrawal = withdrawalForm(locale),
+    withdrawalCopy = {
+      pt: {
+        introduction:
+          'Preencha este modelo e envie-o ao email de atendimento, ou utilize outra declaração inequívoca. O modelo distingue a sede do vendedor para comunicações da morada de devolução dos livros em Portugal, indicada nestas condições. O ficheiro é um modelo em branco, não uma submissão online nem um reembolso automático.',
+        download: 'Descarregar modelo em TXT',
+      },
+      en: {
+        introduction:
+          'Complete this model and send it to the support email, or use another unambiguous notice. The model distinguishes the seller’s registered office for communications from the Portugal returns address shown in these terms. The file is a blank model, not an online submission or automatic refund.',
+        download: 'Download TXT model',
+      },
+      es: {
+        introduction:
+          'Complete este modelo y envíelo al email de atención, o use otra declaración inequívoca. El modelo distingue la sede del vendedor para comunicaciones de la dirección de devolución de los libros en Portugal indicada en estas condiciones. El archivo es un modelo en blanco, no una solicitud online ni un reembolso automático.',
+        download: 'Descargar modelo TXT',
+      },
+      fr: {
+        introduction:
+          'Complétez ce modèle et envoyez-le à l’email d’assistance, ou utilisez une autre déclaration non équivoque. Le modèle distingue le siège du vendeur pour les communications de l’adresse de retour des livres au Portugal indiquée dans ces conditions. Le fichier est un modèle vierge, pas un envoi en ligne ni un remboursement automatique.',
+        download: 'Télécharger le modèle TXT',
+      },
+    }[locale]
   return (
     <main id="conteudo">
       <section className="sec sec--tight">
@@ -127,6 +151,29 @@ export function InstitutionalLegalPage({
             </p>
           </section>
           <Sections values={t[kind]} />
+          {kind === 'terms' && (
+            <section className="legal__sec" aria-labelledby="withdrawal-model">
+              <h2 id="withdrawal-model">{withdrawal.title}</h2>
+              <p>{withdrawalCopy.introduction}</p>
+              <a
+                className="btn btn--secondary"
+                href={`data:text/plain;charset=utf-8,${encodeURIComponent(withdrawal.text)}`}
+                download={`nerlev-withdrawal-model-${locale}.txt`}
+              >
+                {withdrawalCopy.download}
+              </a>
+              <pre
+                style={{
+                  whiteSpace: 'pre-wrap',
+                  overflowWrap: 'anywhere',
+                  fontFamily: 'inherit',
+                  fontSize: 'inherit',
+                }}
+              >
+                {withdrawal.text}
+              </pre>
+            </section>
+          )}
           <section className="legal__sec">
             <h2>{references.heading}</h2>
             <ul>

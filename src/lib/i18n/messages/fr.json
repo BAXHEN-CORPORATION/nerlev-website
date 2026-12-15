@@ -24,11 +24,12 @@
     "progress": "Question {current} sur {total}",
     "openQuestions": {
       "title": "Deux questions facultatives de plus",
-      "consentLabel": "Pouvons-nous utiliser ces réponses (sans vous identifier, vous ou votre enfant) pour aider à améliorer les prochains livres de la collection ?",
-      "privacyNotice": "Merci de ne pas inclure de noms, d'école, d'adresse ou quoi que ce soit qui pourrait identifier votre enfant.",
+      "consentLabel": "J’autorise l’utilisation de ces réponses pour la révision éditoriale des prochains livres, sans publication de noms.",
+      "privacyNotice": "Les réponses sont liées à votre session et peuvent être associées à votre email si vous le fournissez ensuite. N’incluez aucun nom d’enfant, école, adresse ou autre donnée permettant d’identifier un enfant.",
       "question1": "Y a-t-il une situation précise qui a été difficile pour vous deux récemment ?",
       "question2": "Y a-t-il quelque chose que vous aimeriez particulièrement aider votre enfant à apprendre ou à développer ?",
-      "continueLabel": "Continuer"
+      "continueLabel": "Continuer",
+      "privacyLink": "Confidentialité"
     }
   },
   "results": {
@@ -47,14 +48,16 @@
   "forms": {
     "leadCapture": {
       "promptWithBook": "Voulez-vous recevoir ce résultat avec des questions à aborder avec votre enfant ?",
-      "promptWithoutBook": "Nous n'avons pas encore de livre sur ce thème. Voulez-vous que nous vous prévenions à sa sortie ?",
+      "promptWithoutBook": "Nous n’avons pas encore de livre sur ce thème. Vous pouvez recevoir le résultat par email et autoriser les actualités ci-dessous si vous les souhaitez aussi.",
       "emailLabel": "Votre e-mail",
       "emailPlaceholder": "vous@exemple.com",
       "marketingConsentLabel": "Je souhaite être informé(e) des nouveaux livres de la collection.",
       "submitLabel": "Envoyer",
-      "waitlistSubmitLabel": "Me prévenir",
+      "waitlistSubmitLabel": "Recevoir le résultat",
       "successMessage": "C'est fait ! Surveillez votre boîte de réception.",
-      "error": "Une erreur s'est produite. Veuillez réessayer."
+      "error": "Une erreur s'est produite. Veuillez réessayer.",
+      "privacyNotice": "Nous utilisons votre email pour envoyer le résultat et le relier aux réponses de votre session. Recevoir les actualités est facultatif et distinct de cette demande.",
+      "privacyLink": "Confidentialité"
     }
   },
   "privacy": {

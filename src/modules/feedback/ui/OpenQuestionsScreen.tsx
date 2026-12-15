@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import type { Locale } from '@/lib/i18n/routing'
 import { submitQuizOpenFeedback } from '../actions'
@@ -85,6 +86,9 @@ export function OpenQuestionsScreen({
         </div>
       </div>
 
+      <p className="text-warm-gray text-xs">
+        <Link href={`/${locale}/privacidade`}>{t('privacyLink')}</Link>
+      </p>
       <button
         type="button"
         disabled={submitting}

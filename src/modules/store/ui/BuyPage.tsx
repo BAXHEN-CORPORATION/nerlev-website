@@ -5,7 +5,6 @@ import { useState } from 'react'
 import type { StorefrontData, StoreProduct } from '../domain/types'
 import { CountryChooser } from '@/modules/launch/ui/SiteHeader'
 import { storeCopy } from '../content/copy'
-import { AudienceForm } from './Audience'
 import { addStoreCart } from './cart-state'
 import {
   availabilityText,
@@ -83,6 +82,12 @@ function AddToCart({ data, product }: { data: StorefrontData; product: StoreProd
 }
 export function StoreBuyPage({ data, product }: { data: StorefrontData; product: StoreProduct }) {
   const c = storeCopy(data.locale)
+  const purchase =
+    data.country && data.country !== 'PT'
+      ? data.amazonPurchases?.find(
+          (destination) => destination.sku === product.sku && destination.country === data.country,
+        )
+      : undefined
   return (
     <StorePage>
       <Link className="store-back" href={`/${data.locale}/livros/${product.slug}`}>
@@ -111,7 +116,27 @@ export function StoreBuyPage({ data, product }: { data: StorefrontData; product:
             <>
               <h2>{c.amazonTitle}</h2>
               <CountryChooser locale={data.locale} country={data.country} compact />
-              <AudienceForm data={data} kind="amazon" product={product} />
+              {purchase ? (
+                <div className="store-stack">
+                  <a
+                    className="btn btn--primary"
+                    href={purchase.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {c.amazonContinue} ↗
+                  </a>
+                  <p>{c.external}</p>
+                </div>
+              ) : (
+                <StoreNotice>{c.noDestination}</StoreNotice>
+              )}
+              <section className="store-panel store-stack">
+                <h3>{c.news}</h3>
+                <p>{c.newsLead}</p>
+                {!data.settings.audienceAvailable && <StoreNotice>{c.unavailable}</StoreNotice>}
+                <Link href={`/${data.locale}/loja/novidades`}>{c.news}</Link>
+              </section>
             </>
           )}
         </div>

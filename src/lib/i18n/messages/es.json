@@ -24,11 +24,12 @@
     "progress": "Pregunta {current} de {total}",
     "openQuestions": {
       "title": "Dos preguntas más, opcionales",
-      "consentLabel": "¿Podemos usar estas respuestas (sin identificarte a ti ni a tu hijo) para ayudar a mejorar los próximos libros de la colección?",
-      "privacyNotice": "No incluyas nombres, escuela, dirección ni información que pueda identificar al niño.",
+      "consentLabel": "Autorizo el uso de estas respuestas en la revisión editorial de futuros libros, sin publicar nombres.",
+      "privacyNotice": "Las respuestas están vinculadas a tu sesión y pueden asociarse a tu email si lo facilitas después. No incluyas nombres de menores, escuela, dirección ni otros datos identificativos.",
       "question1": "¿Hay alguna situación específica que haya sido difícil para ustedes últimamente?",
       "question2": "¿Hay algo que te gustaría especialmente ayudar a tu hijo a aprender o desarrollar?",
-      "continueLabel": "Continuar"
+      "continueLabel": "Continuar",
+      "privacyLink": "Privacidad"
     }
   },
   "results": {
@@ -47,14 +48,16 @@
   "forms": {
     "leadCapture": {
       "promptWithBook": "¿Quieres recibir este resultado con preguntas para conversar con tu hijo?",
-      "promptWithoutBook": "Todavía no tenemos un libro sobre este tema. ¿Quieres que te avisemos cuando salga?",
+      "promptWithoutBook": "Aún no tenemos un libro sobre este tema. Puedes recibir el resultado por email y autorizar abajo las novedades si también las deseas.",
       "emailLabel": "Tu email",
       "emailPlaceholder": "tu@ejemplo.com",
       "marketingConsentLabel": "Quiero recibir novedades sobre nuevos libros de la colección.",
       "submitLabel": "Enviar",
-      "waitlistSubmitLabel": "Avísame",
+      "waitlistSubmitLabel": "Recibir el resultado",
       "successMessage": "¡Listo! Revisa tu bandeja de entrada.",
-      "error": "Algo salió mal. Inténtalo de nuevo."
+      "error": "Algo salió mal. Inténtalo de nuevo.",
+      "privacyNotice": "Usamos tu email para enviar el resultado y vincularlo a las respuestas de tu sesión. Recibir novedades es opcional e independiente de esta solicitud.",
+      "privacyLink": "Privacidad"
     }
   },
   "privacy": {

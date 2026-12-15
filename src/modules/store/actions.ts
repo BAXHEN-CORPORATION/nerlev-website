@@ -99,35 +99,47 @@ const readStore = cache(async () => {
     } catch {
       /* closed */
     }
-    return { products, policy, checkoutAvailable }
+    return { products, policy, checkoutAvailable, readSucceeded: true }
   } catch {
     return {
       products: structuredClone(initialB01Editions),
       policy: structuredClone(initialStorePolicy),
       checkoutAvailable: false,
+      readSucceeded: false,
     }
   }
 })
 
-/** Safe server projection. The sender's private address and cost policy never reach customers. */
+/** Safe server projection. Private configuration and internal costs are not returned. */
 export async function getStorefrontData(locale: StoreLocale): Promise<StorefrontData> {
-  const { products, policy, checkoutAvailable } = await readStore()
+  const { products, policy, checkoutAvailable, readSucceeded } = await readStore()
   const country = normalizeBuyingCountry((await cookies()).get('nerlev_country')?.value)
   let amazonAvailableSkus: string[] = []
-  if (country && country !== 'PT') {
+  let amazonPurchases: NonNullable<StorefrontData['amazonPurchases']> = []
+  if (readSucceeded && country && country !== 'PT') {
     try {
       const destinations = await createStoreServices().repository.listAmazonDestinations()
-      amazonAvailableSkus = destinations
-        .filter((item) => item.verified && item.country === country && validatedAmazonUrl(item.url))
-        .map((item) => item.sku)
+      amazonPurchases = destinations.flatMap((item) => {
+        const url = validatedAmazonUrl(item.url)
+        return item.verified &&
+          item.country === country &&
+          url &&
+          products.some(
+            (product) => product.sku === item.sku && product.listed && product.status !== 'draft',
+          )
+          ? [{ sku: item.sku, country, url, editionTitle: item.editionTitle }]
+          : []
+      })
+      amazonAvailableSkus = amazonPurchases.map((item) => item.sku)
     } catch {
-      /* No capture form without a verified destination. */
+      /* No external purchase destination is exposed when verification fails. */
     }
   }
   return {
     locale,
     country,
     amazonAvailableSkus,
+    amazonPurchases,
     products: products
       .filter((p) => p.listed && p.status !== 'draft')
       .sort((a, b) => {

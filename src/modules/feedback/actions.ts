@@ -5,10 +5,9 @@
 
 import { z } from 'zod'
 import { assertWithinRateLimit } from '@/shared/rate-limit'
+import { QUIZ_PRIVACY_NOTICE_VERSION } from '@/modules/quiz/content/privacy-notice'
 import { submitOpenFeedback as submitOpenFeedbackUseCase } from './application'
 import { createSupabaseFeedbackRepository } from './infrastructure'
-
-const POLICY_VERSION = 'v1-draft'
 
 const entrySchema = z.object({
   feedbackType: z.enum(['current_challenge', 'desired_growth']),
@@ -30,7 +29,7 @@ export async function submitQuizOpenFeedback(input: z.infer<typeof submitInputSc
     sessionId: parsed.sessionId,
     locale: parsed.locale,
     consented: parsed.consented,
-    policyVersion: POLICY_VERSION,
+    policyVersion: QUIZ_PRIVACY_NOTICE_VERSION,
     entries: parsed.entries,
   })
 

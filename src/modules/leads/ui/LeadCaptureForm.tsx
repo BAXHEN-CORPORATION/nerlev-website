@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import type { Locale } from '@/lib/i18n/routing'
 import { captureQuizLead } from '../actions'
@@ -78,6 +79,9 @@ export function LeadCaptureForm({
         </p>
       )}
 
+      <p className="text-warm-gray text-xs">
+        {t('privacyNotice')} <Link href={`/${locale}/privacidade`}>{t('privacyLink')}</Link>
+      </p>
       <button
         type="submit"
         disabled={status === 'submitting'}

@@ -24,11 +24,12 @@
     "progress": "Pergunta {current} de {total}",
     "openQuestions": {
       "title": "Mais duas perguntas opcionais",
-      "consentLabel": "Posso usar essas respostas (sem identificar você ou seu filho) para ajudar a melhorar os próximos livros da coleção?",
-      "privacyNotice": "Não inclua nomes, escola, endereço ou informações que possam identificar a criança.",
+      "consentLabel": "Autorizo o uso destas respostas na revisão editorial dos próximos livros, sem publicação de nomes.",
+      "privacyNotice": "As respostas ficam ligadas à sua sessão e podem ser associadas ao seu email se o fornecer depois. Não inclua nomes, escola, morada ou outros dados que identifiquem crianças.",
       "question1": "Existe alguma situação específica que tem sido difícil para vocês recentemente?",
       "question2": "Existe algo que você gostaria especialmente de ajudar seu filho a aprender ou desenvolver?",
-      "continueLabel": "Continuar"
+      "continueLabel": "Continuar",
+      "privacyLink": "Privacidade"
     }
   },
   "results": {
@@ -47,14 +48,16 @@
   "forms": {
     "leadCapture": {
       "promptWithBook": "Quer receber este resultado com perguntas para conversar com seu filho?",
-      "promptWithoutBook": "Ainda não temos um livro sobre esse tema. Quer ser avisado quando ele sair?",
+      "promptWithoutBook": "Ainda não temos um livro sobre este tema. Pode receber o resultado por email e, se quiser novidades, autorizar a opção abaixo.",
       "emailLabel": "Seu email",
       "emailPlaceholder": "voce@exemplo.com",
       "marketingConsentLabel": "Quero receber novidades sobre novos livros da coleção.",
       "submitLabel": "Enviar",
-      "waitlistSubmitLabel": "Quero ser avisado",
+      "waitlistSubmitLabel": "Receber o resultado",
       "successMessage": "Prontinho! Fique de olho na sua caixa de entrada.",
-      "error": "Algo deu errado. Tente novamente."
+      "error": "Algo deu errado. Tente novamente.",
+      "privacyNotice": "Usamos o email para enviar o resultado e associá-lo às respostas da sua sessão. Receber novidades é opcional e separado deste pedido.",
+      "privacyLink": "Privacidade"
     }
   },
   "privacy": {

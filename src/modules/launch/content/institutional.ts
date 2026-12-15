@@ -46,7 +46,7 @@ export const institutionalText: Record<Locale, InstitutionalText> = {
     faq: [
       [
         'Para onde enviam?',
-        'A compra na loja postal destina-se a Portugal continental, Açores e Madeira. Para outros países, escolha a edição e o país na página de compra; quando houver um destino verificado, poderá continuar para a Amazon após indicar nome e email.',
+        'A compra na loja postal destina-se a Portugal continental, Açores e Madeira. Para outros países, escolha a edição e o país na página de compra; quando houver um destino verificado, poderá abrir diretamente a edição na Amazon, sem indicar nome ou email. Receber novidades é opcional e separado desse acesso.',
       ],
       [
         'Quando é expedido?',
@@ -97,7 +97,7 @@ export const institutionalText: Record<Locale, InstitutionalText> = {
     faq: [
       [
         'Where do you deliver?',
-        'Postal store purchases are for mainland Portugal, the Azores and Madeira. For other countries, choose an edition and country on the purchase page; a verified Amazon destination can be opened after entering your name and email.',
+        'Postal store purchases are for mainland Portugal, the Azores and Madeira. For other countries, choose an edition and country on the purchase page; a verified Amazon edition can be opened directly without entering a name or email. Receiving news is optional and separate from that access.',
       ],
       [
         'When is the order dispatched?',
@@ -148,7 +148,7 @@ export const institutionalText: Record<Locale, InstitutionalText> = {
     faq: [
       [
         '¿Dónde entregan?',
-        'La tienda postal atiende Portugal continental, Azores y Madeira. Para otros países, elija edición y país en la página de compra; podrá abrir un destino Amazon verificado tras indicar nombre y email.',
+        'La tienda postal atiende Portugal continental, Azores y Madeira. Para otros países, elija edición y país en la página de compra; podrá abrir directamente una edición Amazon verificada sin indicar nombre ni email. Recibir novedades es opcional e independiente de ese acceso.',
       ],
       [
         '¿Cuándo se envía?',
@@ -199,7 +199,7 @@ export const institutionalText: Record<Locale, InstitutionalText> = {
     faq: [
       [
         'Où livrez-vous ?',
-        'La boutique postale dessert le Portugal continental, les Açores et Madère. Pour les autres pays, choisissez l’édition et le pays sur la page d’achat ; un lien Amazon vérifié peut être ouvert après saisie du nom et de l’email.',
+        'La boutique postale dessert le Portugal continental, les Açores et Madère. Pour les autres pays, choisissez l’édition et le pays sur la page d’achat ; une édition Amazon vérifiée peut être ouverte directement, sans nom ni email. Les actualités sont facultatives et distinctes de cet accès.',
       ],
       [
         'Quand la commande est-elle expédiée ?',

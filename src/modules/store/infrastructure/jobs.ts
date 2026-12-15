@@ -1,8 +1,9 @@
 import 'server-only'
 import { Resend } from 'resend'
 import type { StoreServices } from '../application/ports'
-import type { StoreNotification } from '../domain/types'
+import type { StoreNotification, StoreOrder, StorePaymentStatus } from '../domain/types'
 import { resumeStoreCheckout, syncStorePayment } from '../application/use-cases'
+import { createOrderDocumentAttachments } from './order-documents'
 
 const copy = {
   pt: {
@@ -18,6 +19,19 @@ const copy = {
     unsubscribe: 'Cancelar inscrição',
     tracking: 'Acompanhar envio',
     help: 'Responda a este email para falar connosco.',
+    summary: 'Resumo da encomenda',
+    books: 'Livros',
+    quantity: 'Quantidade',
+    subtotal: 'Subtotal dos livros',
+    shipping: 'Portes',
+    total: 'Total da encomenda',
+    destination: 'Destino',
+    shipment: 'Remessa',
+    dispatch: 'Expedição em até',
+    businessDays: 'dias úteis após confirmação do pagamento',
+    preorder: 'Pré-venda — previsão de disponibilidade',
+    pending: 'por confirmar',
+    dispatchedAt: 'Expedido em',
   },
   en: {
     order_confirmed: 'Payment confirmed',
@@ -32,6 +46,19 @@ const copy = {
     unsubscribe: 'Unsubscribe',
     tracking: 'Track shipment',
     help: 'Reply to this email to contact us.',
+    summary: 'Order summary',
+    books: 'Books',
+    quantity: 'Quantity',
+    subtotal: 'Books subtotal',
+    shipping: 'Delivery',
+    total: 'Order total',
+    destination: 'Destination',
+    shipment: 'Shipment',
+    dispatch: 'Dispatch within',
+    businessDays: 'business days after payment confirmation',
+    preorder: 'Preorder — expected availability',
+    pending: 'to be confirmed',
+    dispatchedAt: 'Dispatched on',
   },
   es: {
     order_confirmed: 'Pago confirmado',
@@ -46,6 +73,19 @@ const copy = {
     unsubscribe: 'Cancelar suscripción',
     tracking: 'Seguir envío',
     help: 'Responde a este email para contactarnos.',
+    summary: 'Resumen del pedido',
+    books: 'Libros',
+    quantity: 'Cantidad',
+    subtotal: 'Subtotal de libros',
+    shipping: 'Envío',
+    total: 'Total del pedido',
+    destination: 'Destino',
+    shipment: 'Remesa',
+    dispatch: 'Expedición en un máximo de',
+    businessDays: 'días hábiles tras confirmar el pago',
+    preorder: 'Preventa — disponibilidad prevista',
+    pending: 'por confirmar',
+    dispatchedAt: 'Expedido el',
   },
   fr: {
     order_confirmed: 'Paiement confirmé',
@@ -60,15 +100,130 @@ const copy = {
     unsubscribe: 'Se désinscrire',
     tracking: 'Suivre l’envoi',
     help: 'Répondez à cet email pour nous contacter.',
+    summary: 'Récapitulatif de la commande',
+    books: 'Livres',
+    quantity: 'Quantité',
+    subtotal: 'Sous-total des livres',
+    shipping: 'Livraison',
+    total: 'Total de la commande',
+    destination: 'Destination',
+    shipment: 'Colis',
+    dispatch: 'Expédition sous',
+    businessDays: 'jours ouvrés après confirmation du paiement',
+    preorder: 'Précommande — disponibilité prévue',
+    pending: 'à confirmer',
+    dispatchedAt: 'Expédié le',
   },
 }
 const value = (input: unknown) => (typeof input === 'string' ? input : '')
-export function renderStoreEmail(message: StoreNotification): { subject: string; text: string } {
+const paymentStatusCopy: Record<StoreNotification['locale'], Record<StorePaymentStatus, string>> = {
+  pt: {
+    unpaid: 'O pagamento ainda não foi confirmado.',
+    pending: 'O pagamento está pendente.',
+    paid: 'O pagamento está confirmado.',
+    refund_pending: 'O reembolso está pendente.',
+    partially_refunded: 'O pagamento foi parcialmente reembolsado.',
+    refunded: 'O pagamento foi reembolsado na totalidade.',
+    exception: 'O pagamento precisa de revisão. Contacte o atendimento.',
+  },
+  en: {
+    unpaid: 'Payment has not been confirmed yet.',
+    pending: 'Payment is pending.',
+    paid: 'Payment is confirmed.',
+    refund_pending: 'The refund is pending.',
+    partially_refunded: 'The payment has been partially refunded.',
+    refunded: 'The payment has been refunded in full.',
+    exception: 'The payment needs review. Please contact support.',
+  },
+  es: {
+    unpaid: 'El pago todavía no se ha confirmado.',
+    pending: 'El pago está pendiente.',
+    paid: 'El pago está confirmado.',
+    refund_pending: 'El reembolso está pendiente.',
+    partially_refunded: 'El pago se ha reembolsado parcialmente.',
+    refunded: 'El pago se ha reembolsado en su totalidad.',
+    exception: 'El pago necesita revisión. Contacta con atención al cliente.',
+  },
+  fr: {
+    unpaid: 'Le paiement n’a pas encore été confirmé.',
+    pending: 'Le paiement est en attente.',
+    paid: 'Le paiement est confirmé.',
+    refund_pending: 'Le remboursement est en attente.',
+    partially_refunded: 'Le paiement a été partiellement remboursé.',
+    refunded: 'Le paiement a été intégralement remboursé.',
+    exception: 'Le paiement nécessite une vérification. Contactez notre assistance.',
+  },
+}
+export function renderStoreEmail(
+  message: StoreNotification,
+  order?: StoreOrder,
+): { subject: string; text: string } {
   const t = copy[message.locale]
   const subject =
     message.kind === 'newsletter' ? value(message.payload.subject) || t.newsletter : t[message.kind]
   const lines = [subject]
+  if (message.kind === 'payment_updated') {
+    const status =
+      paymentStatusCopy[message.locale][value(message.payload.paymentStatus) as StorePaymentStatus]
+    if (typeof status === 'string') lines.push(status)
+  }
   if (message.payload.reference) lines.push(`${t.reference}: ${value(message.payload.reference)}`)
+  if (order && ['order_confirmed', 'shipment_sent'].includes(message.kind)) {
+    const money = (minor: number) =>
+      new Intl.NumberFormat(message.locale, { style: 'currency', currency: 'EUR' }).format(
+        minor / 100,
+      )
+    lines.push(
+      t.summary,
+      `${t.books}:\n` +
+        order.quote.lines
+          .map(
+            (line) =>
+              `${line.title} · ${line.editionLanguage.toUpperCase()} · ${t.quantity}: ${line.quantity}`,
+          )
+          .join('\n'),
+    )
+    lines.push(
+      `${t.subtotal}: ${money(order.quote.booksSubtotalMinor)}`,
+      `${t.shipping}: ${money(order.quote.shippingTotalMinor)}`,
+      `${t.total}: ${money(order.quote.totalMinor)}`,
+    )
+    const address = order.address
+    lines.push(
+      `${t.destination}:\n` +
+        [
+          address.recipientName,
+          address.line1,
+          address.line2,
+          `${address.postalCode} ${address.city}`,
+          address.country,
+        ]
+          .filter(Boolean)
+          .join('\n'),
+    )
+    order.shipments.forEach((shipment, index) => {
+      if (message.kind === 'shipment_sent' && shipment.id !== value(message.payload.shipmentId))
+        return
+      lines.push(`${t.shipment}: ${index + 1}/${order.shipments.length}`)
+      if (message.kind === 'shipment_sent') {
+        lines.push(
+          ...shipment.allocations.map((allocation) => {
+            const book = order.quote.lines.find((line) => line.sku === allocation.sku)
+            return `${book?.title ?? allocation.sku} · ${book?.editionLanguage.toUpperCase() ?? ''} · ${t.quantity}: ${allocation.quantity}`
+          }),
+        )
+        if (shipment.shippedAt)
+          lines.push(
+            `${t.dispatchedAt}: ${new Intl.DateTimeFormat(message.locale, { dateStyle: 'long', timeStyle: 'short', timeZone: 'Europe/Lisbon' }).format(new Date(shipment.shippedAt))}`,
+          )
+      } else
+        lines.push(
+          shipment.saleKind === 'stock'
+            ? `${t.dispatch} ${shipment.dispatchBusinessDays} ${t.businessDays}`
+            : `${t.preorder}: ${shipment.preorderReleaseAt ?? t.pending}`,
+        )
+    })
+  }
   if (message.payload.accessUrl) lines.push(`${t.access}: ${value(message.payload.accessUrl)}`)
   if (message.kind === 'shipment_sent' && message.payload.trackingUrl)
     lines.push(`${t.tracking}: ${value(message.payload.trackingUrl)}`)
@@ -86,13 +241,17 @@ export function renderStoreEmail(message: StoreNotification): { subject: string;
 export async function canSendStoreNotification(
   services: StoreServices,
   message: StoreNotification,
+  orderContext?: StoreOrder,
 ): Promise<boolean> {
   if (!(await services.repository.notificationCurrent(message))) return false
   if (['order_confirmed', 'shipment_sent'].includes(message.kind)) {
     if (!message.orderId) return false
-    const order = await services.repository.findOrder(message.orderId)
+    const order = orderContext ?? (await services.repository.findOrder(message.orderId))
     if (
       !order ||
+      order.id !== message.orderId ||
+      order.email.trim().toLowerCase() !== message.email.trim().toLowerCase() ||
+      order.locale !== message.locale ||
       order.paymentStatus !== 'paid' ||
       ['on_hold', 'cancelled'].includes(order.fulfillmentStatus)
     )
@@ -173,12 +332,18 @@ export async function processStoreJobs(services: StoreServices, limit = 3) {
   const resend = new Resend(key)
   for (const message of await services.repository.claimNotifications(size)) {
     try {
-      const email = renderStoreEmail(message)
-      if (!(await canSendStoreNotification(services, message))) {
+      const needsOrder = ['order_confirmed', 'shipment_sent'].includes(message.kind)
+      const order =
+        needsOrder && message.orderId ? await services.repository.findOrder(message.orderId) : null
+      if (!(await canSendStoreNotification(services, message, order ?? undefined))) {
         await services.repository.cancelNotification(message.id)
         result.emailsCancelled++
         continue
       }
+      if (needsOrder && !order) throw new Error('Order unavailable')
+      const email = renderStoreEmail(message, order ?? undefined)
+      const attachments =
+        message.kind === 'order_confirmed' && order ? createOrderDocumentAttachments(order) : []
       const unsubscribe = message.kind === 'newsletter' ? value(message.payload.unsubscribeUrl) : ''
       const response = await resend.emails.send(
         {
@@ -187,6 +352,7 @@ export async function processStoreJobs(services: StoreServices, limit = 3) {
           to: message.email,
           subject: email.subject,
           text: email.text,
+          ...(attachments.length ? { attachments } : {}),
           ...(unsubscribe ? { headers: { 'List-Unsubscribe': `<${unsubscribe}>` } } : {}),
         },
         { idempotencyKey: `nerlev-store-outbox:${message.id}` },

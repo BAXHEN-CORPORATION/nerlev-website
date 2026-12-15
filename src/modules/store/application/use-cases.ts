@@ -12,6 +12,7 @@ import type {
 import { buildStoreQuote } from '../domain/shipping'
 import { publicStoreQuote } from '../domain/projections'
 import { AUDIENCE_CONSENT_VERSION, storeAudienceConsent } from '../content/audience-consent'
+import { buildStoreContractDocuments } from '../content/contract-documents'
 import {
   parseStoreInput,
   StoreError,
@@ -88,6 +89,11 @@ export async function quoteStoreCart(services: StoreServices, raw: StoreQuoteInp
     services.repository.getPolicy(),
   ])
   const quote = buildStoreQuote(products, policy, input, services.now())
+  quote.legalDocuments = buildStoreContractDocuments(
+    input.locale,
+    quote.termsVersion,
+    quote.privacyVersion,
+  )
   return services.repository.createQuote(input, quote)
 }
 function makeAccess(services: StoreServices, token: string): StoreAccess {

@@ -112,6 +112,14 @@ export interface ShipmentQuote {
   customerChargeMinor: number
   service: 'editorial_normal' | 'editorial_registered'
 }
+export interface StoreContractDocument {
+  kind: 'terms' | 'privacy' | 'withdrawal'
+  locale: StoreLocale
+  version: string
+  title: string
+  text: string
+  sha256: string
+}
 export interface StoreQuote {
   id: string
   policyRevision: number
@@ -126,6 +134,8 @@ export interface StoreQuote {
   shipments: ShipmentQuote[]
   termsVersion: string
   privacyVersion: string
+  /** Exact public texts presented with the quote; retained in the order JSON. */
+  legalDocuments?: StoreContractDocument[]
 }
 export interface PublicStoreQuote extends Omit<StoreQuote, 'shipments'> {
   shipments: Omit<ShipmentQuote, 'postageMinor' | 'packagingMinor' | 'marginMinor'>[]
@@ -271,6 +281,7 @@ export interface StorefrontData {
   products: StoreProduct[]
   settings: PublicStoreSettings
   amazonAvailableSkus?: string[]
+  amazonPurchases?: { sku: string; country: string; url: string; editionTitle: string }[]
 }
 export interface PublicStoreOrder extends Omit<StoreOrder, 'quote' | 'shipments' | 'livemode'> {
   quote: PublicStoreQuote
