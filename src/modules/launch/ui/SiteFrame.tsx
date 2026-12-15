@@ -8,6 +8,9 @@ import { SiteHeader } from './SiteHeader'
 import { ContactLinks } from './ContactLinks'
 import { CampaignLink } from './CampaignLink'
 import './launch.css'
+import '@/modules/store/ui/store.css'
+import { storeCopy } from '@/modules/store/content/copy'
+import { getBookBySlug } from '@/modules/catalog/application'
 
 export { ContactLinks } from './ContactLinks'
 export function SiteFrame({
@@ -20,6 +23,8 @@ export function SiteFrame({
   children: ReactNode
 }) {
   const c = launchCopy(locale)
+  const s = storeCopy(locale)
+  const featuredTitle = getBookBySlug(publicSite.primaryBookSlug)?.title[locale] ?? c.books
   return (
     <div className="nl-site">
       <Suspense fallback={<div style={{ height: 76 }} aria-hidden="true" />}>
@@ -39,8 +44,8 @@ export function SiteFrame({
               <h2>{c.books}</h2>
               <ul>
                 <li>
-                  <CampaignLink href={`/${locale}/livros/${publicSite.bookSlug}`}>
-                    {c.christmas}
+                  <CampaignLink href={`/${locale}/livros/${publicSite.primaryBookSlug}`}>
+                    {featuredTitle}
                   </CampaignLink>
                 </li>
                 <li>
@@ -58,7 +63,10 @@ export function SiteFrame({
                   <CampaignLink href={`/${locale}/missao`}>{c.mission}</CampaignLink>
                 </li>
                 <li>
-                  <CampaignLink href={`/${locale}/parceiros`}>{c.churches}</CampaignLink>
+                  <CampaignLink href={`/${locale}/loja/novidades`}>{s.news}</CampaignLink>
+                </li>
+                <li>
+                  <CampaignLink href={`/${locale}/loja/sugestoes`}>{s.suggestions}</CampaignLink>
                 </li>
               </ul>
             </div>
@@ -67,6 +75,9 @@ export function SiteFrame({
               <ul>
                 <li>
                   <CampaignLink href={`/${locale}/ajuda`}>{c.help}</CampaignLink>
+                </li>
+                <li>
+                  <a href={`/${locale}/loja/pedido/recuperar`}>{s.track}</a>
                 </li>
                 <li>
                   <CampaignLink href={`/${locale}/termos`}>{c.terms}</CampaignLink>

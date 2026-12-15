@@ -27,6 +27,7 @@ export function QuizFlow({
 }) {
   const [state, dispatch] = useReducer(quizReducer, initialQuizState)
   const t = useTranslations('quiz')
+  const home = useTranslations('home')
   const router = useRouter()
 
   async function handleStart() {
@@ -70,6 +71,9 @@ export function QuizFlow({
   if (state.status === 'idle') {
     return (
       <div className="flex flex-col items-center gap-6 text-center">
+        <h1 className="font-display text-deep-blue max-w-2xl text-3xl font-semibold sm:text-4xl">
+          {home('ctaQuizButton')}
+        </h1>
         <p className="text-ink max-w-md text-lg">{t('intro')}</p>
         <button
           type="button"

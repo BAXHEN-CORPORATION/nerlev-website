@@ -1,55 +1,47 @@
 import { notFound } from 'next/navigation'
 import { getBookBySlug } from '@/modules/catalog/application'
 import { coverFor } from '@/modules/catalog/domain'
-import { getPublicBookPurchase } from '@/modules/launch/actions'
 import { SiteFrame } from '@/modules/launch/ui/SiteFrame'
-import { ChristmasBookPage, OtherBookPage } from '@/modules/launch/ui/PublicPages'
-import {
-  launchPageContext,
-  publicMetadata,
-  type LaunchPageProps,
-} from '@/modules/launch/ui/page-context'
+import { publicMetadata } from '@/modules/launch/ui/page-context'
 import { absoluteUrl, assetUrl } from '@/shared/seo/site-url'
+import { StoreProductPage } from '@/modules/store/ui'
+import { storePageContext, type StorePageProps } from '@/modules/store/page-context'
 
-type Props = LaunchPageProps & { params: Promise<{ locale: string; slug: string }> }
+type Props = StorePageProps & { params: Promise<{ locale: string; slug: string }> }
 export async function generateMetadata(props: Props) {
-  const { locale } = await launchPageContext(props)
+  const { locale, data } = await storePageContext(props)
   const { slug } = await props.params
   const book = getBookBySlug(slug)
-  return book
+  return book && data.products.some((p) => p.bookCode === book.code)
     ? publicMetadata(locale, `/livros/${slug}`, book.title[locale], book.subtitle[locale])
     : {}
 }
 export default async function BookPage(props: Props) {
-  const { locale, context } = await launchPageContext(props)
+  const { locale, data } = await storePageContext(props)
   const { slug } = await props.params
   const book = getBookBySlug(slug)
   if (!book) notFound()
-  const purchase =
-    book.id === 'B01'
-      ? await getPublicBookPurchase({ bookCode: 'B01', locale, country: context.country })
-      : null
+  const product =
+    data.products.find((p) => p.bookCode === book.code && p.domesticEnabled !== false) ??
+    data.products.find((p) => p.bookCode === book.code)
+  if (!product) notFound()
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Book',
-    name: book.title[locale],
-    description: book.subtitle[locale],
+    name: product.title,
+    description: product.subtitle,
     author: { '@type': 'Person', name: book.author },
-    image: assetUrl(coverFor(book, locale).src),
+    image: assetUrl(coverFor(book, product.editionLanguage).src),
     url: absoluteUrl(locale, `/livros/${slug}`),
-    inLanguage: book.editionLanguage ?? locale,
+    inLanguage: product.editionLanguage,
   }
   return (
-    <SiteFrame locale={locale} country={context.country}>
+    <SiteFrame locale={locale} country={data.country}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
-      {book.id === 'S01' ? (
-        <ChristmasBookPage context={context} />
-      ) : (
-        <OtherBookPage context={context} book={book} purchase={purchase} />
-      )}
+      <StoreProductPage data={data} book={book} product={product} />
     </SiteFrame>
   )
 }

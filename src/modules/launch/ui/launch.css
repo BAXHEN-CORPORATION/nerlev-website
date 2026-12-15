@@ -3326,6 +3326,8 @@
 .nl-site .country-prompt__row .select {
   flex: 1 1 220px;
   width: auto;
+  min-width: 0;
+  max-width: 100%;
 }
 .nl-site .country-line {
   display: flex;
@@ -3805,6 +3807,12 @@
   flex-wrap: wrap;
   gap: 10px;
   align-items: center;
+  min-width: 0;
+  max-width: 100%;
+}
+.nl-site .country-form--compact > .stack {
+  min-width: 0;
+  width: 100%;
 }
 .nl-site .country-form--compact .select {
   width: auto;

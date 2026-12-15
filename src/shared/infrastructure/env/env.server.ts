@@ -25,6 +25,7 @@ const serverSchema = z.object({
   PAYLOAD_SECRET: optionalSecret,
   STRIPE_SECRET_KEY: optionalText,
   STRIPE_WEBHOOK_SECRET: optionalText,
+  STORE_STRIPE_WEBHOOK_SECRET: optionalText,
   STRIPE_ACCOUNT_ID: optionalText,
   STRIPE_PRICE_ID: optionalText,
   ORDER_ACCESS_SECRET: optionalSecret,
@@ -32,6 +33,8 @@ const serverSchema = z.object({
   NERLEV_MAINTENANCE_SECRET: optionalSecret,
   NERLEV_CHECKOUT_ENABLED: z.enum(['true', 'false']).default('false'),
   NERLEV_LIVE_PAYMENTS_ENABLED: z.enum(['true', 'false']).default('false'),
+  NERLEV_STORE_CHECKOUT_ENABLED: z.enum(['true', 'false']).default('false'),
+  NERLEV_STORE_LIVE_PAYMENTS_ENABLED: z.enum(['true', 'false']).default('false'),
 })
 
 const parsed = serverSchema.safeParse(process.env)

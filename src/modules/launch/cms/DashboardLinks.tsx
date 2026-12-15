@@ -1,12 +1,15 @@
 export function DashboardLinks() {
   return (
     <section style={{ padding: '1.5rem 0' }} aria-labelledby="nerlev-operations">
-      <h2 id="nerlev-operations">Lançamento e levantamento</h2>
+      <h2 id="nerlev-operations">Loja e operações</h2>
       <p>
-        Cadastre e publique igrejas e campanhas neste painel. Pedidos, lotes e entregas usam a
-        operação própria da NerLev.
+        Use a loja postal para gerir catálogo, estoque, pedidos e expedição. As operações
+        anteriores de levantamento em igreja continuam disponíveis abaixo.
       </p>
       <ul>
+        <li>
+          <Link href="/pt/loja/gestao">Loja postal: catálogo, estoque, pedidos e expedição</Link>
+        </li>
         <li>
           <Link href="/admin/collections/churches/create">Adicionar igreja</Link>
         </li>

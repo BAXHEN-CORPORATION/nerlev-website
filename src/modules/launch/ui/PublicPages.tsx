@@ -97,8 +97,8 @@ export function LaunchBookCards({ locale, books }: { locale: Locale; books: Book
   const c = launchCopy(locale)
   return (
     <div className="cards2">
-      {[...books]
-        .sort((a, b) => (a.id === 'S01' ? -1 : b.id === 'S01' ? 1 : 0))
+      {books
+        .filter((book) => book.code === 'B01')
         .map((book) => (
           <article className="bcard" key={book.id}>
             <CampaignLink
@@ -537,9 +537,7 @@ export function OtherBookPage({
                   </p>
                   <CampaignLink
                     className="btn btn--primary"
-                    href={purchase.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href={`/${locale}/comprar/${book.code}-${purchase.editionLanguage}`}
                   >
                     {c.amazonCta} ↗
                   </CampaignLink>

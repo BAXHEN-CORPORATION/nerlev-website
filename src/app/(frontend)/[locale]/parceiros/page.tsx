@@ -1,21 +1,22 @@
+import { isValidLocale } from '@/lib/i18n/routing'
 import { SiteFrame } from '@/modules/launch/ui/SiteFrame'
-import { PartnersPage } from '@/modules/launch/ui/PublicPages'
-import {
-  launchPageContext,
-  publicMetadata,
-  type LaunchPageProps,
-} from '@/modules/launch/ui/page-context'
+import { InstitutionalPartnersPage } from '@/modules/launch/ui/InstitutionalPages'
+import { publicMetadata } from '@/modules/launch/ui/page-context'
 import { launchCopy } from '@/modules/launch/content/copy'
-export async function generateMetadata(props: LaunchPageProps) {
-  const { locale } = await launchPageContext(props)
+import { institutionalText } from '@/modules/launch/content/institutional'
+import { storePageContext, type StorePageProps } from '@/modules/store/page-context'
+
+export async function generateMetadata(props: StorePageProps) {
+  const { locale } = await props.params
+  if (!isValidLocale(locale)) return {}
   const c = launchCopy(locale)
-  return publicMetadata(locale, '/parceiros', c.churches, c.partnerLead)
+  return publicMetadata(locale, '/parceiros', c.churches, institutionalText[locale].partnersLead)
 }
-export default async function Partners(props: LaunchPageProps) {
-  const { locale, context } = await launchPageContext(props)
+export default async function Page(props: StorePageProps) {
+  const { locale, data } = await storePageContext(props)
   return (
-    <SiteFrame locale={locale} country={context.country}>
-      <PartnersPage locale={locale} />
+    <SiteFrame locale={locale} country={data.country}>
+      <InstitutionalPartnersPage locale={locale} />
     </SiteFrame>
   )
 }

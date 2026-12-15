@@ -9,4 +9,5 @@ export const publicSite = {
   whatsapp: '+351 932 529 986',
   whatsappUrl: 'https://wa.me/351932529986',
   bookSlug: 'he-took-my-place-davi',
+  primaryBookSlug: 'when-i-am-afraid-davi',
 } as const

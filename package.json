@@ -16,6 +16,7 @@
     "test:e2e": "playwright test",
     "verify": "pnpm typecheck && pnpm lint && pnpm test",
     "test:sql": "node scripts/test-launch-sql.mjs",
+    "test:store-sql": "node scripts/test-store-sql.mjs",
     "cms:migrate": "payload migrate",
     "cms:migrate:create": "payload migrate:create",
     "cms:seed": "node --conditions=react-server --import tsx scripts/seed-launch.ts",

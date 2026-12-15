@@ -1,21 +1,21 @@
+import { isValidLocale } from '@/lib/i18n/routing'
 import { SiteFrame } from '@/modules/launch/ui/SiteFrame'
-import { MissionPage } from '@/modules/launch/ui/PublicPages'
-import {
-  launchPageContext,
-  publicMetadata,
-  type LaunchPageProps,
-} from '@/modules/launch/ui/page-context'
+import { InstitutionalMissionPage } from '@/modules/launch/ui/InstitutionalPages'
+import { publicMetadata } from '@/modules/launch/ui/page-context'
 import { launchCopy } from '@/modules/launch/content/copy'
-export async function generateMetadata(props: LaunchPageProps) {
-  const { locale } = await launchPageContext(props)
+import { storePageContext, type StorePageProps } from '@/modules/store/page-context'
+
+export async function generateMetadata(props: StorePageProps) {
+  const { locale } = await props.params
+  if (!isValidLocale(locale)) return {}
   const c = launchCopy(locale)
   return publicMetadata(locale, '/missao', c.mission, c.missionText)
 }
-export default async function Mission(props: LaunchPageProps) {
-  const { locale, context } = await launchPageContext(props)
+export default async function Page(props: StorePageProps) {
+  const { locale, data } = await storePageContext(props)
   return (
-    <SiteFrame locale={locale} country={context.country}>
-      <MissionPage locale={locale} />
+    <SiteFrame locale={locale} country={data.country}>
+      <InstitutionalMissionPage locale={locale} />
     </SiteFrame>
   )
 }

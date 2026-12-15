@@ -10,7 +10,7 @@ function languageMap(path: string): Record<string, string> {
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const books = listBooks()
+  const books = listBooks().filter((book) => book.code === 'B01')
   const entries: MetadataRoute.Sitemap = []
 
   for (const locale of routing.locales) {
@@ -28,7 +28,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       '/parceiros',
       '/termos',
       '/privacidade',
-      '/livros/he-took-my-place-davi/amostra',
+      '/descobrir',
+      '/loja/novidades',
+      '/loja/sugestoes',
     ]) {
       entries.push({ url: absoluteUrl(locale, path), alternates: { languages: languageMap(path) } })
     }
@@ -37,6 +39,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
         url: absoluteUrl(locale, `/livros/${book.slug}`),
         alternates: { languages: languageMap(`/livros/${book.slug}`) },
       })
+    }
+    for (const edition of ['pt', 'en', 'es', 'fr']) {
+      const path = `/comprar/B01-${edition}`
+      entries.push({ url: absoluteUrl(locale, path), alternates: { languages: languageMap(path) } })
     }
   }
 

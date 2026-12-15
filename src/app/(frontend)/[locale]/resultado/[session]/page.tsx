@@ -7,10 +7,10 @@ import { getThemeById } from '@/modules/quiz/definitions/v1'
 import { listBooks } from '@/modules/catalog/application'
 import { BookCover } from '@/modules/catalog/ui'
 import { LeadCaptureForm } from '@/modules/leads/ui'
-import { getLaunchContext, getPublicBookPurchase } from '@/modules/launch/actions'
+import { getStorefrontData } from '@/modules/store/actions'
 import { SiteFrame } from '@/modules/launch/ui/SiteFrame'
-import { BookActions } from '@/modules/launch/ui/Offers'
 import { launchCopy } from '@/modules/launch/content/copy'
+import { institutionalText } from '@/modules/launch/content/institutional'
 
 export const metadata: Metadata = { robots: { index: false, follow: false } }
 export default async function ResultPage({ params }: PageProps<'/[locale]/resultado/[session]'>) {
@@ -19,7 +19,7 @@ export default async function ResultPage({ params }: PageProps<'/[locale]/result
   setRequestLocale(locale)
   const t = await getTranslations('results'),
     c = launchCopy(locale),
-    context = await getLaunchContext({ locale })
+    context = await getStorefrontData(locale)
   const result = await getQuizResult({ sessionId: session })
   if (!result || !result.primaryThemeId)
     return (
@@ -36,16 +36,10 @@ export default async function ResultPage({ params }: PageProps<'/[locale]/result
     )
   const primaryTheme = getThemeById(result.primaryThemeId),
     secondaryTheme = result.secondaryThemeId ? getThemeById(result.secondaryThemeId) : null
-  const book = listBooks().find((b) => b.canonicalTheme === result.primaryThemeId)
+  const book = listBooks().find(
+    (b) => b.code === 'B01' && b.canonicalTheme === result.primaryThemeId,
+  )
   if (!primaryTheme) notFound()
-  const purchase =
-    book && context.kind === 'international'
-      ? await getPublicBookPurchase({
-          bookCode: book.code === 'S01' ? 'S01' : 'B01',
-          locale,
-          country: context.country,
-        })
-      : null
   return (
     <SiteFrame locale={locale} country={context.country}>
       <main id="conteudo">
@@ -76,20 +70,12 @@ export default async function ResultPage({ params }: PageProps<'/[locale]/result
                 </div>
                 <div className="stack">
                   <h2>{book.title[locale]}</h2>
-                  {purchase ? (
-                    <a
-                      className="btn btn--primary"
-                      href={purchase.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {c.amazonCta} ↗
-                    </a>
-                  ) : (
-                    <a className="btn btn--secondary" href={`/${locale}/livros/${book.slug}`}>
-                      {c.books}
-                    </a>
-                  )}
+                  <a className="btn btn--primary" href={`/${locale}/comprar/B01-${locale}`}>
+                    {c.options}
+                  </a>
+                  <a className="link-btn" href={`/${locale}/livros/${book.slug}`}>
+                    {c.books}
+                  </a>
                 </div>
               </section>
             ) : (
@@ -97,10 +83,12 @@ export default async function ResultPage({ params }: PageProps<'/[locale]/result
             )}
             <LeadCaptureForm sessionId={session} locale={locale} hasBook={!!book} />
             <section className="panel stack">
-              <span className="eyebrow">{c.badge}</span>
-              <h2 lang="pt">{c.bookTitle}</h2>
-              <p>{c.heroLead}</p>
-              <BookActions locale={locale} />
+              <span className="eyebrow">NerLev</span>
+              <h2>{c.missionTitle}</h2>
+              <p>{c.missionText}</p>
+              <a className="btn btn--secondary" href={`/${locale}/loja/sugestoes`}>
+                {institutionalText[locale].suggestions}
+              </a>
             </section>
           </div>
         </section>

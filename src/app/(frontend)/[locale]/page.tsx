@@ -1,23 +1,26 @@
-import { listBooks } from '@/modules/catalog/application'
 import { SiteFrame } from '@/modules/launch/ui/SiteFrame'
-import { LaunchHome } from '@/modules/launch/ui/PublicPages'
+import { publicMetadata } from '@/modules/launch/ui/page-context'
+import { StorefrontHome } from '@/modules/store/ui'
 import {
-  launchPageContext,
-  publicMetadata,
-  type LaunchPageProps,
-} from '@/modules/launch/ui/page-context'
-import { launchCopy } from '@/modules/launch/content/copy'
+  storePageContext,
+  storePageTitles,
+  type StorePageProps,
+} from '@/modules/store/page-context'
 
-export async function generateMetadata(props: LaunchPageProps) {
-  const { locale } = await launchPageContext(props)
-  const c = launchCopy(locale)
-  return publicMetadata(locale, '', c.hero, c.heroLead)
+export async function generateMetadata(props: StorePageProps) {
+  const { locale } = await storePageContext(props)
+  return publicMetadata(
+    locale,
+    '',
+    storePageTitles[locale].home,
+    storePageTitles[locale].description,
+  )
 }
-export default async function Home(props: LaunchPageProps) {
-  const { locale, context } = await launchPageContext(props)
+export default async function Home(props: StorePageProps) {
+  const { locale, data } = await storePageContext(props)
   return (
-    <SiteFrame locale={locale} country={context.country}>
-      <LaunchHome context={context} books={listBooks()} />
+    <SiteFrame locale={locale} country={data.country}>
+      <StorefrontHome data={data} />
     </SiteFrame>
   )
 }

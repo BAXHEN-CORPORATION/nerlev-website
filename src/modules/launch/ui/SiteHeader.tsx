@@ -6,10 +6,11 @@ import { useId, useState } from 'react'
 import type { Locale } from '@/lib/i18n/routing'
 import { setBuyingCountry } from '@/modules/launch/actions'
 import { launchCopy } from '../content/copy'
-import { publicSite } from '../content/site'
 import { Icon } from './Icon'
 import { useCurrentCampaign } from './CampaignLink'
 import { publicCampaignHref } from '../content/campaign-navigation'
+import { StoreCartLink } from '@/modules/store/ui/CartLink'
+import { storeCopy } from '@/modules/store/content/copy'
 
 const otherCountry = { pt: 'Outro país', en: 'Another country', es: 'Otro país', fr: 'Autre pays' }
 
@@ -100,10 +101,9 @@ export function SiteHeader({ locale, country }: { locale: Locale; country: strin
       ? `?campaign=${encodeURIComponent(campaign)}`
       : ''
   const links = [
-    ['/livros/' + publicSite.bookSlug, c.christmas],
     ['/livros', c.books],
     ['/missao', c.mission],
-    ['/parceiros', c.churches],
+    ['/loja/novidades', storeCopy(locale).news],
     ['/ajuda', c.help],
   ]
   const countryName = country
@@ -136,6 +136,7 @@ export function SiteHeader({ locale, country }: { locale: Locale; country: strin
             ))}
           </nav>
           <div className="header-actions">
+            <StoreCartLink locale={locale} />
             <button
               type="button"
               className="country-btn"
@@ -161,9 +162,9 @@ export function SiteHeader({ locale, country }: { locale: Locale; country: strin
             </div>
             <a
               className="btn btn--primary btn--sm header-reserve"
-              href={`/${locale}/livros/${publicSite.bookSlug}${campaignSuffix}#reservas`}
+              href={`/${locale}/comprar/B01-pt`}
             >
-              {c.options}
+              {storeCopy(locale).choose}
             </a>
             <button
               className="menu-btn menu-toggle"

@@ -1,27 +1,17 @@
-import { notFound } from 'next/navigation'
-import { SiteFrame } from '@/modules/launch/ui/SiteFrame'
-import { SamplePage } from '@/modules/launch/ui/PublicPages'
-import {
-  launchPageContext,
-  publicMetadata,
-  type LaunchPageProps,
-} from '@/modules/launch/ui/page-context'
-import { launchCopy } from '@/modules/launch/content/copy'
-import { publicSite } from '@/modules/launch/content/site'
-
-type Props = LaunchPageProps & { params: Promise<{ locale: string; slug: string }> }
-export async function generateMetadata(props: Props) {
-  const { locale } = await launchPageContext(props)
-  const c = launchCopy(locale)
-  return publicMetadata(locale, `/livros/${publicSite.bookSlug}/amostra`, c.sample, c.sampleLead)
-}
-export default async function BookSample(props: Props) {
-  const { locale, context } = await launchPageContext(props)
-  const { slug } = await props.params
-  if (slug !== publicSite.bookSlug) notFound()
-  return (
-    <SiteFrame locale={locale} country={context.country}>
-      <SamplePage context={context} />
-    </SiteFrame>
-  )
+import { notFound, redirect } from 'next/navigation'
+import { isValidLocale } from '@/lib/i18n/routing'
+import { listBooks } from '@/modules/catalog/application'
+import { privateMetadata } from '@/modules/launch/ui/page-context'
+export const metadata = privateMetadata
+/** No approved public B01 sample is published by this site. */
+export default async function LegacyBookSample({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>
+}) {
+  const { locale, slug } = await params
+  if (!isValidLocale(locale)) notFound()
+  const book = listBooks().find((item) => item.slug === slug)
+  if (!book) notFound()
+  redirect(book.code === 'B01' ? `/${locale}/livros/${book.slug}` : `/${locale}/livros`)
 }

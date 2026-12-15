@@ -6,7 +6,8 @@ export type AnalyticsConsent = 'accepted' | 'declined' | null
 export function isPrivateAnalyticsPath(pathname: string): boolean {
   return (
     /(^|\/)(admin|api|gestao|pedido|pagamento|reserva|resultado)(\/|$)/.test(pathname) ||
-    /\/igreja\/entregas(?:\/|$)/.test(pathname)
+    /\/igreja\/entregas(?:\/|$)/.test(pathname) ||
+    /\/loja\/(newsletter|carrinho)(?:\/|$)/.test(pathname)
   )
 }
 

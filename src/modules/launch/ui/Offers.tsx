@@ -3,7 +3,6 @@ import type { Locale } from '@/lib/i18n/routing'
 import type { LaunchContext, PublicPickupPoint } from '@/modules/commerce/domain/types'
 import { launchCopy, money } from '../content/copy'
 import { presaleDisplay } from '../content/presale-display'
-import { publicSite } from '../content/site'
 import { CountryChooser } from './SiteHeader'
 import { Icon } from './Icon'
 
@@ -66,9 +65,7 @@ export function Offers({
                 <div className="opt__cta">
                   <CampaignLink
                     className="btn btn--light btn--block"
-                    href={context.purchase.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href={`/${locale}/comprar/B01-${context.purchase.editionLanguage}`}
                   >
                     {c.amazonCta} ↗
                   </CampaignLink>
@@ -213,23 +210,17 @@ export function PickupHow({ locale }: { locale: Locale }) {
 }
 
 export function BookActions({ locale, campaignSlug }: { locale: Locale; campaignSlug?: string }) {
-  const c = launchCopy(locale),
-    suffix = campaignSlug ? `?campaign=${encodeURIComponent(campaignSlug)}` : ''
+  const c = launchCopy(locale)
+  void campaignSlug
   return (
     <div className="row">
-      <CampaignLink
-        className="btn btn--primary"
-        href={`/${locale}/livros/${publicSite.bookSlug}${suffix}#reservas`}
-      >
+      <CampaignLink className="btn btn--primary" href={`/${locale}/comprar/B01-pt`}>
         {c.options}
         <Icon name="arrow" />
       </CampaignLink>
-      <CampaignLink
-        className="btn btn--secondary"
-        href={`/${locale}/livros/${publicSite.bookSlug}/amostra${suffix}`}
-      >
+      <CampaignLink className="btn btn--secondary" href={`/${locale}/livros`}>
         <Icon name="book" />
-        {c.sample}
+        {c.books}
       </CampaignLink>
     </div>
   )
