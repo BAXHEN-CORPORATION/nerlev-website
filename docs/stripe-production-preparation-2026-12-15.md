@@ -1,6 +1,6 @@
 # Preparação de produção — Stripe NerLev
 
-15/12/2026. O proprietário autorizou confirmar 90 exemplares, criar as credenciais restritas TEST/LIVE e o webhook, configurar os segredos LIVE exclusivamente na Netlify Production e preparar os textos legais. **Não autorizou abrir o checkout nem realizar cobranças reais.** A chave TEST e o webhook LIVE foram criados; a chave LIVE ainda aguarda verificação adicional e a Netlify ainda não recebeu uma nova implantação desta configuração.
+15/12/2026. O proprietário autorizou confirmar 90 exemplares, criar as credenciais restritas TEST/LIVE e o webhook, configurar os segredos LIVE exclusivamente na Netlify Production e preparar os textos legais. **Não autorizou abrir o checkout nem realizar cobranças reais.** As duas chaves e o webhook LIVE foram criados; a chave LIVE, a assinatura e a identificação da conta estão salvas em Production. As verificações após publicar constam no checklist operacional abaixo; o salvamento das variáveis não é prova de uma implantação verificada.
 
 ## Estoque confirmado
 
@@ -20,24 +20,24 @@ A leitura pelo Workbench no navegador interno confirmou a conta LIVE Baxhen. O i
 
 Essa leitura não criou pagamento, sessão de Checkout, cliente ou repasse. A prontidão da conta Stripe não define o enquadramento fiscal das vendas com estoque e expedição em Portugal.
 
-## Credencial TEST validada; credencial LIVE ainda pendente
+## Credencial TEST validada; credencial LIVE criada e salva
 
 A interface exibe uma chave antiga com o valor oculto e uma opção para copiar seu identificador, sem recuperação do segredo. Não foi alterada nem substituída.
 
-Foi criada a credencial restrita `NerLev website homologacao`, em TEST. A credencial `NerLev website production`, em LIVE, permanece no processo de criação, aguardando a verificação adicional por SMS. A autorização do proprietário já cobre ambas; esta pendência não representa autorização para abrir cobrança. Os quatro escopos concedidos à TEST e preparados para a LIVE são:
+Foram criadas as credenciais restritas `NerLev website homologacao`, em TEST, e `NerLev website production`, em LIVE. A verificação adicional da criação foi concluída. A leitura posterior da configuração LIVE no Stripe confirmou os mesmos quatro escopos da TEST, sem alterações de permissão. A criação e o salvamento das credenciais não autorizam abrir cobrança:
 
-| Recurso             | Permissão TEST concedida / LIVE preparada |
-| ------------------- | ----------------------------------------- |
-| Checkout Sessions   | Escrita                                   |
-| Charges and Refunds | Leitura                                   |
-| Payment Disputes    | Leitura                                   |
-| Payment Intents     | Leitura                                   |
+| Recurso             | Permissão TEST e LIVE concedida |
+| ------------------- | ------------------------------- |
+| Checkout Sessions   | Escrita                         |
+| Charges and Refunds | Leitura                         |
+| Payment Disputes    | Leitura                         |
+| Payment Intents     | Leitura                         |
 
-Não foram concedidas à nova chave TEST permissões para criar repasses, transferências, contas Connect ou reembolsos pela API; o mesmo conjunto limitado está preparado para LIVE. A nova chave TEST foi ensaiada com chamadas reais no ambiente isolado, incluindo a criação de Checkout com produtos e preços inline, como registrado abaixo.
+Não foram concedidas às novas chaves permissões para criar repasses, transferências, contas Connect ou reembolsos pela API. A chave TEST foi ensaiada com chamadas reais no ambiente isolado, incluindo a criação de Checkout com produtos e preços inline, como registrado abaixo. Essa prova não é uma cobrança nem um ensaio financeiro LIVE.
 
 A credencial de permissões limitadas usa o prefixo `rk_live_`. O suporte aos prefixos `sk_live_`, `rk_live_`, `sk_test_` e `rk_test_` foi corrigido num classificador compartilhado pelos gateways e controles de abertura da loja e do módulo legado. Uma chave LIVE continua exigindo o respectivo flag LIVE e nunca é classificada como TEST. Chaves públicas, de assinatura e prefixos desconhecidos são recusados. Essa correção não ativa nenhum fluxo.
 
-Depois de concluir a verificação e criar a chave LIVE, guardar o segredo de servidor em `STRIPE_SECRET_KEY` exclusivamente no contexto **Production** da Netlify. A chave LIVE ainda não foi criada nem instalada. `STRIPE_ACCOUNT_ID` já foi salvo como configuração protegida exclusiva de Production, sem valor nos previews. A credencial TEST permanece no ambiente isolado, fora da Netlify de produção. Não publicar segredos ou identificadores e não criar chaves adicionais em retries.
+A chave LIVE foi salva como segredo de servidor em `STRIPE_SECRET_KEY`, exclusivamente no contexto **Production** da Netlify. Os contextos de preview, branch e local não receberam a chave LIVE; ela também não foi armazenada em arquivo local. `STRIPE_ACCOUNT_ID` já foi salvo como configuração protegida exclusiva de Production, sem valor nos previews. A credencial TEST permanece no ambiente isolado, fora da Netlify de produção. Não publicar segredos ou identificadores e não criar chaves adicionais em retries.
 
 ## Homologação real da nova chave restrita TEST
 
@@ -54,7 +54,7 @@ Provas sanitizadas externas, relativas à raiz dos artefatos:
 - `nerlev-restricted-stripe_2026-12-15_v01/harness_v02/restricted-final-proof-2026-12-15T08-23-31-677Z.json`.
 - `nerlev-restricted-stripe-local_2026-12-15_v01/production-final-readonly-2026-12-15T08-22-52-707Z.json`.
 
-## Webhook LIVE criado; implantação ainda pendente
+## Webhook LIVE criado; verificação após publicar
 
 O inventário inicial de destinos LIVE estava vazio. Foi criado o destino próprio:
 
@@ -80,7 +80,7 @@ charge.dispute.updated
 charge.dispute.closed
 ```
 
-O destino foi criado com os 11 eventos acima. O gateway distingue a loja pela metadata `product=nerlev_store`. O segredo de assinatura foi salvo como `STORE_STRIPE_WEBHOOK_SECRET`, **secreto e exclusivo de Netlify Production**, sem valor nos previews; permanece separado do webhook legado e do segredo temporário da Stripe CLI. A criação do destino e o salvamento da variável não comprovam que a implantação atual já recebe e processa eventos LIVE: faltam a chave LIVE e a nova implantação.
+O destino foi criado com os 11 eventos acima. O gateway distingue a loja pela metadata `product=nerlev_store`. O segredo de assinatura foi salvo como `STORE_STRIPE_WEBHOOK_SECRET`, **secreto e exclusivo de Netlify Production**, sem valor nos previews; permanece separado do webhook legado e do segredo temporário da Stripe CLI. A criação do destino e o salvamento das variáveis não comprovam recebimento ou processamento LIVE. Após publicar, verificar a configuração efetiva e a rotina de manutenção segundo o checklist abaixo, mantendo a cobrança desligada.
 
 Referências oficiais: [chaves](https://docs.stripe.com/keys), [webhooks](https://docs.stripe.com/webhooks) e [passagem a produção](https://docs.stripe.com/get-started/checklist/go-live).
 
@@ -92,6 +92,8 @@ As quatro permissões correspondem às chamadas explícitas do gateway na [refer
 | ------------------------------------ | ------------------------------------------- |
 | `NERLEV_STORE_CHECKOUT_ENABLED`      | `false`                                     |
 | `NERLEV_STORE_LIVE_PAYMENTS_ENABLED` | `false`                                     |
+| `NERLEV_CHECKOUT_ENABLED`            | `false`                                     |
+| `NERLEV_LIVE_PAYMENTS_ENABLED`       | `false`                                     |
 | Política `publicationStatus`         | `draft`                                     |
 | Política `checkoutEnabled`           | `false`                                     |
 | Política `legalReady`                | `false`                                     |
@@ -100,10 +102,19 @@ As quatro permissões correspondem às chamadas explícitas do gateway na [refer
 
 Confirmar o estoque ou instalar credenciais não supera esses controles. Nenhuma sessão LIVE deve ser criada para «testar» esta preparação. A homologação financeira já concluída usa o ambiente TEST isolado, registrado em [operação da loja](store-launch-2026-12-15.md).
 
-Próximos passos: concluir a verificação adicional para criar a chave LIVE autorizada; salvá-la como segredo exclusivo de Production; publicar uma nova implantação com os mesmos bloqueios; verificar configuração, rejeição de assinatura inválida, rotina de manutenção e compra pública indisponível. **A Netlify ainda não foi reimplantada nesta etapa.** A abertura comercial continua uma decisão distinta, depois das pendências em [termos e privacidade](legal-readiness_2026-12-15.md). Não realizar cobrança LIVE para verificar esta preparação.
+### Checklist operacional após publicar
+
+Os quatro flags de ambiente acima foram conferidos como `false` na Netlify. Publicar preservando esses bloqueios e a política em rascunho. **Os itens abaixo são verificações a executar; não são resultados já obtidos nesta preparação:**
+
+- Após publicar, verificar a presença dos segredos no contexto Production e a ausência da chave LIVE nos demais contextos, sem revelar valores.
+- Após publicar, verificar a rejeição de assinatura inválida no webhook, a execução da manutenção e a rotina programada de cinco minutos. Registar o resultado efetivamente observado, sem simular uma cobrança LIVE.
+- Após publicar, verificar a compra pública indisponível, os flags de checkout/LIVE fechados e a política em rascunho, com `legalReady=false` e versões finais nulas.
+- Após publicar, conferir somente por leitura que o estoque e a ausência de novos pedidos/tentativas de produção foram preservados; não criar pedido TEST na base de produção.
+
+A abertura comercial continua uma decisão distinta, depois das pendências em [termos e privacidade](legal-readiness_2026-12-15.md). Não realizar cobrança LIVE para verificar esta preparação. A entrega dos emails transacionais da loja permanece uma evidência separada do teste técnico de email anterior.
 
 ## Verificação desta preparação
 
 Na rodada de código anterior, passaram typecheck, lint, os **329 testes unitários**, a conferência das traduções e o build de produção com prestadores vazios e todos os flags de pagamento desligados. Os testes novos daquela rodada distinguem os quatro prefixos, preservam os bloqueios de checkout/LIVE e rejeitam eventos assinados do ambiente errado, sem rede Stripe. Não são uma nova execução nesta atualização documental; as 25 verificações reais da chave restrita constituem a prova adicional descrita acima.
 
-No navegador interno, as páginas de termos e privacidade foram conferidas nas quatro línguas em larguras reais de 1280 e 375 px: 16 combinações, sem overflow horizontal e com aviso de revisão em todas. A compra pública em `nerlev.com/pt/comprar/B01-pt` permaneceu desativada depois da confirmação do estoque. Esses checks visuais não comprovam processamento LIVE. O estado atual é: TEST restrita criada e homologada; webhook LIVE criado; assinatura e identificação da conta salvas apenas em Production; chave LIVE pendente de verificação; nova implantação pendente; cobrança OFF.
+No navegador interno, as páginas de termos e privacidade foram conferidas nas quatro línguas em larguras reais de 1280 e 375 px: 16 combinações, sem overflow horizontal e com aviso de revisão em todas. A compra pública em `nerlev.com/pt/comprar/B01-pt` permaneceu desativada depois da confirmação do estoque. Esses checks visuais não comprovam processamento LIVE. O estado documentado é: TEST restrita criada e homologada; LIVE restrita criada e salva apenas em Netlify Production; webhook LIVE criado; assinatura e identificação da conta também salvas apenas em Production; cobrança OFF. A verificação da implantação deve seguir o checklist após publicar, sem presumir resultados.
