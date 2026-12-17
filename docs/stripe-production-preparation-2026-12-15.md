@@ -1,3 +1,5 @@
+> Atualização de estado: Este documento preserva a preparação e a instrução de cobrança desligada de 15/12. A autorização posterior de abertura e o procedimento fiscal manual estão registados em [abertura de 17/12/2026](store-live-release-2026-12-17.md).
+
 # Preparação de produção — Stripe NerLev
 
 15/12/2026. O proprietário autorizou confirmar 90 exemplares, criar as credenciais restritas TEST/LIVE e o webhook, configurar os segredos LIVE exclusivamente na Netlify Production e preparar os textos legais. **Não autorizou abrir o checkout nem realizar cobranças reais.** As duas chaves e o webhook LIVE foram criados; a chave LIVE, a assinatura e a identificação da conta estão salvas em Production. As verificações após publicar constam no checklist operacional abaixo; o salvamento das variáveis não é prova de uma implantação verificada.

@@ -2,7 +2,7 @@ import type { Locale } from '@/lib/i18n/routing'
 import { withdrawalForm } from '@/modules/store/content/withdrawal-form'
 import { launchCopy } from '../content/copy'
 import { institutionalText } from '../content/institutional'
-import { legalDraftReferences } from '../content/legal-draft'
+import { legalDraftReferences, storeLegalVersions } from '../content/legal-draft'
 import { publicSite } from '../content/site'
 import { ContactLinks } from './ContactLinks'
 import { HelpForm } from './SupportForms'
@@ -138,6 +138,10 @@ export function InstitutionalLegalPage({
           <span className="eyebrow">NerLev</span>
           <h1>{kind === 'terms' ? c.terms : c.privacy}</h1>
           <p className="lead">{kind === 'terms' ? t.termsLead : t.privacyLead}</p>
+          <p className="small">
+            {{ pt: 'Versão', en: 'Version', es: 'Versión', fr: 'Version' }[locale]}:{' '}
+            {storeLegalVersions[kind]}
+          </p>
           <div className="notice notice--info">
             <p>{t.legalPending}</p>
           </div>

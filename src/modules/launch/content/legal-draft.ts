@@ -10,15 +10,20 @@ interface LegalDraftText {
   privacy: Section[]
 }
 
-/** Reviewable copy only. Not a published policy version or a commerce activation flag. */
+/** Published copy; store policy and environment control payment availability separately. */
+export const storeLegalVersions = {
+  terms: 'nerlev-store-terms-2026-12-17-v1',
+  privacy: 'nerlev-store-privacy-2026-12-17-v1',
+} as const
+
 export const legalDraftText: Record<Locale, LegalDraftText> = {
   pt: {
     termsLead:
-      'Proposta revista de condições da loja postal NerLev, de 15 de dezembro de 2026, com as decisões de devolução e acesso internacional confirmadas.',
+      'Condições da loja postal NerLev, atualizadas em 17 de dezembro de 2026. Consulte os preços, portes, prazos e condições de devolução antes de pagar.',
     privacyLead:
-      'Proposta revista de privacidade, de 15 de dezembro de 2026. A compra, o questionário, os links internacionais e as escolhas facultativas de novidades têm finalidades distintas.',
+      'Informação de privacidade atualizada em 17 de dezembro de 2026. A compra, o questionário, os links internacionais e as escolhas facultativas de novidades têm finalidades distintas.',
     legalPending:
-      'Texto em revisão final, sem versão legal aprovada. A cobrança continua indisponível enquanto não estiverem definidos o enquadramento fiscal e a faturação. As decisões sobre devolução em Portugal e links Amazon livres já foram confirmadas; esta página não ativa pagamentos nem inscrições de marketing.',
+      'Os pagamentos são processados pelo Stripe. Os documentos fiscais aplicáveis são tratados manualmente pelo vendedor, fora do checkout. Para questões sobre esses documentos, contacte baxhentech@gmail.com. O comprovativo de pagamento Stripe não substitui o documento fiscal aplicável.',
     terms: [
       [
         'Vendedor, livro e edição',
@@ -26,11 +31,11 @@ export const legalDraftText: Record<Locale, LegalDraftText> = {
       ],
       [
         'Preço e confirmação da encomenda',
-        'Antes de pagar, o carrinho apresenta o subtotal dos livros, cada remessa, os portes e o total em euros. Uma cotação expirada ou alterada exige nova revisão. O tratamento dos impostos e o documento fiscal aplicável ainda estão em validação; não afirmamos que o comprovativo Stripe seja uma fatura. Nenhuma cobrança será aberta com esta pendência. A disponibilidade é a que o servidor confirmar para a encomenda; adicionar ao carrinho não reserva stock.',
+        'Antes de pagar, o carrinho apresenta o subtotal dos livros, cada remessa, os portes e o total em euros. Uma cotação expirada ou alterada exige nova revisão. O vendedor trata manualmente os documentos fiscais aplicáveis, fora do checkout. O comprovativo Stripe é de pagamento e não substitui esses documentos. A disponibilidade é a que o servidor confirmar para a encomenda; adicionar ao carrinho não reserva stock.',
       ],
       [
         'Pagamento e estado do pedido',
-        'O pagamento é processado pelo Stripe na sua página de pagamento. Os formulários da NerLev não recolhem números de cartão. O regresso ao site, por si só, não prova pagamento: consulte o estado confirmado do pedido. Se ficar pendente, contacte o atendimento antes de tentar novamente. A referência e o link privado permitem acompanhar a encomenda. A confirmação deve incluir, em suporte duradouro, a informação contratada e o modelo de livre resolução. O email e o comprovativo Stripe não substituem o documento fiscal cujo enquadramento ainda está por concluir.',
+        'O pagamento é processado pelo Stripe na sua página de pagamento. Os formulários da NerLev não recolhem números de cartão. O regresso ao site, por si só, não prova pagamento: consulte o estado confirmado do pedido. Se ficar pendente, contacte o atendimento antes de tentar novamente. A referência e o link privado permitem acompanhar a encomenda. A confirmação deve incluir, em suporte duradouro, a informação contratada e o modelo de livre resolução. O email e o comprovativo Stripe confirmam o pagamento; os documentos fiscais aplicáveis são tratados separadamente pelo vendedor.',
       ],
       [
         'Portugal e prazo de expedição',
@@ -46,7 +51,7 @@ export const legalDraftText: Record<Locale, LegalDraftText> = {
       ],
       [
         'Devolução após desistência',
-        `Depois de comunicar a desistência, devolva os livros sem demora injustificada e no prazo de 14 dias. Nesta proposta operacional, o consumidor suporta o custo direto do retorno normal dos livros sem defeito, informado antes da compra; defeitos e erro de envio seguem a regra própria abaixo. Para a devolução física, envie os livros para NerLev / Baxhen, ${publicSite.returnsAddress}. Esta é a morada de retorno em Portugal; a sede brasileira identifica o vendedor para comunicações e não é o destino dos livros. A comunicação da desistência não depende de aprovação prévia. Pode examinar o livro como numa loja; não se exige embalagem inviolada. Só poderá responder por desvalorização causada por manuseamento além do necessário para verificar a natureza e as características do livro.`,
+        `Depois de comunicar a desistência, devolva os livros sem demora injustificada e no prazo de 14 dias. O consumidor suporta o custo direto do retorno normal dos livros sem defeito, informado antes da compra; defeitos e erro de envio seguem a regra própria abaixo. Para a devolução física, envie os livros para NerLev / Baxhen, ${publicSite.returnsAddress}. Esta é a morada de retorno em Portugal; a sede brasileira identifica o vendedor para comunicações e não é o destino dos livros. A comunicação da desistência não depende de aprovação prévia. Pode examinar o livro como numa loja; não se exige embalagem inviolada. Só poderá responder por desvalorização causada por manuseamento além do necessário para verificar a natureza e as características do livro.`,
       ],
       [
         'Reembolso por livre resolução',
@@ -72,7 +77,7 @@ export const legalDraftText: Record<Locale, LegalDraftText> = {
       ],
       [
         'Encomenda, pagamento e entrega',
-        'Tratamos nome e email do adulto, morada, telefone se indicado, livros, quantidades, valores, referências e estados de pagamento e envio para preparar a compra pedida, executar a encomenda e prestar assistência. O fundamento previsto é a execução do contrato ou diligências pré-contratuais solicitadas. Os dados estritamente necessários a obrigações fiscais serão tratados com esse fundamento legal depois de confirmado o enquadramento. O Stripe recebe os dados de pagamento na sua página; a NerLev recebe identificadores e estados da operação, não o número completo do cartão.',
+        'Tratamos nome e email do adulto, morada, telefone se indicado, livros, quantidades, valores, referências e estados de pagamento e envio para preparar a compra pedida, executar a encomenda e prestar assistência. O fundamento previsto é a execução do contrato ou diligências pré-contratuais solicitadas. Quando aplicável, os dados necessários à emissão manual de documentos fiscais e ao cumprimento de obrigações legais são tratados para essas finalidades. O Stripe recebe os dados de pagamento na sua página; a NerLev recebe identificadores e estados da operação, não o número completo do cartão.',
       ],
       [
         'Links Amazon sem cadastro',
@@ -84,7 +89,7 @@ export const legalDraftText: Record<Locale, LegalDraftText> = {
       ],
       [
         'Sugestões, contacto e informação familiar',
-        'Tratamos mensagens de ajuda, sugestões e parceria e os respetivos contactos para analisar e responder à solicitação. Diligências sobre uma compra pedida usam fundamento contratual ou pré-contratual; para as restantes respostas, esta proposta usa o interesse legítimo em dar seguimento ao contacto voluntário, limitado ao necessário e sujeito à ponderação dos seus direitos. Não usamos essas mensagens como autorização promocional. O número de filhos e as faixas etárias são informação facultativa para conhecer interesses editoriais das famílias; se a partilhar associada ao contacto do adulto, não é anónima. Não exigimos um perfil familiar para comprar, abrir links Amazon ou pedir novidades. A escolha de novidades não autoriza por si só outra utilização ou perfil promocional. Não pedimos nomes de crianças, datas de nascimento ou outros identificadores. Não inclua dados de saúde, religião pessoal ou outras informações sensíveis em texto livre.',
+        'Tratamos mensagens de ajuda, sugestões e parceria e os respetivos contactos para analisar e responder à solicitação. Diligências sobre uma compra pedida usam fundamento contratual ou pré-contratual; para as restantes respostas, usamos o interesse legítimo em dar seguimento ao contacto voluntário, limitado ao necessário e sujeito à ponderação dos seus direitos. Não usamos essas mensagens como autorização promocional. O número de filhos e as faixas etárias são informação facultativa para conhecer interesses editoriais das famílias; se a partilhar associada ao contacto do adulto, não é anónima. Não exigimos um perfil familiar para comprar, abrir links Amazon ou pedir novidades. A escolha de novidades não autoriza por si só outra utilização ou perfil promocional. Não pedimos nomes de crianças, datas de nascimento ou outros identificadores. Não inclua dados de saúde, religião pessoal ou outras informações sensíveis em texto livre.',
       ],
       [
         'Questionário e campanhas anteriores',
@@ -100,7 +105,7 @@ export const legalDraftText: Record<Locale, LegalDraftText> = {
       ],
       [
         'Medição opcional e segurança',
-        'Quando configurada, a medição de navegação usa PostHog apenas após a sua autorização, alterável em “Preferências de cookies”. A configuração atual envia visualizações de páginas públicas admitidas, sem parâmetros do endereço, conteúdo de formulários, gravação de sessão ou captura automática de cliques; exclui páginas privadas. A recusa não impede ler ou comprar. Para operar e proteger o serviço, o alojamento e os serviços podem tratar metadados técnicos, incluindo endereço IP. A proposta usa interesse legítimo de segurança para limitar abuso e investigar incidentes, com dados e acessos proporcionais, sem transformar esses registos em perfis promocionais.',
+        'Quando configurada, a medição de navegação usa PostHog apenas após a sua autorização, alterável em “Preferências de cookies”. A configuração atual envia visualizações de páginas públicas admitidas, sem parâmetros do endereço, conteúdo de formulários, gravação de sessão ou captura automática de cliques; exclui páginas privadas. A recusa não impede ler ou comprar. Para operar e proteger o serviço, o alojamento e os serviços podem tratar metadados técnicos, incluindo endereço IP. Usamos interesse legítimo de segurança para limitar abuso e investigar incidentes, com dados e acessos proporcionais, sem transformar esses registos em perfis promocionais.',
       ],
       [
         'Países de tratamento e transferências',
@@ -108,7 +113,7 @@ export const legalDraftText: Record<Locale, LegalDraftText> = {
       ],
       [
         'Conservação e eliminação',
-        'A proposta conserva dados de compra durante a entrega, assistência e exercício de garantias, separando depois os elementos ainda necessários a obrigação legal ou defesa de direitos. O prazo fiscal depende do enquadramento ainda por concluir. Contactos, sugestões e resultados pedidos são revistos quando a solicitação termina e não subsiste assunto pendente; os dados dispensáveis devem então ser eliminados ou anonimizados. Novidades são usadas até retirada do consentimento; prova e registo mínimo de supressão ficam separados do uso promocional pelo tempo necessário a respeitar a retirada e demonstrar os direitos. Registos de segurança são revistos no encerramento do incidente ou quando deixa de existir a finalidade que os justifica. A revisão e os pedidos de eliminação são tratados manualmente; não prometemos um cronograma de apagamento automático. Expirar um cookie, link ou cotação não elimina os registos da base.',
+        'Conservamos dados de compra durante a entrega, assistência e exercício de garantias, separando depois os elementos ainda necessários a obrigação legal ou defesa de direitos. O prazo fiscal depende do enquadramento ainda por concluir. Contactos, sugestões e resultados pedidos são revistos quando a solicitação termina e não subsiste assunto pendente; os dados dispensáveis devem então ser eliminados ou anonimizados. Novidades são usadas até retirada do consentimento; prova e registo mínimo de supressão ficam separados do uso promocional pelo tempo necessário a respeitar a retirada e demonstrar os direitos. Registos de segurança são revistos no encerramento do incidente ou quando deixa de existir a finalidade que os justifica. A revisão e os pedidos de eliminação são tratados manualmente; não prometemos um cronograma de apagamento automático. Expirar um cookie, link ou cotação não elimina os registos da base.',
       ],
       [
         'Os seus direitos',
@@ -118,11 +123,11 @@ export const legalDraftText: Record<Locale, LegalDraftText> = {
   },
   en: {
     termsLead:
-      'Revised proposed NerLev postal store terms, dated 15 December 2026, incorporating confirmed returns and international access decisions.',
+      'NerLev postal store terms, updated on 17 December 2026. Review prices, delivery charges, timeframes and return conditions before paying.',
     privacyLead:
-      'Revised proposed privacy information, dated 15 December 2026. Purchases, the questionnaire, international links and optional news choices have separate purposes.',
+      'Privacy information updated on 17 December 2026. Purchases, the questionnaire, international links and optional news choices have separate purposes.',
     legalPending:
-      'Text under final review, without an approved legal version. Payments remain unavailable until tax arrangements and invoicing are defined. Portugal returns and freely accessible Amazon links have been confirmed; this page does not activate payments or marketing subscriptions.',
+      'Stripe processes payments. The seller handles applicable fiscal documents manually, outside checkout. Contact baxhentech@gmail.com about these documents. A Stripe payment receipt does not replace the applicable fiscal document.',
     terms: [
       [
         'Seller, book and edition',
@@ -130,11 +135,11 @@ export const legalDraftText: Record<Locale, LegalDraftText> = {
       ],
       [
         'Price and order confirmation',
-        'Before payment, the cart shows the book subtotal, each shipment, delivery charges and the total in euros. An expired or changed quote requires a new review. Tax treatment and the applicable fiscal document are still being checked; we do not claim a Stripe payment receipt is an invoice. Payments will not open with this unresolved. Availability is what the server confirms for an order; adding a book to the cart does not reserve stock.',
+        'Before payment, the cart shows the book subtotal, each shipment, delivery charges and the total in euros. An expired or changed quote requires a new review. The seller handles applicable fiscal documents manually, outside checkout. A Stripe receipt proves payment and does not replace those documents. Availability is what the server confirms for an order; adding a book to the cart does not reserve stock.',
       ],
       [
         'Payment and order status',
-        'Stripe processes payment on its payment page. NerLev forms do not collect card numbers. Returning to the site does not itself prove payment: check the confirmed order status. If it remains pending, contact support before trying again. The reference and private link let you follow the order. The order confirmation must include the agreed contractual information and withdrawal form on a durable medium. The email and Stripe receipt do not replace the fiscal document whose applicable arrangements are still unresolved.',
+        'Stripe processes payment on its payment page. NerLev forms do not collect card numbers. Returning to the site does not itself prove payment: check the confirmed order status. If it remains pending, contact support before trying again. The reference and private link let you follow the order. The order confirmation must include the agreed contractual information and withdrawal form on a durable medium. The email and Stripe receipt confirm payment; the seller handles applicable fiscal documents separately.',
       ],
       [
         'Portugal and dispatch time',
@@ -150,7 +155,7 @@ export const legalDraftText: Record<Locale, LegalDraftText> = {
       ],
       [
         'Returning books after withdrawal',
-        `Return the books without undue delay and within 14 days after notifying withdrawal. Under this proposed operating policy, the consumer pays the direct cost of an ordinary return of books without a defect, disclosed before purchase; defects and dispatch errors follow the separate rule below. For physical returns, send the books to NerLev / Baxhen, ${publicSite.returnsAddress}. This is the returns address in Portugal; the Brazilian registered office identifies the seller for communications and is not the destination for books. Notice of withdrawal does not require prior approval. You may examine a book as in a shop; sealed packaging is not required. You may be responsible only for diminished value caused by handling beyond what is needed to establish the book’s nature and characteristics.`,
+        `Return the books without undue delay and within 14 days after notifying withdrawal. The consumer pays the direct cost of an ordinary return of books without a defect, disclosed before purchase; defects and dispatch errors follow the separate rule below. For physical returns, send the books to NerLev / Baxhen, ${publicSite.returnsAddress}. This is the returns address in Portugal; the Brazilian registered office identifies the seller for communications and is not the destination for books. Notice of withdrawal does not require prior approval. You may examine a book as in a shop; sealed packaging is not required. You may be responsible only for diminished value caused by handling beyond what is needed to establish the book’s nature and characteristics.`,
       ],
       [
         'Withdrawal refunds',
@@ -176,7 +181,7 @@ export const legalDraftText: Record<Locale, LegalDraftText> = {
       ],
       [
         'Order, payment and delivery',
-        'We process the adult’s name and email, address, optional phone, books, quantities, amounts, references and payment and shipment status to prepare a requested purchase, fulfil the order and provide support. The intended basis is performance of a contract or requested pre-contractual steps. Data strictly needed for tax duties will be processed on that legal basis after the applicable arrangements are confirmed. Stripe receives payment information on its page; NerLev receives transaction identifiers and status, not the full card number.',
+        'We process the adult’s name and email, address, optional phone, books, quantities, amounts, references and payment and shipment status to prepare a requested purchase, fulfil the order and provide support. The intended basis is performance of a contract or requested pre-contractual steps. Where applicable, data needed for manually issuing fiscal documents and meeting legal duties is processed for those purposes. Stripe receives payment information on its page; NerLev receives transaction identifiers and status, not the full card number.',
       ],
       [
         'Amazon links without registration',
@@ -188,7 +193,7 @@ export const legalDraftText: Record<Locale, LegalDraftText> = {
       ],
       [
         'Suggestions, contact and family information',
-        'We process help, suggestion and partnership messages and their contact details to consider and answer the request. Steps relating to a requested purchase use a contractual or pre-contractual basis; for other replies, this proposal uses the legitimate interest in responding to a voluntary contact, limited to what is needed and subject to balancing your rights. Those messages do not authorise promotions. The number of children and age bands are optional information for understanding families’ editorial interests; if linked to the adult’s contact, they are not anonymous. A family profile is not required to buy, open Amazon links or request news. News consent does not itself authorise another use or promotional profile. We do not request children’s names, dates of birth or other identifiers. Do not include health, personal religious beliefs or other sensitive information in free text.',
+        'We process help, suggestion and partnership messages and their contact details to consider and answer the request. Steps relating to a requested purchase use a contractual or pre-contractual basis; for other replies, we use the legitimate interest in responding to a voluntary contact, limited to what is needed and subject to balancing your rights. Those messages do not authorise promotions. The number of children and age bands are optional information for understanding families’ editorial interests; if linked to the adult’s contact, they are not anonymous. A family profile is not required to buy, open Amazon links or request news. News consent does not itself authorise another use or promotional profile. We do not request children’s names, dates of birth or other identifiers. Do not include health, personal religious beliefs or other sensitive information in free text.',
       ],
       [
         'Questionnaire and earlier campaigns',
@@ -204,7 +209,7 @@ export const legalDraftText: Record<Locale, LegalDraftText> = {
       ],
       [
         'Optional measurement and security',
-        'When configured, browsing measurement uses PostHog only after permission, which you can change in “Cookie preferences”. The current configuration sends permitted public page views without address query parameters, form contents, session recordings or automatic click capture; private pages are excluded. Declining does not stop reading or buying. Hosting and service providers may process technical metadata, including IP addresses, to operate and protect the service. This proposal uses legitimate security interests to limit abuse and investigate incidents, with proportionate data and access, without turning those records into promotional profiles.',
+        'When configured, browsing measurement uses PostHog only after permission, which you can change in “Cookie preferences”. The current configuration sends permitted public page views without address query parameters, form contents, session recordings or automatic click capture; private pages are excluded. Declining does not stop reading or buying. Hosting and service providers may process technical metadata, including IP addresses, to operate and protect the service. We use legitimate security interests to limit abuse and investigate incidents, with proportionate data and access, without turning those records into promotional profiles.',
       ],
       [
         'Processing countries and transfers',
@@ -212,7 +217,7 @@ export const legalDraftText: Record<Locale, LegalDraftText> = {
       ],
       [
         'Retention and erasure',
-        'The proposal retains purchase data during delivery, support and the exercise of guarantee rights, then separates elements still needed for a legal duty or defence of rights. Fiscal retention depends on the arrangements still to be resolved. Contacts, suggestions and requested results are reviewed when the request ends and no matter remains pending; unnecessary data should then be erased or anonymised. News is used until consent is withdrawn; evidence and a minimal suppression record are separated from promotional use for the time needed to honour withdrawal and demonstrate rights. Security records are reviewed when an incident closes or its justifying purpose ends. Reviews and erasure requests are handled manually; we do not promise an automatic deletion schedule. Expiry of a cookie, link or quote does not delete database records.',
+        'We retain purchase data during delivery, support and the exercise of guarantee rights, then separates elements still needed for a legal duty or defence of rights. Fiscal retention depends on the arrangements still to be resolved. Contacts, suggestions and requested results are reviewed when the request ends and no matter remains pending; unnecessary data should then be erased or anonymised. News is used until consent is withdrawn; evidence and a minimal suppression record are separated from promotional use for the time needed to honour withdrawal and demonstrate rights. Security records are reviewed when an incident closes or its justifying purpose ends. Reviews and erasure requests are handled manually; we do not promise an automatic deletion schedule. Expiry of a cookie, link or quote does not delete database records.',
       ],
       [
         'Your rights',
@@ -222,11 +227,11 @@ export const legalDraftText: Record<Locale, LegalDraftText> = {
   },
   es: {
     termsLead:
-      'Propuesta revisada de condiciones de la tienda postal NerLev, de 15 de diciembre de 2026, con decisiones confirmadas de devolución y acceso internacional.',
+      'Condiciones de la tienda postal NerLev, actualizadas el 17 de diciembre de 2026. Revise precios, portes, plazos y condiciones de devolución antes de pagar.',
     privacyLead:
-      'Propuesta revisada de privacidad, de 15 de diciembre de 2026. Compra, cuestionario, enlaces internacionales y elecciones opcionales de novedades tienen finalidades distintas.',
+      'Información de privacidad actualizada el 17 de diciembre de 2026. Compra, cuestionario, enlaces internacionales y elecciones opcionales de novedades tienen finalidades distintas.',
     legalPending:
-      'Texto en revisión final, sin versión legal aprobada. Los pagos siguen desactivados hasta definir el encuadre fiscal y la facturación. Las devoluciones en Portugal y los enlaces Amazon de acceso libre ya están confirmados; esta página no activa pagos ni suscripciones de marketing.',
+      'Stripe procesa los pagos. El vendedor gestiona manualmente los documentos fiscales aplicables, fuera del checkout. Consulte sobre estos documentos en baxhentech@gmail.com. El recibo de pago de Stripe no sustituye el documento fiscal aplicable.',
     terms: [
       [
         'Vendedor, libro y edición',
@@ -234,11 +239,11 @@ export const legalDraftText: Record<Locale, LegalDraftText> = {
       ],
       [
         'Precio y confirmación del pedido',
-        'Antes del pago, el carrito muestra subtotal de libros, cada remesa, portes y total en euros. Una cotización caducada o modificada exige revisarla de nuevo. El tratamiento fiscal y el documento aplicable siguen en validación; no afirmamos que el recibo de Stripe sea una factura. No se abrirán los pagos con esta cuestión pendiente. La disponibilidad es la confirmada por el servidor para el pedido; añadir al carrito no reserva existencias.',
+        'Antes del pago, el carrito muestra subtotal de libros, cada remesa, portes y total en euros. Una cotización caducada o modificada exige revisarla de nuevo. El vendedor gestiona manualmente los documentos fiscales aplicables, fuera del checkout. El recibo de Stripe acredita el pago y no sustituye esos documentos. La disponibilidad es la confirmada por el servidor para el pedido; añadir al carrito no reserva existencias.',
       ],
       [
         'Pago y estado del pedido',
-        'Stripe procesa el pago en su página. Los formularios NerLev no recogen números de tarjeta. Volver a la web no demuestra por sí solo el pago: consulte el estado confirmado del pedido. Si sigue pendiente, contacte antes de intentarlo otra vez. La referencia y el enlace privado permiten consultar el pedido. La confirmación debe incluir la información contractual acordada y el formulario de desistimiento en un soporte duradero. El email y el recibo de Stripe no sustituyen el documento fiscal cuyo encuadre sigue pendiente.',
+        'Stripe procesa el pago en su página. Los formularios NerLev no recogen números de tarjeta. Volver a la web no demuestra por sí solo el pago: consulte el estado confirmado del pedido. Si sigue pendiente, contacte antes de intentarlo otra vez. La referencia y el enlace privado permiten consultar el pedido. La confirmación debe incluir la información contractual acordada y el formulario de desistimiento en un soporte duradero. El email y el recibo de Stripe confirman el pago; el vendedor gestiona por separado los documentos fiscales aplicables.',
       ],
       [
         'Portugal y plazo de expedición',
@@ -254,7 +259,7 @@ export const legalDraftText: Record<Locale, LegalDraftText> = {
       ],
       [
         'Devolución tras desistir',
-        `Devuelva los libros sin demora injustificada y en los 14 días siguientes a comunicar el desistimiento. Esta propuesta operativa prevé que el consumidor pague el coste directo de la devolución normal de libros sin defecto, informado antes de comprar; los defectos y errores de envío siguen la regla propia de abajo. Para la devolución física, envíe los libros a NerLev / Baxhen, ${publicSite.returnsAddress}. Es la dirección de devolución en Portugal; la sede brasileña identifica al vendedor para comunicaciones y no es el destino de los libros. Comunicar el desistimiento no necesita aprobación previa. Puede examinar el libro como en una tienda; no se exige embalaje precintado. Solo podrá responder de una pérdida de valor por una manipulación mayor de la necesaria para comprobar su naturaleza y características.`,
+        `Devuelva los libros sin demora injustificada y en los 14 días siguientes a comunicar el desistimiento. El consumidor paga el coste directo de la devolución normal de libros sin defecto, informado antes de comprar; los defectos y errores de envío siguen la regla propia de abajo. Para la devolución física, envíe los libros a NerLev / Baxhen, ${publicSite.returnsAddress}. Es la dirección de devolución en Portugal; la sede brasileña identifica al vendedor para comunicaciones y no es el destino de los libros. Comunicar el desistimiento no necesita aprobación previa. Puede examinar el libro como en una tienda; no se exige embalaje precintado. Solo podrá responder de una pérdida de valor por una manipulación mayor de la necesaria para comprobar su naturaleza y características.`,
       ],
       [
         'Reembolso por desistimiento',
@@ -280,7 +285,7 @@ export const legalDraftText: Record<Locale, LegalDraftText> = {
       ],
       [
         'Pedido, pago y entrega',
-        'Tratamos nombre y email del adulto, dirección, teléfono opcional, libros, cantidades, importes, referencias y estados de pago y envío para preparar una compra solicitada, cumplir el pedido y atender consultas. La base prevista es la ejecución del contrato o las actuaciones precontractuales solicitadas. Los datos estrictamente necesarios para obligaciones fiscales se tratarán sobre esa base legal tras confirmar el encuadre. Stripe recibe la información de pago en su página; NerLev recibe identificadores y estados, no el número completo de tarjeta.',
+        'Tratamos nombre y email del adulto, dirección, teléfono opcional, libros, cantidades, importes, referencias y estados de pago y envío para preparar una compra solicitada, cumplir el pedido y atender consultas. La base prevista es la ejecución del contrato o las actuaciones precontractuales solicitadas. Cuando corresponda, los datos necesarios para emitir manualmente documentos fiscales y cumplir obligaciones legales se tratan para esos fines. Stripe recibe la información de pago en su página; NerLev recibe identificadores y estados, no el número completo de tarjeta.',
       ],
       [
         'Enlaces Amazon sin registro',
@@ -292,7 +297,7 @@ export const legalDraftText: Record<Locale, LegalDraftText> = {
       ],
       [
         'Sugerencias, contacto e información familiar',
-        'Tratamos mensajes de ayuda, sugerencias y colaboración y sus contactos para analizar y responder a la solicitud. Las gestiones de una compra solicitada usan base contractual o precontractual; para las demás respuestas, esta propuesta usa el interés legítimo de atender un contacto voluntario, limitado a lo necesario y ponderando sus derechos. Esos mensajes no autorizan promociones. El número de hijos y las franjas de edad son información opcional para conocer intereses editoriales familiares; si se vinculan al contacto adulto, no son anónimos. No exigimos un perfil familiar para comprar, abrir enlaces Amazon o pedir novedades. El consentimiento de novedades no autoriza por sí solo otro uso o perfil promocional. No pedimos nombres de menores, fechas de nacimiento u otros identificadores. No incluya salud, religión personal u otros datos sensibles en texto libre.',
+        'Tratamos mensajes de ayuda, sugerencias y colaboración y sus contactos para analizar y responder a la solicitud. Las gestiones de una compra solicitada usan base contractual o precontractual; para las demás respuestas, usamos el interés legítimo de atender un contacto voluntario, limitado a lo necesario y ponderando sus derechos. Esos mensajes no autorizan promociones. El número de hijos y las franjas de edad son información opcional para conocer intereses editoriales familiares; si se vinculan al contacto adulto, no son anónimos. No exigimos un perfil familiar para comprar, abrir enlaces Amazon o pedir novedades. El consentimiento de novedades no autoriza por sí solo otro uso o perfil promocional. No pedimos nombres de menores, fechas de nacimiento u otros identificadores. No incluya salud, religión personal u otros datos sensibles en texto libre.',
       ],
       [
         'Cuestionario y campañas anteriores',
@@ -308,7 +313,7 @@ export const legalDraftText: Record<Locale, LegalDraftText> = {
       ],
       [
         'Medición opcional y seguridad',
-        'Cuando está configurada, la medición usa PostHog solo tras su permiso, modificable en “Preferencias de cookies”. La configuración actual envía vistas de páginas públicas admitidas sin parámetros de la dirección, contenido de formularios, grabaciones de sesión ni captura automática de clics; excluye páginas privadas. Rechazar no impide leer ni comprar. Alojamiento y servicios pueden tratar metadatos técnicos, incluida la dirección IP, para operar y proteger el servicio. Esta propuesta usa el interés legítimo de seguridad para limitar abusos e investigar incidentes, con datos y accesos proporcionados, sin convertir esos registros en perfiles promocionales.',
+        'Cuando está configurada, la medición usa PostHog solo tras su permiso, modificable en “Preferencias de cookies”. La configuración actual envía vistas de páginas públicas admitidas sin parámetros de la dirección, contenido de formularios, grabaciones de sesión ni captura automática de clics; excluye páginas privadas. Rechazar no impide leer ni comprar. Alojamiento y servicios pueden tratar metadatos técnicos, incluida la dirección IP, para operar y proteger el servicio. Usamos el interés legítimo de seguridad para limitar abusos e investigar incidentes, con datos y accesos proporcionados, sin convertir esos registros en perfiles promocionales.',
       ],
       [
         'Países y transferencias',
@@ -316,7 +321,7 @@ export const legalDraftText: Record<Locale, LegalDraftText> = {
       ],
       [
         'Conservación y supresión',
-        'La propuesta conserva datos de compra durante entrega, asistencia y ejercicio de garantías, separando después los elementos necesarios para deberes legales o defensa de derechos. El plazo fiscal depende del encuadre aún pendiente. Contactos, sugerencias y resultados solicitados se revisan cuando termina la solicitud y no queda ningún asunto pendiente; los datos innecesarios deben eliminarse o anonimizarse. Las novedades se usan hasta retirar el consentimiento; prueba y registro mínimo de supresión se separan del uso promocional durante el tiempo necesario para respetar la retirada y demostrar derechos. Los registros de seguridad se revisan al cerrar el incidente o terminar su finalidad. La revisión y las solicitudes de borrado se gestionan manualmente; no prometemos un calendario de eliminación automática. Caducar una cookie, enlace o cotización no borra los registros de la base.',
+        'Conservamos datos de compra durante entrega, asistencia y ejercicio de garantías, separando después los elementos necesarios para deberes legales o defensa de derechos. El plazo fiscal depende del encuadre aún pendiente. Contactos, sugerencias y resultados solicitados se revisan cuando termina la solicitud y no queda ningún asunto pendiente; los datos innecesarios deben eliminarse o anonimizarse. Las novedades se usan hasta retirar el consentimiento; prueba y registro mínimo de supresión se separan del uso promocional durante el tiempo necesario para respetar la retirada y demostrar derechos. Los registros de seguridad se revisan al cerrar el incidente o terminar su finalidad. La revisión y las solicitudes de borrado se gestionan manualmente; no prometemos un calendario de eliminación automática. Caducar una cookie, enlace o cotización no borra los registros de la base.',
       ],
       [
         'Sus derechos',
@@ -326,11 +331,11 @@ export const legalDraftText: Record<Locale, LegalDraftText> = {
   },
   fr: {
     termsLead:
-      'Proposition révisée des conditions de la boutique postale NerLev, du 15 décembre 2026, intégrant les décisions confirmées de retour et d’accès international.',
+      'Conditions de la boutique postale NerLev, mises à jour le 17 décembre 2026. Consultez prix, frais, délais et conditions de retour avant de payer.',
     privacyLead:
-      'Proposition révisée de confidentialité, du 15 décembre 2026. Achat, questionnaire, liens internationaux et choix facultatifs d’actualités ont des finalités distinctes.',
+      'Informations de confidentialité mises à jour le 17 décembre 2026. Achat, questionnaire, liens internationaux et choix facultatifs d’actualités ont des finalités distinctes.',
     legalPending:
-      'Texte en révision finale, sans version juridique approuvée. Les paiements restent indisponibles jusqu’à la définition du régime fiscal et de la facturation. Retours au Portugal et liens Amazon en accès libre sont confirmés ; cette page n’active ni paiements ni inscriptions marketing.',
+      'Stripe traite les paiements. Le vendeur gère manuellement les documents fiscaux applicables, en dehors du paiement en ligne. Contactez baxhentech@gmail.com à ce sujet. Le reçu de paiement Stripe ne remplace pas le document fiscal applicable.',
     terms: [
       [
         'Vendeur, livre et édition',
@@ -338,11 +343,11 @@ export const legalDraftText: Record<Locale, LegalDraftText> = {
       ],
       [
         'Prix et confirmation de commande',
-        'Avant paiement, le panier indique le sous-total des livres, chaque envoi, les frais et le total en euros. Un devis expiré ou modifié doit être revu. Le traitement fiscal et le document applicable sont encore en validation ; nous ne présentons pas le reçu Stripe comme une facture. Les paiements ne seront pas ouverts avec ce point non résolu. La disponibilité est celle confirmée par le serveur pour la commande ; ajouter au panier ne réserve pas de stock.',
+        'Avant paiement, le panier indique le sous-total des livres, chaque envoi, les frais et le total en euros. Un devis expiré ou modifié doit être revu. Le vendeur gère manuellement les documents fiscaux applicables, en dehors du paiement en ligne. Le reçu Stripe atteste le paiement et ne remplace pas ces documents. La disponibilité est celle confirmée par le serveur pour la commande ; ajouter au panier ne réserve pas de stock.',
       ],
       [
         'Paiement et état de la commande',
-        'Stripe traite le paiement sur sa page. Les formulaires NerLev ne collectent pas les numéros de carte. Revenir au site ne prouve pas le paiement : consultez l’état confirmé de la commande. S’il reste en attente, contactez-nous avant de réessayer. Référence et lien privé permettent de suivre la commande. La confirmation doit inclure sur support durable les informations contractuelles convenues et le modèle de rétractation. L’email et le reçu Stripe ne remplacent pas le document fiscal dont le régime reste à préciser.',
+        'Stripe traite le paiement sur sa page. Les formulaires NerLev ne collectent pas les numéros de carte. Revenir au site ne prouve pas le paiement : consultez l’état confirmé de la commande. S’il reste en attente, contactez-nous avant de réessayer. Référence et lien privé permettent de suivre la commande. La confirmation doit inclure sur support durable les informations contractuelles convenues et le modèle de rétractation. L’email et le reçu Stripe confirment le paiement ; le vendeur gère séparément les documents fiscaux applicables.',
       ],
       [
         'Portugal et délai d’expédition',
@@ -358,7 +363,7 @@ export const legalDraftText: Record<Locale, LegalDraftText> = {
       ],
       [
         'Retour après rétractation',
-        `Renvoyez les livres sans retard injustifié et sous 14 jours après notification de la rétractation. Cette proposition opérationnelle prévoit que le consommateur paie les frais directs du retour normal de livres sans défaut, annoncés avant achat ; défauts et erreurs d’envoi suivent la règle distincte ci-dessous. Pour le retour physique, envoyez les livres à NerLev / Baxhen, ${publicSite.returnsAddress}. C’est l’adresse de retour au Portugal ; le siège brésilien identifie le vendeur pour les communications et n’est pas la destination des livres. Notifier la rétractation ne nécessite aucune approbation préalable. Vous pouvez examiner le livre comme en magasin ; un emballage scellé n’est pas exigé. Seule une dépréciation due à des manipulations dépassant celles nécessaires pour vérifier sa nature et ses caractéristiques peut vous incomber.`,
+        `Renvoyez les livres sans retard injustifié et sous 14 jours après notification de la rétractation. Le consommateur paie les frais directs du retour normal de livres sans défaut, annoncés avant achat ; défauts et erreurs d’envoi suivent la règle distincte ci-dessous. Pour le retour physique, envoyez les livres à NerLev / Baxhen, ${publicSite.returnsAddress}. C’est l’adresse de retour au Portugal ; le siège brésilien identifie le vendeur pour les communications et n’est pas la destination des livres. Notifier la rétractation ne nécessite aucune approbation préalable. Vous pouvez examiner le livre comme en magasin ; un emballage scellé n’est pas exigé. Seule une dépréciation due à des manipulations dépassant celles nécessaires pour vérifier sa nature et ses caractéristiques peut vous incomber.`,
       ],
       [
         'Remboursement après rétractation',
@@ -384,7 +389,7 @@ export const legalDraftText: Record<Locale, LegalDraftText> = {
       ],
       [
         'Commande, paiement et livraison',
-        'Nous traitons nom et email de l’adulte, adresse, téléphone facultatif, livres, quantités, montants, références et états de paiement et d’envoi pour préparer l’achat demandé, exécuter la commande et assister le client. La base prévue est le contrat ou les démarches précontractuelles demandées. Les données strictement nécessaires aux obligations fiscales seront traitées sur cette base légale après validation du régime. Stripe reçoit les informations de paiement sur sa page ; NerLev reçoit identifiants et états, non le numéro complet de carte.',
+        'Nous traitons nom et email de l’adulte, adresse, téléphone facultatif, livres, quantités, montants, références et états de paiement et d’envoi pour préparer l’achat demandé, exécuter la commande et assister le client. La base prévue est le contrat ou les démarches précontractuelles demandées. Le cas échéant, les données nécessaires à l’émission manuelle des documents fiscaux et aux obligations légales sont traitées à ces fins. Stripe reçoit les informations de paiement sur sa page ; NerLev reçoit identifiants et états, non le numéro complet de carte.',
       ],
       [
         'Liens Amazon sans inscription',
@@ -396,7 +401,7 @@ export const legalDraftText: Record<Locale, LegalDraftText> = {
       ],
       [
         'Suggestions, contact et informations familiales',
-        'Nous traitons les messages d’aide, suggestions et partenariat et leurs coordonnées pour examiner et répondre à la demande. Les démarches liées à un achat demandé reposent sur le contrat ou les mesures précontractuelles ; pour les autres réponses, cette proposition utilise l’intérêt légitime de répondre à un contact volontaire, limité au nécessaire et sous réserve de la mise en balance de vos droits. Ces messages n’autorisent pas de promotions. Nombre d’enfants et tranches d’âge sont facultatifs pour comprendre les intérêts éditoriaux des familles ; liés au contact de l’adulte, ils ne sont pas anonymes. Aucun profil familial n’est exigé pour acheter, ouvrir les liens Amazon ou demander les actualités. Le consentement aux actualités n’autorise pas à lui seul un autre usage ou profil promotionnel. Nous ne demandons ni noms d’enfants ni dates de naissance ou autres identifiants. N’incluez pas de santé, religion personnelle ou autres données sensibles dans les champs libres.',
+        'Nous traitons les messages d’aide, suggestions et partenariat et leurs coordonnées pour examiner et répondre à la demande. Les démarches liées à un achat demandé reposent sur le contrat ou les mesures précontractuelles ; pour les autres réponses, nous utilisons l’intérêt légitime de répondre à un contact volontaire, limité au nécessaire et sous réserve de la mise en balance de vos droits. Ces messages n’autorisent pas de promotions. Nombre d’enfants et tranches d’âge sont facultatifs pour comprendre les intérêts éditoriaux des familles ; liés au contact de l’adulte, ils ne sont pas anonymes. Aucun profil familial n’est exigé pour acheter, ouvrir les liens Amazon ou demander les actualités. Le consentement aux actualités n’autorise pas à lui seul un autre usage ou profil promotionnel. Nous ne demandons ni noms d’enfants ni dates de naissance ou autres identifiants. N’incluez pas de santé, religion personnelle ou autres données sensibles dans les champs libres.',
       ],
       [
         'Questionnaire et anciennes campagnes',
@@ -412,7 +417,7 @@ export const legalDraftText: Record<Locale, LegalDraftText> = {
       ],
       [
         'Mesure facultative et sécurité',
-        'Lorsqu’elle est configurée, la mesure utilise PostHog uniquement après votre autorisation, modifiable dans « Préférences de cookies ». La configuration actuelle transmet les vues publiques autorisées sans paramètres d’adresse, contenu des formulaires, enregistrement de session ou capture automatique des clics ; les pages privées sont exclues. Refuser n’empêche ni lecture ni achat. Hébergement et services peuvent traiter des métadonnées techniques, dont l’adresse IP, pour fonctionner et protéger le service. Cette proposition utilise l’intérêt légitime de sécurité pour limiter les abus et examiner les incidents, avec des données et accès proportionnés, sans transformer ces enregistrements en profils promotionnels.',
+        'Lorsqu’elle est configurée, la mesure utilise PostHog uniquement après votre autorisation, modifiable dans « Préférences de cookies ». La configuration actuelle transmet les vues publiques autorisées sans paramètres d’adresse, contenu des formulaires, enregistrement de session ou capture automatique des clics ; les pages privées sont exclues. Refuser n’empêche ni lecture ni achat. Hébergement et services peuvent traiter des métadonnées techniques, dont l’adresse IP, pour fonctionner et protéger le service. Nous utilisons l’intérêt légitime de sécurité pour limiter les abus et examiner les incidents, avec des données et accès proportionnés, sans transformer ces enregistrements en profils promotionnels.',
       ],
       [
         'Pays de traitement et transferts',
@@ -420,7 +425,7 @@ export const legalDraftText: Record<Locale, LegalDraftText> = {
       ],
       [
         'Conservation et effacement',
-        'La proposition conserve les données d’achat pendant livraison, assistance et exercice des garanties, puis sépare les éléments encore nécessaires à une obligation légale ou à la défense de droits. La durée fiscale dépend du régime encore à préciser. Contacts, suggestions et résultats demandés sont réexaminés à la fin de la demande sans affaire en attente ; les données inutiles doivent alors être effacées ou anonymisées. Les actualités sont utilisées jusqu’au retrait du consentement ; preuve et registre minimal d’opposition sont séparés de l’usage promotionnel pour la durée nécessaire au respect du retrait et à la preuve des droits. Les journaux de sécurité sont réexaminés à la clôture de l’incident ou à la fin de leur finalité. Révisions et demandes d’effacement sont traitées manuellement ; aucun calendrier d’effacement automatique n’est promis. L’expiration d’un cookie, lien ou devis n’efface pas les données de la base.',
+        'Nous conservons les données d’achat pendant livraison, assistance et exercice des garanties, puis sépare les éléments encore nécessaires à une obligation légale ou à la défense de droits. La durée fiscale dépend du régime encore à préciser. Contacts, suggestions et résultats demandés sont réexaminés à la fin de la demande sans affaire en attente ; les données inutiles doivent alors être effacées ou anonymisées. Les actualités sont utilisées jusqu’au retrait du consentement ; preuve et registre minimal d’opposition sont séparés de l’usage promotionnel pour la durée nécessaire au respect du retrait et à la preuve des droits. Les journaux de sécurité sont réexaminés à la clôture de l’incident ou à la fin de leur finalité. Révisions et demandes d’effacement sont traitées manuellement ; aucun calendrier d’effacement automatique n’est promis. L’expiration d’un cookie, lien ou devis n’efface pas les données de la base.',
       ],
       [
         'Vos droits',
