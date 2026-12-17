@@ -25,4 +25,17 @@ A base de produção foi lida com TLS validado antes da abertura: 90 exemplares,
 
 Para suspender novas compras, desmarcar “Permitir cobrança” na política da loja; as verificações de publicação e ambiente permanecem independentes. Não desligar a receção de webhooks, o acompanhamento dos pedidos ou a manutenção das operações já iniciadas. Não reduzir estoque por fora dos movimentos administrativos. As credenciais LIVE continuam restritas à Netlify Production.
 
-A verificação desta abertura não inclui efetuar uma compra ou cobrança real pelo agente. Os testes financeiros em modo TESTE e os testes dos emails foram concluídos no ambiente isolado em 15/12, conforme [preparação Stripe](stripe-production-preparation-2026-12-15.md) e [revisão dos documentos e emails](legal-review-2026-12-15-v02.md). O resultado desta publicação é registado abaixo depois da validação.
+A verificação desta abertura não inclui efetuar uma compra ou cobrança real pelo agente. Os testes financeiros em modo TESTE e os testes dos emails foram concluídos no ambiente isolado em 15/12, conforme [preparação Stripe](stripe-production-preparation-2026-12-15.md) e [revisão dos documentos e emails](legal-review-2026-12-15-v02.md).
+
+## Resultado verificado
+
+- Código da abertura publicado em `main`, commit `0c44824`, implantação Netlify `6b23913a9643da07967178f3`, estado Published, conferido no navegador interno.
+- As duas opções de ambiente foram salvas exclusivamente em Production, preservando vazios os contextos de prévia e desenvolvimento. A política foi publicada pela RPC administrativa existente e passou da revisão 4 para a 5, com as duas versões de documentos acima. Endereço, tarifas, campos não relacionados à abertura e dados dos quatro produtos foram preservados.
+- A conta Stripe existente foi consultada em modo LIVE: país BR, `charges_enabled=true`, `payouts_enabled=true`, sem requisitos vencidos ou motivo de bloqueio. O destino existente da loja está habilitado, com os 11 eventos esperados e API `2026-11-18.endive`. Nenhuma chave foi criada, revelada, copiada ou alterada nesta abertura.
+- Navegador interno em produção: comprar `B01-pt`, adicionar ao carrinho, cotar um exemplar (€10 + €5,16 = €15,16), consultar os três documentos da cotação e cotar quatro exemplares (€40 + €0 = €40). O consentimento contratual permanece desmarcado e obrigatório; não se apresentou marketing quando esse fluxo está fechado. O carrinho usado na conferência foi esvaziado.
+- Termos e privacidade conferidos nas quatro línguas: oito páginas com versões corretas, tratamento fiscal manual e sem as antigas frases que afirmavam bloqueio por faturação.
+- Nova leitura da base após a conferência: 90 unidades em estoque, zero reservadas ou alocadas, zero pedidos, tentativas Stripe, eventos de pagamento ou notificações. Foram criadas apenas cotações sem dados pessoais; nenhuma sessão de checkout LIVE nem cobrança foi criada pelo agente.
+- Manutenção autenticada da implantação publicada: HTTP 200, sem falhas de eventos, conciliação ou emails. O webhook permanece a aguardar eventos reais; esta chamada vazia não comprova uma compra LIVE completa.
+- Verificações locais: 395 testes em 29 ficheiros, tipos, ESLint, traduções, build de produção (99 páginas), verificação de segredos e `git diff --check` concluídos sem falhas.
+
+Provas sanitizadas preservadas fora do Git em `nerlev-live-release_2026-12-17_v01` no diretório de artefactos desta sessão. A tarifa postal configurada é válida até **31/12/2026**; é necessário rever a tabela para vender em 2027. O bloqueio por tarifa expirada permanece ativo.
